@@ -21,7 +21,7 @@ Run many coding sessions at once: see which one needs you, switch, type, and clo
 
 **[Download](#install)** · [Features](#made-for-many-sessions-at-once) · [Today, and next](#today-and-next) · [Keys](#keys) · [Privacy](#yours-on-your-machine) · [Website](https://asynchronousx.github.io/HAIDES/)
 
-<a href="https://asynchronousx.github.io/HAIDES/"><img alt="The HAIDES film, 1 minute 28, with sound: press to watch it on the website" src=".github/assets/film.webp" width="100%"></a>
+https://github.com/user-attachments/assets/7c8f5cc1-be8e-4627-b791-8fd75eba9140
 
 <sub>Sound on · <a href="https://asynchronousx.github.io/HAIDES/#tour">The full tour</a> · <a href="https://asynchronousx.github.io/HAIDES/">Website</a></sub>
 
