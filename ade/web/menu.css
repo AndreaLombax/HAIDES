@@ -1,0 +1,35 @@
+/* The menu at a point (js/popup_menu: the Files rows' menu): a box fixed over the page where the module places it,
+   above the page's layers (the peek stands at 20, the scroll thumbs at 30), framed as the account's menu is
+   (topbar.css): the ground, one line, the page's corner, no shadow. Its width is its longest entry's, each entry on
+   one line; a narrow window keeps 12 px on each side. An entry is the account menu's line, raised while lit (the
+   pointer over it, or the keys); a rule of `--line` between two groups. Text only, and no accent anywhere: the row
+   the menu acts on keeps its band (accent.css). */
+.popup-menu {
+  position: fixed;
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--s12));
+  padding: var(--s6) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  outline: none;
+}
+.popup-menu .popup-line {
+  padding: var(--s6) var(--s14);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.popup-menu .popup-line.lit { background: var(--raised); }
+/* A staying entry's longest words (`data-room`, js/popup_menu) take their width from the start, unseen and no height,
+   so that the box keeps its size when the entry's words change. */
+.popup-menu .popup-line[data-room]::after {
+  content: attr(data-room);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.popup-menu .popup-rule { height: 1px; margin: var(--s6) 0; background: var(--line); }

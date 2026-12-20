@@ -1,0 +1,121 @@
+[/]
+list=['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000005', '00000000-0000-4000-8000-000000000006', '00000000-0000-4000-8000-000000000007']
+
+[:00000000-0000-4000-8000-000000000001]
+allow-bold=true
+background-color='#37377979B1B1'
+bold-color='#6E6EF3F36262'
+bold-color-same-as-fg=true
+cursor-background-color='#A6A66D6D1313'
+cursor-colors-set=true
+cursor-foreground-color='#DDDDE6E6C4C4'
+default-size-columns=88
+default-size-rows=25
+font='Monospace 12'
+foreground-color='#151560607575'
+highlight-colors-set=false
+palette=['#4C4CDADA2626', '#84845353D7D7', '#BBBBCDCD8888', '#F3F347473939', '#2A2AC0C0EAEA', '#62623A3A9B9B', '#9999B4B44C4C', '#D1D12D2DFDFD', '#0808A7A7AEAE', '#404021215F5F', '#77779B9B1010', '#AFAF1414C1C1', '#E6E68E8E7272', '#1E1E08082323', '#55558181D4D4', '#8C8CFBFB8585']
+use-system-font=false
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 1'
+
+[:00000000-0000-4000-8000-000000000004]
+allow-bold=true
+background-color='#C4C475753636'
+bold-color='#FBFBEEEEE7E7'
+bold-color-same-as-fg=true
+cursor-background-color='#333368689898'
+cursor-colors-set=true
+cursor-foreground-color='#6A6AE2E24949'
+foreground-color='#A2A25B5BFAFA'
+highlight-colors-set=false
+palette=['#D9D9D5D5ABAB', '#11114F4F5C5C', '#4848C9C90D0D', '#80804242BEBE', '#B7B7BCBC6F6F', '#EFEF36362020', '#2626AFAFD1D1', '#5E5E29298282', '#9595A3A33333', '#CDCD1C1CE4E4', '#040496969595', '#3C3C10104646', '#73738989F7F7', '#ABAB0303A8A8', '#E2E27D7D5959', '#1919F7F70A0A']
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 2'
+
+[:00000000-0000-4000-8000-000000000002]
+allow-bold=true
+background-color='#51517070BBBB'
+bold-color='#8888EAEA6C6C'
+bold-color-same-as-fg=true
+cursor-background-color='#C0C064641D1D'
+cursor-colors-set=true
+cursor-foreground-color='#F7F7DDDDCECE'
+foreground-color='#2F2F57577F7F'
+highlight-colors-set=false
+palette=['#6666D1D13030', '#9E9E4A4AE1E1', '#D5D5C4C49292', '#0D0D3E3E4343', '#4444B7B7F4F4', '#7C7C3131A5A5', '#B3B3ABAB5656', '#EBEB25250707', '#22229E9EB8B8', '#5A5A18186969', '#919192921A1A', '#C9C90B0BCBCB', '#000085857C7C', '#3737FFFF2D2D', '#6F6F7878DEDE', '#A6A6F2F28F8F']
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 3'
+
+[:00000000-0000-4000-8000-000000000005]
+allow-bold=true
+background-color='#DEDE6C6C4040'
+bold-color='#1515E5E5F1F1'
+bold-color-same-as-fg=true
+cursor-background-color='#4D4D5F5FA2A2'
+cursor-colors-set=true
+cursor-foreground-color='#8484D9D95353'
+foreground-color='#BCBC53530404'
+highlight-colors-set=false
+palette=['#F3F3CCCCB5B5', '#2B2B46466666', '#6262C0C01717', '#9A9A3939C8C8', '#D1D1B3B37979', '#09092D2D2A2A', '#4040A6A6DBDB', '#787820208C8C', '#AFAF9A9A3D3D', '#E7E71313EEEE', '#1E1E8D8D9F9F', '#565607075050', '#8D8D81810101', '#C4C4FAFAB2B2', '#FCFC74746363', '#3333EEEE1414']
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 4'
+
+[:00000000-0000-4000-8000-000000000007]
+allow-bold=true
+background-color='#6B6B6767C5C5'
+bold-color='#A2A2E1E17676'
+bold-color-same-as-fg=true
+cursor-background-color='#DADA5B5B2727'
+cursor-colors-set=true
+cursor-foreground-color='#1111D4D4D8D8'
+foreground-color='#49494E4E8989'
+highlight-colors-set=false
+palette=['#8080C8C83A3A', '#B8B84141EBEB', '#EFEFBBBB9C9C', '#272735354D4D', '#5E5EAEAEFEFE', '#96962828AFAF', '#CDCDA2A26060', '#05051C1C1111', '#3C3C9595C2C2', '#74740F0F7373', '#ABAB89892424', '#E3E30202D5D5', '#1A1A7C7C8686', '#5151F6F63737', '#89896F6FE8E8', '#C0C0E9E99999']
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 5'
+
+[:00000000-0000-4000-8000-000000000003]
+allow-bold=true
+background-color='#F8F863634A4A'
+bold-color='#2F2FDCDCFBFB'
+bold-color-same-as-fg=true
+cursor-background-color='#67675656ACAC'
+cursor-colors-set=true
+cursor-foreground-color='#9E9ED0D05D5D'
+foreground-color='#D6D64A4A0E0E'
+highlight-colors-set=false
+palette=['#0D0DC3C3BFBF', '#45453D3D7070', '#7C7CB7B72121', '#B4B43030D2D2', '#EBEBAAAA8383', '#232324243434', '#5A5A9D9DE5E5', '#929217179696', '#C9C991914747', '#01010A0AF8F8', '#38388484A9A9', '#6F6FFEFE5A5A', '#A7A778780B0B', '#DEDEF1F1BCBC', '#16166B6B6D6D', '#4D4DE5E51E1E']
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 6'
+
+[:00000000-0000-4000-8000-000000000008]
+use-system-font=false
+
+[:00000000-0000-4000-8000-000000000006]
+allow-bold=true
+background-color='#85855E5ECFCF'
+bold-color='#BCBCD8D88080'
+bold-color-same-as-fg=true
+cursor-background-color='#F4F452523131'
+cursor-colors-set=true
+cursor-foreground-color='#2B2BCBCBE2E2'
+foreground-color='#636345459393'
+highlight-colors-set=false
+palette=['#9A9ABFBF4444', '#D2D23838F5F5', '#0909B2B2A6A6', '#41412C2C5757', '#7878A6A60808', '#B0B01F1FB9B9', '#E7E799996A6A', '#1F1F13131B1B', '#56568C8CCCCC', '#8E8E06067D7D', '#C5C580802E2E', '#FCFCF9F9DFDF', '#343473739090', '#6B6BEDED4141', '#A3A36666F2F2', '#DADAE0E0A3A3']
+use-theme-background=false
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Profile 7'

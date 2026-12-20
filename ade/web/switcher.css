@@ -1,0 +1,58 @@
+/* The session switcher (js/switcher): a box fixed over the page, centred on the window's width, its top at a fifth of
+   the window's height, as wide as the start card's column and never wider than the window less 12 px each side;
+   framed as the page's floating lists are (the window's ground, 1 px `line`, the corner, no shadow), over every layer
+   of the page (the notice at 22, the scroll thumbs at 30). Its entries are the list's rows, by the list's classes
+   (style.css's `.row`: two lines, the number's column, the dot, the dim second line), at most eight high, then its
+   own `… n more` (style.css's static `.list-more`); never shorter than the window allows. Under the pointer an entry
+   takes the raised ground, as a start card's line does. The mark (the entry ↵ chooses) is a panel's chosen line: the
+   raised ground and a 2 px line in the text colour at its left, its name in the text colour (a dim name of a row not
+   running too); with «Coloured labels» on, an inverse block. The entry where the person is keeps a selected row's
+   strong name and nothing else. The border's accent, while the box holds the keys, is accent.css's. While the box
+   is shown the pane's card (the start card, a quiet card of a session not attached) keeps its place unpainted, so
+   no line of it is cut by the box's edge and a press where one was takes nothing; the terminal is never hidden. */
+.switcher {
+  position: fixed;
+  top: 20vh;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--start-column);
+  max-width: calc(100% - var(--s12) * 2);
+  max-height: calc(80vh - var(--s12));
+  margin: 0 auto;
+  padding: var(--s4) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  outline: none;
+  /* Not quite opaque, on purpose (19 Dec, measured): with square corners a fully opaque box is taken by Chromium's
+     compositor as a cover over the terminal's WebGL canvas, which then stops drawing part of its text in the box's
+     column, also BELOW the box (26,299 px lost at 3264×1836, software and real GPU alike; 0 with round corners).
+     0.999 makes the box non-opaque to the compositor: 0 px lost, the box's own pixels within one level. */
+  opacity: 0.999;
+}
+.switcher[hidden] { display: none; }
+.switcher-rows { display: flex; flex-direction: column; min-height: 0; }
+.switcher-rows .list-body { flex: 0 1 auto; max-height: calc((var(--line-height) * 2 + var(--s16)) * 8); }
+.switcher .switch-entry:hover { background: var(--raised); }
+.switcher .switch-entry.marked { background: var(--raised); box-shadow: inset 2px 0 0 var(--text); }
+.switcher .switch-entry.marked .name { color: var(--text); }
+.switcher .switch-entry.here .name { font-weight: var(--weight-strong); }
+:root[data-colours="coloured"] .switcher .switch-entry.marked { background: var(--text); box-shadow: none; }
+:root[data-colours="coloured"] .switcher .switch-entry.marked :is(.line, .num, .name, .dot, .where, .words, .waited) {
+  color: var(--ground);
+}
+/* Its marked entry's dot in «Coloured labels» stands on the text's colour, as the list's selected row's: no glow, no
+   aura layer; a working one keeps today's breath by opacity (`breath-ground`, accent.css), still under less motion. */
+:root[data-colours="coloured"] .switcher .switch-entry.marked .dot { text-shadow: none; animation: none; }
+:root[data-colours="coloured"] .switcher .switch-entry.marked .dot::after { content: none; }
+:root[data-colours="coloured"] .switcher .switch-entry.marked .dot.alive {
+  animation: breath-ground var(--breath) ease-in-out infinite;
+  text-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-colours="coloured"] .switcher .switch-entry.marked .dot.alive { animation: none; }
+}
+#app:has(> .switcher:not([hidden])) .pane-card { visibility: hidden; }

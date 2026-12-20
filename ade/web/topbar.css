@@ -1,0 +1,85 @@
+/*
+  The top bar's sheet (js/topbar): one row across the window's top, `--topbar` high (36 px at 100 %, following the
+  zoom as every measure does), before the app and outside it (style.css lays the two one over the other), the same in
+  every layout. Linked after control.css (index.html). Its left, the brand: the HAIDES mark (control.css sizes its 24 px
+  drawing) and the name, 10 px after it, 11 px high, dim. The mark's ink, which starts an eighth into its box, stands
+  on the left edge of the word SESSIONS of the manager (the app's side margin and the list head's own: 24 + 12), at
+  that same x in every layout and width. Its right, the group of controls, at the 24 px box and the 8 px step of the
+  pane's line, ending 12 px from the window's edge.
+*/
+#topbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s12);
+  box-sizing: border-box;
+  height: var(--topbar);
+  padding: 0 var(--s12) 0 calc(var(--s24) + var(--s12) - var(--mark-row) / 8);
+  white-space: nowrap;
+}
+
+/* The brand: the mark, then the name; it never gives way. */
+.tb-brand { display: flex; flex: none; align-items: center; gap: var(--s10); }
+#topbar .tb-name { width: auto; height: var(--bar-wordmark); fill: var(--dim); }
+
+/* The right group: from the bar's right end, the pane line's step between its controls. While the session is alone
+   it holds the marks first (js/marks: shown while one has something to say), then help and the way back, drawn at
+   rest (never `visibility: hidden`); last, in every layout, the account. No control of the window's own stands here:
+   fullscreen is the window's key (F11). In a narrow window the marks give way first, their words cut with an
+   ellipsis, and the controls never shrink. */
+.tb-right { display: flex; flex: 0 1 auto; align-items: center; gap: var(--s8); min-width: 0; margin-left: auto; }
+.tb-right > .ctl { flex: none; }
+#topbar #marks { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+#topbar #marks .mark { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* The account (js/account_menu), the group's last control. Signed out (`data-state="out"`), a round orange dot at the
+   icon's top right, ringed with 2 px of the ground over the drawing's edge (an SVG circle on a 10-unit grid: the fill
+   6 px, the ring outside it); in any other state, none. */
+.tb-account { position: relative; }
+.tb-account .tb-dot { display: none; position: absolute; top: 1px; right: 1px; width: var(--s10); height: var(--s10);
+  fill: var(--orange); stroke: var(--ground); stroke-width: 2; }
+.tb-account[data-state="out"] .tb-dot { display: block; }
+
+/* The account's menu: a box fixed under the icon (the module writes its top, the icon's bottom plus `--s6`, and its
+   right, the icon's right edge), over the page's layers (the scroll thumbs stand at 30), framed as the page's lists
+   are: the ground, one line, the page's corner, no shadow. Its width is its own measure; a narrow window keeps 12 px
+   on each side. The head (the method strong, the state dim), the lines that a press or ↵ runs (raised under the
+   pointer and while lit by the keys), the address once asked (text that can be selected), a rule, a dim note that
+   wraps, and a refusal in the problem colour (style.css's `.problem`, not drawn while empty). */
+#tb-menu {
+  position: fixed;
+  z-index: 40;
+  width: var(--account-menu);
+  max-width: calc(100vw - 2 * var(--s12));
+  padding: var(--s6) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  outline: none;
+  white-space: normal;
+}
+#tb-menu .tb-menu-head { display: flex; gap: var(--s10); padding: var(--s6) var(--s14); }
+#tb-menu .tb-menu-strong { font-weight: var(--weight-strong); }
+#tb-menu .tb-menu-line { padding: var(--s6) var(--s14); cursor: pointer; }
+#tb-menu .tb-menu-line:hover, #tb-menu .tb-menu-line.lit { background: var(--raised); }
+#tb-menu .tb-menu-address { padding: var(--s6) var(--s14); overflow-wrap: anywhere; user-select: text; }
+#tb-menu .tb-menu-rule { height: 1px; margin: var(--s6) 0; background: var(--line); }
+#tb-menu .tb-menu-note, #tb-menu .tb-menu-said { padding: var(--s2) var(--s14) var(--s6); }
+
+/* The app's own frame (`data-frame="own"` on the root, js/window_frame): the bar is the window's handle, a drag on it
+   moves the window, and the mark, every control and the marks take their own presses. With the desktop's frame
+   (`system`), in a plain tab or with no frame told, no element drags. */
+:root[data-frame="own"] #topbar { -webkit-app-region: drag; }
+:root[data-frame="own"] #topbar .ctl, :root[data-frame="own"] #topbar #marks { -webkit-app-region: no-drag; }
+
+/* The room of the desktop's own controls, drawn by the host window over the bar's ends while the app draws its own
+   frame and the window is not in fullscreen: the free rectangle is `env(titlebar-area-x)` and
+   `env(titlebar-area-width)`. At the right the bar's content ends where that room starts (12 px from the edge when
+   there is none); at the left the mark moves only if controls stand there, 12 px after them. Each value falls back to
+   no room; a rectangle of width 0 (the values are 0, not absent, where the host draws none) gives no room either:
+   the room is held under 1000 times that width. */
+:root[data-frame="own"]:not([data-fullscreen]) #topbar {
+  padding-left: max(calc(var(--s24) + var(--s12) - var(--mark-row) / 8), calc(env(titlebar-area-x, 0px) + var(--s12)));
+  padding-right: max(var(--s12), min(calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)),
+    calc(env(titlebar-area-width, 0px) * 1000)));
+}

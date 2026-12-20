@@ -1,0 +1,108 @@
+// The panels' rule: the one place that knows which panel is open
+// and what closes it. A person's action in this page that asks to look at something else (select a row, open a
+// file, a tab, a subagent, fold, unfold, the file alone, the next session that waits) closes the open panel first,
+// then sends its command: the call sites send these eight commands only through the senders below. What stays (the panels' own commands,
+// `collapse`, `ls`, a width, stop, restart, delete, a start, every read, `open-link`) never closes one, and nothing
+// pushed from elsewhere does: only this page's person closes a panel. Which panel is open stays local.
+// Imported, it calls nothing (it closes an import cycle through `js/layout` and `js/keymenu`, harmless so).
+import { sendCommand } from "./api.js";                              // the one way out
+import * as panelAbout from "./panel_about.js";                      // the About panel
+import * as panelHelp from "./panel_help.js";                        // the help panel
+import * as panelHistory from "./panel_history.js";                  // the history panel
+import * as panelNew from "./panel_new.js";                          // the new-session panel
+import * as panelSettings from "./panel_settings.js";                // the settings panel
+import { afterSelect, loginRuns } from "./pane_views.js";            // a login a selection ends: said once
+import { getState } from "./store.js";                               // the pane as last pushed
+
+export const LEAVING = new Set(["select", "open-file", "tab", "show-subagent", "fold", "unfold", "centre",
+  "next-waiting"]);                                                  // the names (`next-waiting`: the key `w`)
+
+/**
+ * Close whichever panel is open. A leaving action leaves the focus where the same action leaves it with no panel
+ * (`focus` false); Esc gives it to the terminal, as a panel's own Esc does (`focus` true).
+ * @param {boolean} [focus] give the focus to the terminal, as the panel's own close does
+ * @returns {boolean} whether a panel was open
+ */
+export function closeOpen(focus = false) {
+  const closed = [panelNew.close(focus), panelSettings.close(focus), panelHelp.close(focus),
+    panelHistory.close(focus), panelAbout.close(focus)];             // each says if it was (the fifth: About)
+  return closed.some(Boolean);                                       // one was open
+}
+
+/**
+ * `select`, after the open panel closed; a live login it ends is said once (`js/pane_views`).
+ * @param {object} args its arguments
+ * @returns {Promise<object>} the table's answer
+ */
+export function select(args) {
+  closeOpen();                                                       // the session clicked is shown
+  const ran = loginRuns(getState());                                 // a live login this select ends
+  return sendCommand("select", args).then((answer) => afterSelect(ran, answer));  // then selected; said once
+}
+
+/**
+ * `open-file`, after the open panel closed.
+ * @param {object} args its arguments
+ * @returns {Promise<object>} the table's answer
+ */
+export function openFile(args) {
+  closeOpen();                                                       // the file is shown
+  return sendCommand("open-file", args);                             // then opened
+}
+
+/**
+ * `tab`, after the open panel closed.
+ * @param {object} [args] its arguments
+ * @returns {Promise<object>} the table's answer
+ */
+export function tab(args = {}) {
+  closeOpen();                                                       // the tab is shown
+  return sendCommand("tab", args);                                   // then switched
+}
+
+/**
+ * `show-subagent`, after the open panel closed.
+ * @param {object} [args] its arguments
+ * @returns {Promise<object>} the table's answer
+ */
+export function showSubagent(args = {}) {
+  closeOpen();                                                       // the subagent is shown
+  return sendCommand("show-subagent", args);                         // then picked
+}
+
+/**
+ * `fold`, after the open panel closed.
+ * @returns {Promise<object>} the table's answer
+ */
+export function fold() {
+  closeOpen();                                                       // the session alone, not a panel over it
+  return sendCommand("fold");                                        // then folded
+}
+
+/**
+ * `unfold`, after the open panel closed: the backend decides what comes back (`commands/arrange`).
+ * @returns {Promise<object>} the table's answer
+ */
+export function unfold() {
+  closeOpen();                                                       // the manager, not a panel over it
+  return sendCommand("unfold");                                      // then unfolded, or nothing
+}
+
+/**
+ * `next-waiting`, after the open panel closed (the key `w`).
+ * @returns {Promise<object>} the table's answer
+ */
+export function nextWaiting() {
+  closeOpen();                                                       // the session that waits is shown
+  return sendCommand("next-waiting");                                // then selected, as an arrow selects
+}
+
+/**
+ * `centre`, after the open panel closed.
+ * @param {object} [args] its arguments
+ * @returns {Promise<object>} the table's answer
+ */
+export function centre(args = {}) {
+  closeOpen();                                                       // the file alone is shown
+  return sendCommand("centre", args);                                // then switched
+}

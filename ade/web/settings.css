@@ -1,0 +1,206 @@
+/*
+  The sheet of the settings and help panels, and of the handles while dragged.
+  Linked after files.css (index.html). The panels reuse the shared column pieces of panel.css (`.field-head`,
+  `.rule`, `.prompt-box`, `.act`); no colour is written here: every one is a role variable, and a palette's own
+  swatches arrive as data from the backend.
+*/
+
+/* The settings panel takes the centre: one centred column of at most 600 px, as the new-session panel. */
+.panel-settings, .panel-help {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 100%;
+  max-width: var(--column);
+  outline: none;
+}
+
+/* A list of the panel (palettes, families): rows that clip, `… n more` under them (js/scroll), at most eight. */
+.settings-list { display: flex; flex-direction: column; flex: none; min-height: 0; max-height: calc(var(--field) * 8); }
+
+/* A field row: 32 px, 12 px at the sides, gap 12; the chosen one by the panels' one rule (panel.css). */
+.settings-row {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s12);
+  min-height: var(--field);
+  padding: 0 var(--s12);
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.settings-row.problem { cursor: default; }
+.settings-name { flex: 0 0 var(--theme-name); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* A palette's name as the list shows it, its first letter raised (the name itself stays as in the data). */
+.settings-name::first-letter { text-transform: uppercase; }
+.settings-sub { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+
+/* A palette's swatches: a chip on that palette's ground, padding 4, gap 4, six 12×12 squares; the chip takes the corner,
+   the swatches stay squares in both modes (round, they read as dots). */
+.settings-chip { display: flex; flex: none; gap: var(--s4); padding: var(--s4); border-radius: var(--radius); }
+.settings-swatch { width: var(--swatch); height: var(--swatch); }
+
+/* `+ import a palette…` (32 px, dim) and, opened, its notes (padding 4 12 0, dim), the profiles one click each. */
+.settings-import {
+  display: flex;
+  align-items: center;
+  min-height: var(--field);
+  padding: 0 var(--s12);
+  color: var(--dim);
+  cursor: pointer;
+}
+.settings-note { padding: var(--s4) var(--s12) 0; color: var(--dim); }
+.settings-note:empty { display: none; }
+.settings-pick { color: var(--text); cursor: pointer; }
+.settings-path { margin: var(--s4) 0 0; }
+.settings-input { flex: 1 1 0; min-width: 0; min-height: var(--head); padding: 0; font: inherit; color: var(--text);
+  background: transparent; border: 0; outline: none; }
+.settings-input::placeholder { color: var(--dim); }
+
+/* A 40 px row: the word (dim) takes the room, its controls at the right with a gap of 12. */
+.settings-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s12);
+  min-height: var(--tab);
+  padding: 0 var(--s12);
+  box-sizing: border-box;
+}
+.settings-word { flex: 1 1 auto; color: var(--dim); }
+.settings-end { display: flex; align-items: center; gap: var(--s12); }
+.settings-state { color: var(--dim); }
+
+/* `−` and `+`: 28×28 with a 1 px line; the value centred in 48 px. */
+.settings-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--head);
+  min-height: var(--head);
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  user-select: none;
+}
+.settings-size { min-width: var(--value-box); text-align: center; }
+
+/* A choice or an action of a row (`square` `round`, the switch, the two kinds of file): at least 76 wide, 28
+   high, padding 0 10, a 1 px line; the chosen one by the panels' one rule (panel.css). */
+.settings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: var(--choice);
+  min-height: var(--head);
+  padding: 0 var(--s10);
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The settings in their groups: Look, Alerts and Start, each under its dim head, then «More» and «Account» in boxes
+   of their own; each box of 1 px `line` and the corner, 4 px inside above and below, 4 px under its head and 18 px
+   before the next head; its 40 px lines and its notes 1 px less at the sides, so that their words stand where a list
+   row's do. */
+.settings-box {
+  display: flex;
+  flex-direction: column;
+  margin: var(--s4) 0 var(--s18);
+  padding: var(--s4) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.settings-box > .settings-line, .settings-box > .settings-note { padding-left: calc(var(--s12) - 1px);
+  padding-right: calc(var(--s12) - 1px); }
+/* A folding row (`Theme`, `Font`, «More») is pressed as a whole; its chevron is dim. The values of Look and Alerts are
+   in the text colour (the picked look). «More» stands 20 px further down than a box would; closed, its dim words wrap
+   beside its name; opened, its rows are a second box under it, the import's line as tall as a row. What a closed row
+   holds is built and hidden. */
+.settings-fold { cursor: pointer; }
+.settings-fold .icon { flex: none; color: var(--dim); }
+.settings-box-look .settings-state, .settings-box-alerts .settings-state { color: var(--text); }
+.settings-box-more-row { margin-top: var(--s20); }
+.settings-box-more > .settings-import { min-height: var(--tab); padding: 0 calc(var(--s12) - 1px); }
+.panel-settings [hidden] { display: none; }
+
+/* A refusal under the rows; the foot: `esc close`, a spacer, the dim line. */
+.settings-said { padding: var(--s4) var(--s12) 0; }
+.settings-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s8) var(--s16);
+  min-height: var(--field);
+  padding: 0 var(--s12);
+}
+
+/* The help panel: the same column; a list's line is 24 px, the name in its column, what it does dim. */
+/* The key list shows every chord of the map, however many: no cap a next chord could break; the panel
+   scrolls by the wheel, as every panel. */
+.help-keys { max-height: none; }
+.help-commands { max-height: calc(var(--control) * 10); }
+.help-head { flex: 1 1 auto; }
+.help-row {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s12);
+  min-height: var(--control);
+  padding: 0 var(--s12);
+  white-space: nowrap;
+}
+.help-name { flex: 0 0 var(--help-name); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.help-what { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+/* Help's own lists (the keys, the commands, the dot's legend) and its first line: a meaning wraps onto the lines it
+   needs and a name is never cut, the name on the first line; a one-line row keeps its 24 px (the line, centred by
+   the padding). About's rows and the problem rows keep the one-line rule above. */
+:is(.help-keys, .help-commands, .help-legend) .help-row:not(.problem), .help-row.help-about {
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding-block: calc((var(--control) - var(--line-height)) / 2);
+  white-space: normal;
+}
+:is(.help-keys, .help-commands, .help-legend) .help-row:not(.problem) :is(.help-name, .help-what),
+.help-row.help-about .help-what { overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+.help-row.help-about .help-name { min-height: var(--line-height); }  /* the mark centred on the first line, as before */
+/* Help's first line, About's: a press opens it; its 16 px mark's glow is not clipped by the names' column. */
+.help-about { cursor: pointer; }
+.help-about .help-name { display: flex; align-items: center; overflow: visible; }
+
+/* The About panel (js/panel_about): help's column; on top a column 16 px apart, the mark (its 36-unit drawing 42 px
+   wide in its 56 px box, the glow let out) and the wordmark in the text's colour; then help's rows. A placeholder is
+   dim and dashed (a press does nothing); a real repository is underlined in the text's colour (a press opens it). */
+.about-top { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s16);
+  padding: var(--s8) var(--s12) var(--s24); }
+.about-mark { width: var(--about-mark); height: var(--about-mark); overflow: visible; }
+.wordmark { width: auto; height: var(--wordmark); fill: var(--text); }
+.about-rows .about-placeholder { color: var(--dim); text-decoration: underline dashed; text-underline-offset: 3px; }
+.about-rows .about-link { color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* About's notice: its row grows to the words and they wrap, so both sentences show whole (help's rows cut at one line). */
+.help-row.about-notice { height: auto; padding-block: var(--s6); align-items: flex-start; white-space: normal; }
+.about-notice .help-what { overflow: visible; text-overflow: clip; white-space: normal; }
+
+/* The handles: a drag resizes (js/layout); while one is dragged, the cursor stays and no text is selected. */
+.handle { cursor: col-resize; touch-action: none; }
+html.dragging, html.dragging * { cursor: col-resize !important; user-select: none; }
+
+/* A settings file the start could not use, at the panel's top (yellow, `.problem`); no room while there is none. */
+.settings-problems { display: flex; flex-direction: column; gap: var(--s4); margin-bottom: var(--s16); }
+.settings-problems:empty { display: none; }
+
+/* The kept widths (js/layout): the file pane is `--file-width` wide, its frame included; never dragged, the page's
+   rule, min(460, max(300, 40vw)) inside its 1 px frame (this sheet is the width's one owner);
+   in a narrow window an open file takes the centre's place instead of splitting it (decided by the page). */
+#filepane { width: var(--file-width, calc(min(var(--file-max), max(var(--file-min), 40vw)) + 2px)); box-sizing: border-box; }
+#app[data-file-only] #pane { display: none; }
+#app[data-file-only] #filepane { grid-column: 3 / -1; width: auto; }
+/* Where the narrow rule gives the file the centre's place, the file head's «file alone» control has nothing to do
+   (js/layout, the narrow rule's one owner, says so on #app). */
+#app[data-file-narrow] .file-alone { display: none; }

@@ -1,0 +1,4 @@
+# The packaging build's own Python tool, pinned. `packaging/build.py lock` adds the app's three
+# libraries from pyproject.toml, resolves every dependency under constraints.txt, and writes requirements.txt with
+# one hash per wheel; the image installs requirements.txt alone, `pip --require-hashes`.
+pyinstaller==6.22.3

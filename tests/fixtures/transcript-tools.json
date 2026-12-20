@@ -1,0 +1,502 @@
+{
+ "claude_version": "2.1.322",
+ "recorded": "2026-11-13",
+ "source_kind": "json",
+ "data": [
+  {
+   "kind": "prompt",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000001",
+    "isSidechain": false,
+    "promptId": "00000000-0000-4000-8000-000000000002",
+    "type": "user",
+    "message": {
+     "role": "user",
+     "content": "made-up text 1"
+    },
+    "uuid": "00000000-0000-4000-8000-000000000003",
+    "timestamp": "2026-11-11T12:37:37.859Z",
+    "permissionMode": "auto",
+    "origin": {
+     "kind": "human"
+    },
+    "promptSource": "typed",
+    "turnOrigin": "human",
+    "turnPosition": {
+     "promptIndex": 1,
+     "turnIndex": 1
+    },
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  },
+  {
+   "kind": "prompt",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000005",
+    "isSidechain": false,
+    "promptId": "00000000-0000-4000-8000-000000000006",
+    "type": "user",
+    "message": {
+     "role": "user",
+     "content": "made-up text 1"
+    },
+    "uuid": "00000000-0000-4000-8000-000000000007",
+    "timestamp": "2026-11-11T12:37:52.196Z",
+    "permissionMode": "auto",
+    "origin": {
+     "kind": "human"
+    },
+    "promptSource": "typed",
+    "turnOrigin": "human",
+    "turnPosition": {
+     "promptIndex": 2,
+     "turnIndex": 2
+    },
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  },
+  {
+   "kind": "tool-result",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000008",
+    "isSidechain": false,
+    "promptId": "00000000-0000-4000-8000-000000000002",
+    "type": "user",
+    "message": {
+     "role": "user",
+     "content": [
+      {
+       "tool_use_id": "toolu_madeup000001",
+       "type": "tool_result",
+       "content": "made-up text 3"
+      }
+     ]
+    },
+    "uuid": "00000000-0000-4000-8000-000000000009",
+    "timestamp": "2026-11-11T12:37:41.019Z",
+    "toolUseResult": {
+     "type": "text",
+     "file": {
+      "filePath": "made-up text 4",
+      "content": "made-up text 5",
+      "numLines": 47,
+      "startLine": 1,
+      "totalLines": 47
+     }
+    },
+    "sourceToolAssistantUUID": "00000000-0000-4000-8000-000000000008",
+    "permissionDecision": {
+     "decision": "accept",
+     "source": "config",
+     "reasonType": "other"
+    },
+    "session_id": "00000000-0000-4000-8000-000000000004",
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  },
+  {
+   "kind": "Write",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000010",
+    "isSidechain": false,
+    "message": {
+     "model": "claude-fable-5-2",
+     "id": "msg_madeup000002",
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_madeup000003",
+       "name": "Write",
+       "input": {
+        "file_path": "/home/user/project-1/designs/made-up-design.md",
+        "content": "made-up text 7"
+       },
+       "caller": {
+        "type": "direct"
+       }
+      }
+     ],
+     "container": null,
+     "stop_reason": "tool_use",
+     "stop_sequence": null,
+     "stop_details": null,
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1815,
+      "cache_read_input_tokens": 371095,
+      "output_tokens": 8481,
+      "output_tokens_details": {
+       "thinking_tokens": 192
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 1815,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 8481,
+        "cache_read_input_tokens": 371095,
+        "cache_creation_input_tokens": 1815,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 1815
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "input_transformations": [],
+     "diagnostics": null,
+     "context_management": null
+    },
+    "toolInputStreamMs": 65775,
+    "wireToolInputs": {
+     "toolu_madeup000003": {
+      "file_path": "/home/user/project-1/designs/made-up-design.md",
+      "content": "made-up text 7"
+     }
+    },
+    "serverClassifierRequest": "00000000-0000-4000-8000-000000000011",
+    "apiBlockIndex": 1,
+    "requestId": "req_madeup000004",
+    "requestRef": "00000000-0000-4000-8000-000000000012",
+    "requestedModel": "claude-fable-5-2",
+    "promptCacheRequested": "1h",
+    "type": "assistant",
+    "uuid": "00000000-0000-4000-8000-000000000013",
+    "timestamp": "2026-11-11T13:09:08.187Z",
+    "advisorModel": "claude-fable-5-2",
+    "effort": "xhigh",
+    "perTurnEffort": "xhigh",
+    "session_id": "00000000-0000-4000-8000-000000000004",
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  },
+  {
+   "kind": "Write",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000013",
+    "isSidechain": false,
+    "message": {
+     "model": "claude-fable-5-2",
+     "id": "msg_madeup000002",
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_madeup000005",
+       "name": "Write",
+       "input": {
+        "file_path": "/home/user/project-1/records/made-up-questions.md",
+        "content": "made-up text 8"
+       },
+       "caller": {
+        "type": "direct"
+       }
+      }
+     ],
+     "container": null,
+     "stop_reason": "tool_use",
+     "stop_sequence": null,
+     "stop_details": null,
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1815,
+      "cache_read_input_tokens": 371095,
+      "output_tokens": 8481,
+      "output_tokens_details": {
+       "thinking_tokens": 192
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 1815,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 8481,
+        "cache_read_input_tokens": 371095,
+        "cache_creation_input_tokens": 1815,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 1815
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "input_transformations": [],
+     "diagnostics": null,
+     "context_management": null
+    },
+    "toolInputStreamMs": 8761,
+    "wireToolInputs": {
+     "toolu_madeup000005": {
+      "file_path": "/home/user/project-1/records/made-up-questions.md",
+      "content": "made-up text 8"
+     }
+    },
+    "serverClassifierRequest": "00000000-0000-4000-8000-000000000011",
+    "apiBlockIndex": 2,
+    "requestId": "req_madeup000004",
+    "requestRef": "00000000-0000-4000-8000-000000000012",
+    "requestedModel": "claude-fable-5-2",
+    "promptCacheRequested": "1h",
+    "type": "assistant",
+    "uuid": "00000000-0000-4000-8000-000000000014",
+    "timestamp": "2026-11-11T13:09:16.955Z",
+    "advisorModel": "claude-fable-5-2",
+    "effort": "xhigh",
+    "perTurnEffort": "xhigh",
+    "session_id": "00000000-0000-4000-8000-000000000004",
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  },
+  {
+   "kind": "Edit",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000015",
+    "isSidechain": false,
+    "message": {
+     "model": "claude-fable-5-2",
+     "id": "msg_madeup000006",
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_madeup000007",
+       "name": "Edit",
+       "input": {
+        "replace_all": false,
+        "file_path": "/home/user/project-1/Task/made-up-notes.md",
+        "old_string": "made-up text 10",
+        "new_string": "made-up text 11"
+       },
+       "caller": {
+        "type": "direct"
+       }
+      }
+     ],
+     "container": null,
+     "stop_reason": "tool_use",
+     "stop_sequence": null,
+     "stop_details": null,
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 16005,
+      "cache_read_input_tokens": 315828,
+      "output_tokens": 1734,
+      "output_tokens_details": {
+       "thinking_tokens": 1078
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 16005,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 1734,
+        "cache_read_input_tokens": 315828,
+        "cache_creation_input_tokens": 16005,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 16005
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "input_transformations": [],
+     "diagnostics": null,
+     "context_management": null
+    },
+    "toolInputStreamMs": 1484,
+    "wireToolInputs": {
+     "toolu_madeup000007": {
+      "file_path": "/home/user/project-1/Task/made-up-notes.md",
+      "old_string": "made-up text 10",
+      "new_string": "made-up text 11"
+     }
+    },
+    "serverClassifierRequest": "00000000-0000-4000-8000-000000000016",
+    "apiBlockIndex": 1,
+    "requestId": "req_madeup000008",
+    "requestRef": "00000000-0000-4000-8000-000000000017",
+    "requestedModel": "claude-fable-5-2",
+    "promptCacheRequested": "1h",
+    "type": "assistant",
+    "uuid": "00000000-0000-4000-8000-000000000018",
+    "timestamp": "2026-11-11T12:58:15.697Z",
+    "advisorModel": "claude-fable-5-2",
+    "effort": "xhigh",
+    "perTurnEffort": "xhigh",
+    "session_id": "00000000-0000-4000-8000-000000000004",
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  },
+  {
+   "kind": "Edit",
+   "version": "2.1.322",
+   "line": {
+    "parentUuid": "00000000-0000-4000-8000-000000000019",
+    "isSidechain": false,
+    "message": {
+     "model": "claude-fable-5-2",
+     "id": "msg_madeup000009",
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_madeup000010",
+       "name": "Edit",
+       "input": {
+        "replace_all": false,
+        "file_path": "/home/user/project-1/Task/made-up-notes.md",
+        "old_string": "made-up text 12",
+        "new_string": "made-up text 13"
+       },
+       "caller": {
+        "type": "direct"
+       }
+      }
+     ],
+     "container": null,
+     "stop_reason": "tool_use",
+     "stop_sequence": null,
+     "stop_details": null,
+     "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 662,
+      "cache_read_input_tokens": 333789,
+      "output_tokens": 510,
+      "output_tokens_details": {
+       "thinking_tokens": 0
+      },
+      "server_tool_use": {
+       "web_search_requests": 0,
+       "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+       "ephemeral_1h_input_tokens": 662,
+       "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+       {
+        "input_tokens": 2,
+        "output_tokens": 510,
+        "cache_read_input_tokens": 333789,
+        "cache_creation_input_tokens": 662,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 662
+        },
+        "type": "message"
+       }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+     },
+     "input_transformations": [],
+     "diagnostics": null,
+     "context_management": null
+    },
+    "toolInputStreamMs": 2405,
+    "wireToolInputs": {
+     "toolu_madeup000010": {
+      "file_path": "/home/user/project-1/Task/made-up-notes.md",
+      "old_string": "made-up text 12",
+      "new_string": "made-up text 13"
+     }
+    },
+    "serverClassifierRequest": "00000000-0000-4000-8000-000000000020",
+    "apiBlockIndex": 0,
+    "requestId": "req_madeup000011",
+    "requestRef": "00000000-0000-4000-8000-000000000021",
+    "requestedModel": "claude-fable-5-2",
+    "promptCacheRequested": "1h",
+    "type": "assistant",
+    "uuid": "00000000-0000-4000-8000-000000000022",
+    "timestamp": "2026-11-11T12:58:33.773Z",
+    "advisorModel": "claude-fable-5-2",
+    "effort": "xhigh",
+    "perTurnEffort": "xhigh",
+    "session_id": "00000000-0000-4000-8000-000000000004",
+    "userType": "external",
+    "entrypoint": "cli",
+    "cwd": "/home/user/project-1",
+    "sessionId": "00000000-0000-4000-8000-000000000004",
+    "version": "2.1.322",
+    "gitBranch": "made-up text 2"
+   }
+  }
+ ]
+}

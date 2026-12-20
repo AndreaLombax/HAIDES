@@ -1,0 +1,95 @@
+/*
+  The edge peek's sheet (js/peek; «The edge peek»): a region that is not shown on this page
+  (the left bar, the key menu, or the file a fold put away; the top line's region went), shown over the
+  centre while the pointer rests
+  at its edge of the window. Linked after control.css (index.html). The one sheet that styles other sheets' regions,
+  and only while a region carries the class `peek` and the page's `hidden` together: a region shown for real is drawn
+  by its own sheet alone, as before.
+  `[hidden]` wipes each region's display (style.css), so each one's is restated here with !important (the bar a flex
+  column, bar.css; the key menu a grid, centre.css; the file pane a flex column, diff.css). A
+  peek is out of the flow (fixed): the grid and the centre keep their boxes and the terminal its size. Its z-index is
+  over the widget's layers (vendor/xterm.css: up to 11) and the strip's list (files.css: 10), which come after the bar
+  in the page. Its ground is the window's, with one line toward the centre; its inside is drawn by
+  the region's own sheet, at the window's margins.
+*/
+
+/* Every peek: out of the flow, over the centre, on the window's ground. */
+#bar.peek[hidden], #keymenu.peek[hidden], #filepane.peek[hidden] {
+  position: fixed;
+  z-index: 20;
+  margin: 0;
+  background: var(--ground);
+}
+
+/* The left bar: down the window's left edge from the top bar's bottom (nothing of a peek is drawn over the top bar),
+   its rows where they are when it is shown (the room under the top bar, 4, and the window's margins, 24 at the side,
+   16 at the bottom: style.css's `#app`), the line at its right. Its width is bar.css's. */
+#bar.peek[hidden] {
+  display: flex !important;
+  top: var(--topbar);
+  bottom: 0;
+  left: 0;
+  padding: var(--s4) var(--s16) var(--s16) var(--s24);
+  border-right: 1px solid var(--line);
+}
+/* The three lists reach the peek's two edges, so that the band under the pointer (accent.css) runs across the whole
+   peek as across the bar shown: each list's scroller goes out by the peek's side margins (above) and is padded in by
+   as much again, its rows where they were; the Sessions region, which clips as every list does (style.css), lets
+   them through at its sides only. */
+#bar.peek[hidden] :is(#sessions > .rows, #files > .tree, #artifacts > .pages) > .list-body {
+  margin-left: calc(-1 * var(--s24));
+  margin-right: calc(-1 * var(--s16));
+}
+#bar.peek[hidden] #sessions > .rows > .list-body { padding-left: var(--s24); padding-right: var(--s16); }
+#bar.peek[hidden] :is(#files > .tree, #artifacts > .pages) > .list-body {
+  padding-left: calc(var(--s12) + var(--s24));
+  padding-right: calc(var(--s12) + var(--s16));
+}
+#bar.peek[hidden] #sessions > .rows { overflow-x: visible; overflow-y: clip; }
+/* The Sessions head's end in the peek: the chevron would hide a bar that is not shown, so the arrow that keeps the
+   list is drawn in its place (js/sessions_head builds both; bar.css leaves the keep arrow out elsewhere). */
+#bar.peek[hidden] #sessions .section-head > .bar-keep { display: inline-flex; }
+#bar.peek[hidden] #sessions .section-head > .bar-hide { display: none; }
+
+/* The key menu: along the bottom edge, the window's width as when shown, the line over it. */
+#keymenu.peek[hidden] {
+  display: grid !important;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--s12) var(--s24);
+  border-top: 1px solid var(--line);
+}
+
+/* The file a fold put away: down the right edge from the top bar's bottom, its width settings.css's, its own frame
+   (diff.css) the line toward the centre. A look: the controls that act on an open file (the copy, × and «file alone»)
+   are not drawn. */
+#filepane.peek[hidden] {
+  display: flex !important;
+  top: var(--topbar);
+  right: 0;
+  bottom: 0;
+}
+#filepane.peek[hidden] .file-copy, #filepane.peek[hidden] .file-close,
+#filepane.peek[hidden] .file-alone { display: none; }
+
+/* The slide: a peek comes in from fully outside its edge
+   and goes back to it, 150 ms each way, ease-out in and ease-in out, on `transform` alone (nothing is laid out again,
+   the centre and the terminal keep their boxes, the z-index, ground and line stay). js/peek sets `peek-in` and
+   `peek-out` for the two slides, on a region that carries the page's `hidden` (one shown for real never slides); the
+   out keeps its last frame until the class goes. Under `prefers-reduced-motion` nothing slides. */
+@keyframes peek-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes peek-out-left { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes peek-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes peek-out-right { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes peek-in-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes peek-out-bottom { from { transform: none; } to { transform: translateY(100%); } }
+#bar.peek.peek-in[hidden] { animation: peek-in-left 150ms ease-out; }
+#bar.peek.peek-out[hidden] { animation: peek-out-left 150ms ease-in forwards; }
+#filepane.peek.peek-in[hidden] { animation: peek-in-right 150ms ease-out; }
+#filepane.peek.peek-out[hidden] { animation: peek-out-right 150ms ease-in forwards; }
+#keymenu.peek.peek-in[hidden] { animation: peek-in-bottom 150ms ease-out; }
+#keymenu.peek.peek-out[hidden] { animation: peek-out-bottom 150ms ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  #bar.peek[hidden], #keymenu.peek[hidden], #filepane.peek[hidden] { animation: none !important; }
+}

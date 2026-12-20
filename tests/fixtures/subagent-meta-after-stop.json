@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.322",
+ "recorded": "2026-11-12",
+ "source_kind": "json",
+ "data": {
+  "read_after_the_end_row_stopped_P3": {
+   "agent-a10c4cbb094cbabc3.meta.json": {
+    "finished": true,
+    "description": "made-up text 1",
+    "agentType": "general-purpose"
+   },
+   "agent-aee10dd807cff037c.meta.json": {
+    "finished": true,
+    "description": "made-up text 2",
+    "agentType": "general-purpose"
+   }
+  }
+ }
+}

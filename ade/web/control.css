@@ -1,0 +1,44 @@
+/*
+  The marks' sheet: the keys switch's mark, the notice of an outside command (#marks), and the HAIDES mark
+  (js/mark) as the top bar's control and in the help panel. Linked after settings.css (index.html).
+  The region's frame is centre.css's (#marks: in the line over the session, before its controls, or in the top bar's
+  right group while the session is alone, topbar.css; gone when empty). Neither mark has a drawing of its own: each is a dim word and a box filled in a
+  role with the ground's ink and padding 0 8, written inline so that the space between them is the font's own.
+*/
+
+/* A mark: one line, dim, never wrapped inside the 40 px tab row. */
+#marks .mark { white-space: nowrap; color: var(--dim); }
+
+/* The box of a mark: the ground's ink on the role's fill, the one corner (every filled block has it). */
+#marks .mark-box { padding: 0 var(--s8); border-radius: var(--radius); color: var(--ground); }
+
+/* The keys switch, on until its end: orange (a person's go that runs out). */
+#marks .mark-keys .mark-box { background: var(--orange); }
+
+/* The notice of an outside command: its name on yellow, a warning that the view moved from outside the window. */
+#marks .mark-outside .mark-box { background: var(--yellow); }
+
+/* The HAIDES mark (js/mark): the glow let out of the box; the stem, the bar and the quiet pane dim, the lit square in
+   the accent. Its 16 px drawing (`--mark`) where it is not a control (About's line in the help panel); as the control
+   (`.mark-row`: the person, «the H logo is too small») its 24 px drawing filling its 24 px box, which never shrinks.
+   It has one place, the window's top bar's left end (topbar.css), in every layout. Every control's icon, beside it or
+   anywhere in the window, is 16 px (`--icon`, style.css): none is larger. */
+.mark-svg { width: var(--mark); height: var(--mark); overflow: visible; }
+.mark-svg.mark-row { width: var(--mark-row); height: var(--mark-row); }
+.mark-rest { fill: var(--dim); }
+.mark-lit { fill: var(--accent); }
+.mark-ctl { flex: none; }
+/* The start card's mark (js/card_empty): the 36-unit mark in its 48-unit box, the glow let out of the box, in colour
+   with its aura at its own size (`card-first`), the name under it in the text colour. */
+.card-mark { width: var(--card-mark); height: var(--card-mark); overflow: visible; }
+.card-first { width: var(--first-mark); height: var(--first-mark); }
+.pane-card .wordmark { height: var(--first-wordmark); fill: var(--text); }
+
+/* Its caller, dim: a long session name ends in an ellipsis rather than squeezing the tabs. */
+#marks .mark-caller {
+  display: inline-block;
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}

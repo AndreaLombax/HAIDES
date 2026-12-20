@@ -1,0 +1,5 @@
+# A RECONSTRUCTION, not a file taken from a release build: the shape of the `app-update.yml` a loopback test build
+# writes into the resources (the builder's `generic` provider), with the https address a release build names.
+provider: generic
+url: https://github.com/Asynchronousx/HAIDES/releases/latest/download
+updaterCacheDirName: haides-updater

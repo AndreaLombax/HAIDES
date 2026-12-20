@@ -1,0 +1,43 @@
+{
+	"$schema": "vscode://schemas/color-theme",
+	"name": "Made-up Open Dark",
+	"type": "dark",
+	"include": "./made-up-base.json",
+	// Written by hand for ade's tests, in the layout of VS Code's default themes. Every colour is made up.
+	"colors": {
+		"editor.background": "#1A1C24",
+		"editor.foreground": "#dcdfe6",
+		"editorCursor.foreground": "#f0d264",
+		"terminal.background": "#15171e",
+		"terminal.foreground": "#d0d4dc",
+		/* the sixteen terminal colours */
+		"terminal.ansiBlack": "#22252e",
+		"terminal.ansiRed": "#d9534f",
+		"terminal.ansiGreen": "#5cb85c",
+		"terminal.ansiYellow": "#d4b44a",
+		"terminal.ansiBlue": "#4a90d9",
+		"terminal.ansiMagenta": "#b06ad9",
+		"terminal.ansiCyan": "#3fb6b2",
+		"terminal.ansiWhite": "#c8ccd4",
+		"terminal.ansiBrightBlack": "#5a5f6bff",
+		"terminal.ansiBrightRed": "#f06560",
+		"terminal.ansiBrightGreen": "#7ad67a",
+		"terminal.ansiBrightYellow": "#F0D264",
+		"terminal.ansiBrightBlue": "#6aa8f0",
+		"terminal.ansiBrightMagenta": "#c98af0",
+		"terminal.ansiBrightCyan": "#5fd0cc",
+		"terminal.ansiBrightWhite": "#f2f4f8",
+		"terminalCursor.foreground": "#ffcc66",
+	},
+	"tokenColors": [
+		{
+			"name": "Comments // and /* inside a string, ]",
+			"scope": "comment",
+			"settings": {
+				"foreground": "#6b7280",
+				"fontStyle": "italic"
+			}
+		},
+	],
+	"semanticHighlighting": true
+}

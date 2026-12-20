@@ -1,0 +1,58 @@
+{
+ "claude_version": "2.1.x",
+ "recorded": "2026-12-07",
+ "source_kind": "json",
+ "_note": "Shape of a claude.ai artifacts-connector publish as Claude Code 2.1.x records it, read on 2026-12-07 from the orchestrator's own session transcript (one publish_version call) and scrubbed: every value made up, the keys and nesting exact. A success carries no is_error key on the tool_result block. The tool name's server part (claude-artifacts) may differ by install; match the suffix.",
+ "data": [
+  {
+   "kind": "publish_version call",
+   "line": {
+    "type": "assistant",
+    "message": {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_made_up_0001",
+       "name": "mcp__claude-artifacts__publish_version",
+       "input": {
+        "title": "Made-up page",
+        "icon": "logo",
+        "content": "<!DOCTYPE html>… (the whole page; never kept)"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "publish_version result",
+   "line": {
+    "type": "user",
+    "sourceToolAssistantUUID": "<the assistant line's uuid>",
+    "mcpMeta": "<present on real lines>",
+    "message": {
+     "role": "user",
+     "content": [
+      {
+       "tool_use_id": "toolu_made_up_0001",
+       "type": "tool_result",
+       "content": [
+        {
+         "type": "text",
+         "text": "{\"contract\":\"0.0.0\",\"favicon\":\"\",\"folder_audience\":\"owner\",\"history\":[\"1700000000-abcd\"],\"minContract\":\"0.0.0\",\"preferredContract\":\"0.2.103\",\"read\":\"owner\",\"seq\":1,\"slug\":\"00000000-0000-4000-8000-000000000000\",\"title\":\"Made-up page\",\"updated_at\":\"2026-12-07T15:27:32Z\",\"url\":\"https://claude.ai/artifact/MadeUpSlug0000000000\",\"version\":\"1700000000-abcd\",\"wake\":{\"reason\":\"no_address\",\"state\":\"not_armed\"}}"
+        }
+       ]
+      }
+     ]
+    },
+    "toolUseResult": [
+     {
+      "type": "text",
+      "text": "{\"contract\":\"0.0.0\",\"favicon\":\"\",\"folder_audience\":\"owner\",\"history\":[\"1700000000-abcd\"],\"minContract\":\"0.0.0\",\"preferredContract\":\"0.2.103\",\"read\":\"owner\",\"seq\":1,\"slug\":\"00000000-0000-4000-8000-000000000000\",\"title\":\"Made-up page\",\"updated_at\":\"2026-12-07T15:27:32Z\",\"url\":\"https://claude.ai/artifact/MadeUpSlug0000000000\",\"version\":\"1700000000-abcd\",\"wake\":{\"reason\":\"no_address\",\"state\":\"not_armed\"}}"
+     }
+    ]
+   }
+  }
+ ]
+}

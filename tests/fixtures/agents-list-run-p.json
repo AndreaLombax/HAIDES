@@ -1,0 +1,40 @@
+{
+ "claude_version": "2.1.322",
+ "recorded": "2026-11-12",
+ "source_kind": "json",
+ "data": [
+  {
+   "pid": 3820315,
+   "id": "00000001",
+   "cwd": "/home/user/project-1",
+   "kind": "background",
+   "startedAt": 1794508137025,
+   "sessionId": "00000000-0000-4000-8000-000000000001",
+   "name": "made-up text 1",
+   "status": "idle",
+   "state": "done"
+  },
+  {
+   "pid": 999824,
+   "id": "00000002",
+   "cwd": "/home/user/project-1",
+   "kind": "background",
+   "startedAt": 1794508516953,
+   "sessionId": "00000000-0000-4000-8000-000000000002",
+   "name": "made-up text 2",
+   "status": "idle",
+   "state": "done"
+  },
+  {
+   "pid": 1004599,
+   "id": "00000003",
+   "cwd": "/home/user/project-1",
+   "kind": "background",
+   "startedAt": 1794508531342,
+   "sessionId": "00000000-0000-4000-8000-000000000003",
+   "name": "made-up text 3",
+   "status": "busy",
+   "state": "working"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+/*
+  The notice's sheet (js/notice): the line at the top of the window that names a session needing you or ready while
+  the page is in front. Linked last in index.html. The shared classes (`dot`, the tones, `dim`) are style.css's.
+*/
+
+/* The layer: out of the flow (fixed), centred on the window, over the content and over the widget's layers and the
+   peeks (20); nothing moves for it. Its one line (js/notice draws one, in every layout) stands in the top bar's row:
+   the bar's middle less half its own height (4 px under the window's top at 100 %), between the bar's brand and its
+   right group, over nothing of the content: it never covers a tab nor catches a tab's press. The layer takes no
+   pointer: a press beside the line is the bar's or the page's under it. */
+#notice {
+  position: fixed;
+  top: calc((var(--topbar) - var(--head)) / 2);
+  left: 0;
+  right: 0;
+  z-index: 22;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* A line: framed as the app's floating lists are (1 px in the `line` role, the one corner, the window's ground), one
+   line of a head's height (28 px), 14 px at its sides, 10 px between its parts: the dot, the name (bold), the words. At
+   most a panel's column wide, and never wider than the room the top bar leaves it (`--notice-room`, written on the
+   layer by js/topbar: twice the smaller distance from the window's middle to the brand or to the right group, less
+   12 px each side), so that it covers neither the mark, the name nor a control; a long name is cut with `…`. The
+   pointer over it: the raised ground. */
+.notice-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s10);
+  box-sizing: border-box;
+  min-height: var(--head);
+  max-height: var(--head);
+  max-width: min(var(--column), var(--notice-room, var(--column)));
+  padding: 0 var(--s14);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ground);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.notice-line:hover { background: var(--raised); }
+/* In the app's own frame the line stands on the window's handle (topbar.css): it takes its own press, never a drag. */
+:root[data-frame="own"] .notice-line { -webkit-app-region: no-drag; }
+.notice-line .dot, .notice-line .dim { flex: none; }
+.notice-line .notice-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: var(--weight-strong); }

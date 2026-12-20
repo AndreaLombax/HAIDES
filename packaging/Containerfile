@@ -1,0 +1,58 @@
+# The packaging build's one image: the release's floor, glibc 2.35 (Ubuntu 22.04 LTS), with the
+# build's own tools, every download pinned. Built by `packaging/build.py image` (context: this folder, `out/` left
+# out by `.containerignore`); `packaging/build.py lock` builds the `base` stage alone to write the two lockfiles;
+# `tools/ci_container.sh` builds the `ci` stage alone to run a CI's checks. `build.py image` builds the LAST stage,
+# so the packaging stage, `tools`, stays last (a check of the fast suite pins it).
+# Nothing here runs on the host: every step of the build is a `podman run --rm` of this image.
+
+# The `fetch` stage · the interpreter and Node, fetched by checksum and unpacked, so the final image keeps no archive
+FROM docker.io/library/ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS fetch
+# python-build-standalone 20261124, CPython 3.14.10, stripped, shared libpython (sha256 from the release's SHA256SUMS)
+ADD --checksum=sha256:73ee0629c19e9f87077f318cd50d7e703137c274479ce8e8fd5723e75c86c9bc https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.14.10%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz /tmp/python.tar.gz
+# Node 24.22.3 LTS (sha256 from nodejs.org's SHASUMS256.txt)
+ADD --checksum=sha256:061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2 https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.gz /tmp/node.tar.gz
+# Both unpacked under /opt: the interpreter's archive holds `python/`, Node's its own top folder
+RUN mkdir -p /opt/node && tar -xzf /tmp/python.tar.gz -C /opt && tar -xzf /tmp/node.tar.gz -C /opt/node --strip-components=1
+
+# The `base` stage · the floor with its system tools, from a dated snapshot of Ubuntu's archive
+FROM docker.io/library/ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS base
+# The one CA root apt needs to reach the snapshot over https before `ca-certificates` is there (ISRG Root X1,
+# certificate sha256 fingerprint 96bcec06…08c6); the stock image has no CA store, and the snapshot is https only
+ADD --checksum=sha256:22b557a27055b33606b6559f37703928d3e4ad79f110b407d04986e1843543d1 https://letsencrypt.org/certs/isrgrootx1.pem /etc/apt/isrg-root-x1.pem
+# apt from the snapshot of 2026-11-28 only (the three pockets); binutils (objdump: PyInstaller), rpm (rpmbuild:
+# electron-builder's rpm), xz-utils (the deb's data), ca-certificates (pip and npm over https)
+RUN chmod 644 /etc/apt/isrg-root-x1.pem \
+ && printf 'deb https://snapshot.ubuntu.com/ubuntu/20261128T000000Z %s main universe\n' jammy jammy-updates jammy-security > /etc/apt/sources.list \
+ && apt-get -q -o Acquire::https::CaInfo=/etc/apt/isrg-root-x1.pem update \
+ && DEBIAN_FRONTEND=noninteractive apt-get -q -o Acquire::https::CaInfo=/etc/apt/isrg-root-x1.pem install -y --no-install-recommends ca-certificates binutils rpm xz-utils \
+ && apt-get clean && find /var/lib/apt/lists -type f -delete
+# The interpreter and Node, unpacked in the `fetch` stage
+COPY --from=fetch /opt/python /opt/python
+COPY --from=fetch /opt/node /opt/node
+# The non-root user every Electron start in a container runs as (Chromium refuses its sandbox for root)
+RUN useradd --create-home --uid 1000 --shell /bin/bash builder
+# The pinned tools first on the PATH; no .pyc written beside a mounted source
+ENV PATH=/opt/python/bin:/opt/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PYTHONDONTWRITEBYTECODE=1
+
+# The `ci` stage · a CI's checks (`tools/ci_checks.sh`): the floor's interpreter and Node, with git from the same
+# snapshot of the archive (the guard lists files through it; several checks make throwaway repositories); run as
+# `builder`, never root (a check relies on a permission that root would bypass). Never the file's last stage.
+FROM base AS ci
+# git alone, no recommended package; the lists emptied after, as in `base`
+RUN apt-get -q -o Acquire::https::CaInfo=/etc/apt/isrg-root-x1.pem update \
+ && DEBIAN_FRONTEND=noninteractive apt-get -q -o Acquire::https::CaInfo=/etc/apt/isrg-root-x1.pem install -y --no-install-recommends git \
+ && apt-get clean && find /var/lib/apt/lists -type f -delete
+# The checks' user and its home, where the tree is copied and its environment made
+USER builder
+WORKDIR /home/builder
+
+# The `tools` stage · the build's own Python and Node tools, each from its lockfile
+FROM base AS tools
+# The two lockfiles (written by `packaging/build.py lock`) and the Node tools' manifest
+COPY requirements.txt package.json package-lock.json /opt/build/
+# PyInstaller and the app's three libraries with every dependency, wheels only, each by its hash
+RUN python3 -m pip install --no-cache-dir --root-user-action=ignore --require-hashes --only-binary :all: -r /opt/build/requirements.txt
+# electron-builder exactly as the lockfile says, no install script run
+RUN cd /opt/build && npm ci --ignore-scripts --no-audit --no-fund && npm cache clean --force
+# electron-builder on the PATH
+ENV PATH=/opt/build/node_modules/.bin:/opt/python/bin:/opt/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin

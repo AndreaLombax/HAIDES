@@ -1,0 +1,190 @@
+/*
+  The sheet of the Diff tab and the file pane. Linked after
+  panel.css (index.html). Every colour is a role of the palette; a line's ground is `diff-added` or `diff-removed`.
+*/
+
+/* The file pane, to the right of the centre. */
+#filepane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Its column, its head over its body; its width (the page's rule, or the kept one) is settings.css's alone. */
+#filepane {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The head, 40 px: the blue file icon, the path (cut with …), `×` 28×28 dim; ruled underneath. */
+.file-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  flex: none;
+  min-height: var(--tab);
+  box-sizing: border-box;
+  padding: 0 var(--s6) 0 var(--s16);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.file-head .path { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.file-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--head);
+  min-height: var(--head);
+  color: var(--dim);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The body: the lines inside a 12 16 margin, scrolled by the wheel with no bar; text in the syntax roles. */
+.file-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: var(--s12) var(--s16);
+}
+.syn-keyword { color: var(--syntax-keyword); }
+.syn-string { color: var(--syntax-string); }
+.syn-comment { color: var(--syntax-comment); }
+.syn-number { color: var(--syntax-number); }
+.syn-name { color: var(--syntax-name); }
+
+/* The Diff tab's column: inside the tab's margin, scrolled by the wheel, no bar of its own (a thumb, scroll_bars.css); the browser's
+   own scroll anchoring off: js/diff_files keeps the column on a head. */
+.diff-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  overflow-anchor: none;
+}
+
+/* The summary line and the notes under it: dim words, then what could not be read in yellow (.problem). */
+.diff-summary { color: var(--dim); }
+.diff-note { color: var(--dim); }
+
+/* The filter's line (from 12 files of the first group on): 10 px under the summary, 24 px, a dim `/`
+   then the field in the index's size and font, no box and no ring; its placeholder dim; the index 10 px under it. */
+.diff-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: var(--control);
+  margin-top: var(--s10);
+}
+.diff-filter-mark { flex: none; color: var(--dim); }
+.diff-filter input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+.diff-filter input::placeholder { color: var(--dim); }
+
+/* The index, 10 px under the summary: one 24 px line per file, icon, path, tag, counts, 8 px apart. */
+.diff-index { margin-top: var(--s10); }
+.diff-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: var(--control);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.diff-entry .path, .diff-head .path { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.diff-entry .path.gone { text-decoration: line-through; }
+.diff-entry.listed { color: var(--dim); }
+/* The touched paths with no change (js/diff_listed): one dim 24 px line at the index's end, its chevron then its words
+   8 apart, pressed to open or fold; opened, the rows, then one dim line of why that wraps. */
+.diff-listed-line {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: var(--control);
+  color: var(--dim);
+  cursor: pointer;
+  user-select: none;
+}
+.diff-listed-why { color: var(--dim); padding-block: var(--s4); }
+.diff-entry.listed:not([title]) { cursor: default; }
+.diff-index .tag, .diff-head .tag { color: var(--dim); }
+/* No counts, no room: a tag with no counts (`binary`) ends on the counts' right edge. */
+.diff-entry .counts:empty, .diff-head .counts:empty { display: none; }
+
+/* The file icon: 16 px, stroked (style.css .icon), the glyph of the kind the backend gives (model/filekind), in the
+   palette's role for its kind (`kind-<kind>`, js/look.kindIcon), wherever a file's kind is drawn: the Files tree, the
+   Diff tab, the file pane's head. Every palette colours the kinds its own way; never the state colours' orange, never
+   the selection's accent; folders and chevrons stay dim (files.css). It never shrinks. */
+.file-icon { flex: none; color: var(--dim); }
+.file-icon.kind-code { color: var(--blue); }
+.file-icon.kind-data { color: var(--yellow); }
+.file-icon.kind-image { color: var(--purple); }
+.file-icon.kind-table { color: var(--green); }
+.file-icon.kind-pdf { color: var(--red); }
+.file-icon.kind-text, .file-icon.kind-other { color: var(--text); }
+.file-icon.kind-archive, .file-icon.kind-binary { color: var(--dim); }
+
+/* Each file, 16 px under the index and 18 px apart: a 28 px bold head ruled underneath (its tag and counts at the
+   plain weight), then its lines. */
+.diff-files { margin-top: var(--s16); }
+.diff-file + .diff-file { margin-top: var(--s18); }
+.diff-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: var(--head);
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--line);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.diff-head .tag, .diff-head .counts { font-weight: var(--weight); }
+
+/* A line of a diff: as written (no wrap), a dim gutter, on the added or removed ground; the cut said dim. */
+.dline { min-height: var(--dline); white-space: pre; }
+.dline.add { background: var(--diff-added); }
+.dline.del { background: var(--diff-removed); }
+.dline .gutter { color: var(--dim); }
+.diff-more { color: var(--dim); }
+
+/* The heads, folded at first: the fold mark (Lucide's `chevron-right` folded, `chevron-down` open, dim, centred on
+   the line) before the path, the control
+   that opens the file beside the session at the end, in the same place on every head (the file's icon in a 24 px
+   box). A focused head (a click, or Shift+Tab) is marked by its rule in the Diff tab's role, never the browser's ring. */
+.diff-head .fold-mark { display: flex; flex: none; align-items: center; color: var(--dim); font-weight: var(--weight); }
+.diff-head .ctl { flex: none; }
+.diff-head:focus { outline: none; border-bottom-color: var(--blue); }
+
+/* `… n more lines` under an unfolded file's first lines: a control in the Diff tab's role (the backend's own cut,
+   `.diff-more`, stays dim and is not pressed), the height of a line. */
+.diff-page {
+  min-height: var(--dline);
+  color: var(--blue);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* The second group's line, 18 px under the last file: a dim 24 px line, its chevron then its words 8 apart, that opens
+   or closes it on this page. */
+.diff-other {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: var(--control);
+  margin-top: var(--s18);
+  color: var(--dim);
+  cursor: pointer;
+}
+.diff-other + .diff-index { margin-top: var(--s4); }

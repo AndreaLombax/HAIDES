@@ -1,0 +1,56 @@
+/* The new-session panel's last section (`js/panel_elsewhere`): the
+   sessions that run outside the app. Rules for that section only; the shared classes (`rule`, `field-head`,
+   `list-more`) are panel.css's and style.css's. Linked last in index.html. */
+
+/* The section: a block at the column's width under the panel's last block; not drawn with no session elsewhere. */
+#panel .panel-elsewhere { flex: none; width: 100%; max-width: var(--column); }
+#panel .panel-elsewhere[hidden] { display: none; }
+
+/* The box: one line in the `line` role around the rows, the radius of every box, 4 px under the head and 18 px above
+   what follows (as drawn); five rows in sight, the hint under them (`js/scroll`). */
+#panel .elsewhere-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc((var(--line-height) * 2 + var(--s6) * 2) * 5 + var(--hint) + var(--s2) + var(--s4) * 2 + 2px);
+  margin: var(--s4) 0 var(--s18);
+  padding: var(--s4) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+}
+#panel .elsewhere-list .list-body { flex: 0 1 auto; }
+
+/* A row: `name · folder` over where it runs, «↵ open it here» at the right over both lines; the name strong in the
+   text colour, everything else dim; its text 12 px from the box's outer edge, as the head's is from the column's. */
+#panel .elsewhere-row {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s12);
+  align-items: center;
+  padding: var(--s6) calc(var(--s12) - 1px);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+#panel .elsewhere-row .line { grid-column: 1; display: flex; min-height: var(--line-height); min-width: 0; }
+#panel .elsewhere-row .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; color: var(--text); font-weight: var(--weight-strong); }
+#panel .elsewhere-row .where { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  white-space: pre; color: var(--dim); }                     /* `pre`: its leading space kept beside the name */
+#panel .elsewhere-row .elsewhere-words { display: block; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; color: var(--dim); }
+#panel .elsewhere-row .elsewhere-open { grid-column: 2; grid-row: 1 / span 2; color: var(--dim); white-space: nowrap; }
+
+/* The pointer over a row: the raised ground, nothing else. The highlighted row: as the selected session is drawn
+   (style.css `.row.selected`): the raised ground and the 2 px marker in the text colour at its left. */
+#panel .elsewhere-row:hover { background: var(--raised); }
+#panel .elsewhere-row.chosen { background: var(--raised); box-shadow: inset 2px 0 0 var(--text); }
+
+/* With «Coloured labels» on, the selected session is an inverse block (style.css): so is the highlighted row. */
+:root[data-colours="coloured"] #panel .elsewhere-row.chosen { background: var(--text); box-shadow: none; }
+:root[data-colours="coloured"] #panel .elsewhere-row.chosen * { color: var(--ground); }
+
+/* The Sessions section with no own session: one dim line where the rows would be. */
+#sessions .empty-own { padding: var(--s4) var(--s12); color: var(--dim); }
+#sessions .empty-own[hidden] { display: none; }

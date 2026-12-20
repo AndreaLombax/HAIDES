@@ -1,0 +1,55 @@
+/* The thin thumbs over the scrolled regions (`js/scroll_bars`) and the shells' own bar (xterm's), linked last. The
+   regions keep `scrollbar-width: none`: Chromium's bars take width on Linux, so a thumb is drawn over each region's
+   right edge instead, in one layer under `body`. A thumb is the `--bar-size` wide, in `dim`, lit in `text` under the
+   pointer or while dragged; it shows at once and fades out (none under `prefers-reduced-motion`); hidden, it lets every
+   press through to the row under it. The left bar's three lists scroll by the wheel and show no thumb. Role variables
+   and `model/scale` measures only. */
+body {
+  --bar-size: var(--s6);
+  --bar-thumb: var(--dim);
+  --bar-thumb-active: var(--text);
+}
+
+/* The layer: over every region, taking no room and no press of its own. */
+.scroll-bars { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 30; pointer-events: none; }
+
+/* A thumb: placed by its module (a transform and a height), faded out until shown. */
+.scroll-thumb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--bar-size);
+  border-radius: var(--radius);
+  background: var(--bar-thumb);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 800ms linear;
+}
+.scroll-thumb.shown { opacity: 1; pointer-events: auto; transition: opacity 100ms linear; }
+.scroll-thumb.shown:hover, .scroll-thumb.shown:active { background: var(--bar-thumb-active); }
+
+/* The shells' own bar (xterm's, which shows while the pointer is over the widget and fades 500 ms after a scroll, in
+   the room the fit keeps for it): its slider as thin as a thumb, at the bar's right edge, in the same roles. The
+   widget sets the slider's width and left on the element itself, so those two are overridden. The session's
+   terminal keeps no history (Claude Code scrolls its own view), so its bar never shows; the rule covers it anyway. */
+#term .xterm-scrollable-element > .scrollbar.vertical > .slider,
+#shell .xterm-scrollable-element > .scrollbar.vertical > .slider,
+#shell-tab .xterm-scrollable-element > .scrollbar.vertical > .slider {
+  left: auto !important;
+  right: 0;
+  width: var(--bar-size) !important;
+  border-radius: var(--radius);
+  background: var(--bar-thumb);
+}
+#term .xterm-scrollable-element > .scrollbar.vertical > .slider:hover,
+#shell .xterm-scrollable-element > .scrollbar.vertical > .slider:hover,
+#shell-tab .xterm-scrollable-element > .scrollbar.vertical > .slider:hover,
+#term .xterm-scrollable-element > .scrollbar.vertical > .slider.active,
+#shell .xterm-scrollable-element > .scrollbar.vertical > .slider.active,
+#shell-tab .xterm-scrollable-element > .scrollbar.vertical > .slider.active { background: var(--bar-thumb-active); }
+
+/* Less motion asked: shown and hidden at once. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-thumb, .scroll-thumb.shown, .xterm .xterm-scrollable-element > .visible,
+  .xterm .xterm-scrollable-element > .invisible.fade { transition: none; }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ade-packaging",
+  "private": true,
+  "description": "The packaging build's own Node tool, installed inside the build image by npm ci from package-lock.json (task 12f2cc, A4)",
+  "devDependencies": {
+    "electron-builder": "26.18.1"
+  }
+}

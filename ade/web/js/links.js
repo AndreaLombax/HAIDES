@@ -1,0 +1,77 @@
+// Links on the terminal's screen: finding the candidates is the second rule the page holds; the backend
+// checks the one clicked string. This module opens a link only on a click that carries Shift.
+// The page reads the screen through `terminal.lineAt` and `terminal.cell` (no hook into the widget): a click on
+// the terminal names a cell, the cell's row gives the whole line it belongs to (rows the widget wrapped joined back,
+// `terminal.lineAt`), and the candidate under the cell is sent as it stands, trailing punctuation and `:line`
+// included. A plain click or a Ctrl+click does nothing here: it is the session's, unless the backend confirmed the
+// candidate under the pointer, which `js/link_hover` then underlines, and opens or shows in its folder (Ctrl+click on a
+// file, any click on a path outside the checkout that exists); on any other cell Claude Code's own Ctrl+click is left
+// alone. A Shift+click on a path outside the checkout is refused, with why. What the backend could not open is said on
+// the key menu's message line. The opening itself is `js/link_open`'s, shared with a terminal's own links (OSC 8): this
+// screen tells it which Shift+clicks it opens, so that a link whose text is its address opens once.
+import { activate as openLink, opensOwn } from "./link_open.js";     // the one way a link opens
+import { cell, lineAt } from "./terminal.js";                        // a row's whole line and the cells
+
+const RUN = /\S+/g;                                                  // a run of characters between spaces
+const LOOKS = /^[("'<[`]*https?:\/\/|\/|\.[A-Za-z0-9]/;              // an address, a slash, or a name with an extension
+
+/**
+ * Listen for clicks on the terminal: one that carries Shift and lands on a candidate is activated.
+ * @param {HTMLElement} el `#term`
+ */
+export function mount(el) {
+  opensOwn((event) => event.shiftKey && el.contains(event.target) && hitOf(event) !== null);  // opened here
+  el.addEventListener("click", (event) => {                          // after the widget's own handling
+    if (!event.shiftKey) return;                                     // a plain click is the session's
+    const hit = hitOf(event);                                        // the candidate under the pointer
+    if (hit) activate(event, hit.text);                              // sent as it stands
+  }, true);                                                          // capture: before the widget can stop it
+}
+
+/**
+ * Open a clicked candidate as every terminal link opens (`js/link_open.activate`: Shift+click only, through the
+ * backend); kept here by its name, which the page's contracts freeze.
+ * @param {MouseEvent} event the click
+ * @param {string} text the clicked candidate
+ */
+export function activate(event, text) {
+  openLink(event, text);                                             // the one rule, in its own module
+}
+
+/**
+ * The candidate under a pointer event on the screen, or null.
+ * @param {MouseEvent} event a click, or the release the widget takes as one
+ * @returns {{start: number, end: number, text: string}|null} the candidate, with its columns
+ */
+function hitOf(event) {
+  const at = place(event);                                           // which cell
+  if (!at) return null;                                              // outside the grid
+  const { text, before } = lineAt(at.row);                           // the whole line, wrapped rows joined
+  const col = before + at.col;                                       // the cell's place in that line
+  return candidates(text).find((c) => c.start <= col && col < c.end) || null;  // the candidate under it
+}
+
+/**
+ * The paths and http addresses on one line of the screen.
+ * @param {string} text one row of the terminal
+ * @returns {{start: number, end: number, text: string}[]} each candidate with its columns
+ */
+export function candidates(text) {
+  const out = [];                                                    // left to right
+  for (const match of text.matchAll(RUN)) {                          // each run between spaces
+    if (LOOKS.test(match[0])) out.push({ start: match.index, end: match.index + match[0].length, text: match[0] });
+  }
+  return out;                                                        // the backend decides what each one is
+}
+
+/**
+ * The cell under a pointer event, from the widget's drawn grid.
+ * @param {MouseEvent} event the click
+ * @returns {{col: number, row: number}|null} the cell, or null outside the grid
+ */
+function place(event) {
+  const grid = cell();                                               // origin and cell size
+  const col = Math.floor((event.clientX - grid.x) / grid.w);         // the column
+  const row = Math.floor((event.clientY - grid.y) / grid.h);         // the row
+  return col >= 0 && row >= 0 && grid.w > 0 && grid.h > 0 ? { col, row } : null;  // inside, or not
+}

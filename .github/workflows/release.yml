@@ -1,0 +1,30 @@
+# The release of a tag: the packages built, each smoked on a clean system of its kind, then a DRAFT release holding
+# them (tools/ci_release.sh). A person reads the draft and publishes it; nothing here publishes.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+# Read-only by default; the one job that writes a release says so itself
+permissions:
+  contents: read
+
+# A newer push of the same tag cancels the run it supersedes
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tools/ci_release.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

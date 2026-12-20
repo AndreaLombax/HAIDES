@@ -1,0 +1,12 @@
+# The virtual environment: rebuilt from constraints.txt, never committed
+.venv/
+# Raw recordings of real sessions: home paths, session ids, prompts; only rewritten fixtures are committed
+spike-raw/
+# Python's and pytest's caches
+__pycache__/
+.pytest_cache/
+# Packaging metadata of the editable install
+*.egg-info/
+shell/node_modules/
+
+packaging/out/

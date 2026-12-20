@@ -1,0 +1,2 @@
+# The build context of packaging/Containerfile is this folder: its output and caches never go in
+out

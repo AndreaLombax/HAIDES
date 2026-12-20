@@ -1,0 +1,3 @@
+/* A made-up layer's sheet (the public suite's): its one mark bold in the purple role, hidden while it says nothing. */
+.madeup-mark { flex: none; color: var(--purple); font-weight: var(--weight-strong); }
+.madeup-mark:empty { display: none; }

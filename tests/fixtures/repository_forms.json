@@ -1,0 +1,35 @@
+{
+  "note": "The app's own rule for product.json's repository, deliberately narrow (not a statement of GitHub's rules): https://github.com/ then an owner of 1 to 39 letters, digits or inner hyphens, then a name of 1 to 100 letters, digits, '.', '_' or '-', neither '.' nor '..' and not ending in '.git'; nothing before or after. tools/product.py and shell/product.js are each checked against this one table. Every entry is a variant of the one real address.",
+  "accepted": [
+    {"text": "https://github.com/Asynchronousx/HAIDES", "owner": "Asynchronousx", "name": "HAIDES"},
+    {"text": "https://github.com/AsynchronousxAsynchronousxAsynchronousx/HAIDES", "owner": "AsynchronousxAsynchronousxAsynchronousx", "name": "HAIDES"},
+    {"text": "https://github.com/Asynchronousx/HAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAID", "owner": "Asynchronousx", "name": "HAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAID"},
+    {"text": "https://github.com/Asynchronous-x/HAIDES.app_x-1", "owner": "Asynchronous-x", "name": "HAIDES.app_x-1"}
+  ],
+  "refused": [
+    {"shows": "http", "text": "http://github.com/Asynchronousx/HAIDES"},
+    {"shows": "an upper-case host", "text": "https://GitHub.com/Asynchronousx/HAIDES"},
+    {"shows": "a port", "text": "https://github.com:443/Asynchronousx/HAIDES"},
+    {"shows": "userinfo", "text": "https://user@github.com/Asynchronousx/HAIDES"},
+    {"shows": "another host", "text": "https://example.org/Asynchronousx/HAIDES"},
+    {"shows": "a host under .invalid", "text": "https://github.com.invalid/Asynchronousx/HAIDES"},
+    {"shows": "one segment", "text": "https://github.com/Asynchronousx"},
+    {"shows": "three segments", "text": "https://github.com/Asynchronousx/HAIDES/releases"},
+    {"shows": "a trailing slash", "text": "https://github.com/Asynchronousx/HAIDES/"},
+    {"shows": "a query", "text": "https://github.com/Asynchronousx/HAIDES?tab=readme"},
+    {"shows": "a fragment", "text": "https://github.com/Asynchronousx/HAIDES#readme"},
+    {"shows": "/..", "text": "https://github.com/Asynchronousx/.."},
+    {"shows": "/.", "text": "https://github.com/Asynchronousx/."},
+    {"shows": "%2e%2e", "text": "https://github.com/Asynchronousx/%2e%2e"},
+    {"shows": "a name ending in .git", "text": "https://github.com/Asynchronousx/HAIDES.git"},
+    {"shows": "an owner with a leading hyphen", "text": "https://github.com/-Asynchronousx/HAIDES"},
+    {"shows": "an owner with a trailing hyphen", "text": "https://github.com/Asynchronousx-/HAIDES"},
+    {"shows": "an empty owner", "text": "https://github.com//HAIDES"},
+    {"shows": "an owner of 40 characters", "text": "https://github.com/AsynchronousxAsynchronousxAsynchronousxA/HAIDES"},
+    {"shows": "a name of 101 characters", "text": "https://github.com/Asynchronousx/HAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDESHAIDE"},
+    {"shows": "a trailing newline", "text": "https://github.com/Asynchronousx/HAIDES\n"},
+    {"shows": "a leading space", "text": " https://github.com/Asynchronousx/HAIDES"},
+    {"shows": "a space", "text": "https://github.com/Asynchronousx/HAI DES"},
+    {"shows": "no scheme", "text": "github.com/Asynchronousx/HAIDES"}
+  ]
+}

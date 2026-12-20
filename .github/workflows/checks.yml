@@ -1,0 +1,40 @@
+# The checks of every change: the fast suite, the guard, the contracts lock and the shell's unit checks in the build
+# image's `ci` stage (tools/ci_container.sh, the same command a developer runs locally); the browser suite and the
+# gates on the runner, in its own Chrome (tools/ci_browser.sh). Every step of substance is one of those scripts.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only by default: no job of this file writes to the repository
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the run it supersedes
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: tools/ci_container.sh
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14.10"
+      - run: tools/ci_browser.sh

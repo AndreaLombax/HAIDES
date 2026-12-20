@@ -1,0 +1,191 @@
+/* edit.css — the sheet of the session list's edit mode (the pencil, the tag
+   `edit`, the rename field, the rows' control, the head's trash for every row), the history's panel and the filter's
+   line. Rules for those parts only;
+   every colour a role variable, every length a measure of `model/scale`, the corner `var(--radius)`. Linked last
+   (after `peek.css`), so it adds to the regions it names and restyles no shared class. */
+
+/* The tag `edit` in the Sessions head: a label of the head (`.label`). Quiet: a bold word
+   in the text's role, as the head's own label; with «Coloured labels» on, a box filled in the text's role. */
+#sessions .label-edit { color: var(--text); font-weight: var(--weight-strong); }
+:root[data-colours="coloured"] #sessions .label-edit { background: var(--text); color: var(--ground); }
+
+/* The rename field in place of a row's name: the name's own line and font, a 1 px line in the text's role on the
+   ground, so that it reads on a selected (inverse) row as on any other. */
+#sessions .row .name .rename-field {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--line-height);
+  margin: 0;
+  padding: 0 var(--s4);
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+/* What is selected in the field (the whole name, when it opens) is drawn in the page's own roles, never in the
+   browser's colour (no colour outside the palette). */
+#sessions .row .name .rename-field::selection { background: var(--text); color: var(--ground); }
+
+/* The edit mode's control on a row: a trash 10 px after the dot, 18×16, dim;
+   in `text` on the selected row and under the pointer; under «Coloured labels» in `ground` on the inverse row. Drawn
+   only while the mode is on (`#sessions.editing`, js/edit). */
+#sessions .row .row-act {
+  display: none;
+  flex: none;
+  align-self: center;
+  min-width: var(--s18);
+  min-height: var(--s16);
+  margin-left: var(--s10);
+}
+#sessions.editing .row .row-act { display: inline-flex; }
+#sessions .row.selected .row-act, #sessions .row .row-act:hover { color: var(--text); }
+:root[data-colours="coloured"] #sessions .row.selected .row-act { color: var(--ground); }
+
+/* The edit mode's pin on a session row (js/pin): before its trash, the trash's box (18×16, 10 px after the dot); dim on
+   a row that is not pinned, in `text` on a pinned row and under the pointer, never the accent; under «Coloured labels»
+   in `ground` on the inverse selected row (as the trash: the row's place and the pin under its number, bar.css, say
+   the state there). Its class is its own: the armed red below never reaches it. Drawn only while the mode is on. */
+#sessions .row .row-pin {
+  display: none;
+  flex: none;
+  align-self: center;
+  min-width: var(--s18);
+  min-height: var(--s16);
+  margin-left: var(--s10);
+}
+#sessions.editing .row .row-pin { display: inline-flex; }
+#sessions .row.pinned .row-pin, #sessions .row .row-pin:hover { color: var(--text); }
+:root[data-colours="coloured"] #sessions .row.selected .row-pin { color: var(--ground); }
+
+/* The edit mode's trash for every row (js/edit_all): after the lens in the Sessions head, in the palette's `red`, its
+   drawing too under the pointer (no ground, no outline); not drawn outside the mode, by this rule and never by
+   `hidden` (a control is `inline-flex`, style.css). */
+#sessions:not(.editing) .section-head .hide-all { display: none; }
+#sessions .section-head .hide-all, #sessions .section-head .hide-all .icon { color: var(--red); }
+/* Pressed once (`#sessions.all-armed`): every session row's trash in `red`, the selected row's too (never the agent
+   view's row, `data-key` `agents`); under «Coloured labels» the selected row's inverse ground states no red, and its
+   trash keeps `ground` there (the rule above is the more specific). What follows the control in the head keeps its
+   room and is not drawn (nothing moves, nothing unseen takes a press); the armed words stand over that room, from the
+   control's right side, plain `red` text on the head's ground, on one line. */
+#sessions.all-armed .row:not([data-key="agents"]) .row-act { color: var(--red); }
+#sessions.all-armed .section-head > .head-tools ~ * { visibility: hidden; }
+#sessions .section-head > .head-tools { position: relative; }
+#sessions .section-head .hide-all-words { position: absolute; top: 0; bottom: 0; left: 100%; display: flex;
+  align-items: center; padding-left: var(--s10); color: var(--red); white-space: nowrap; pointer-events: none; }
+
+/* The history, a panel of its own: the panel's column; a dim head, then one box of rows (1 px
+   `line`, the corner, 4 px inside above and below, 4 px under the head and 18 px before what follows), its `… n more`
+   under it; rows of two lines, padding 6 and 11: `name · folder · since` (the name strong, the rest dim) and the first
+   prompt (dim, one line, ellipsis; in `text` on the highlighted row), at the right restore and forget (18×16, 10 px
+   apart, dim; in `text` on the highlighted row and under the pointer). The highlighted row takes the panels' one chosen
+   rule (panel.css). As many whole rows as the panel's height allows (`--history-rows`, js/panel_history), never fewer
+   than five; one dim line while none is hidden; the foot's words under the rule. */
+#panel .panel-history { display: flex; flex-direction: column; flex: none; width: 100%; max-width: var(--column);
+  outline: none; }
+#panel .panel-history > .field-head { align-items: center; }
+#panel .history-note { margin-left: auto; }
+/* «forget all» at the head's right, as a row's forget is drawn: dim, lit under the pointer; its icon and word. */
+#panel .history-forget-all:hover { color: var(--text); }
+#panel .history-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: var(--s4) 0 var(--s18);
+  padding: var(--s4) 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+}
+#panel .history-list .list-body {
+  flex: 0 1 auto;
+  max-height: calc(var(--history-rows, 5) * (var(--line-height) * 2 + var(--s12)));
+}
+#panel .history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s12);
+  align-items: center;
+  flex: none;
+  padding: var(--s6) calc(var(--s12) - 1px);
+  box-sizing: border-box;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#panel .history-line { grid-column: 1; grid-row: 1; display: flex; min-width: 0; }
+#panel .history-row .name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text);
+  font-weight: var(--weight-strong); }
+#panel .history-row .where { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--dim);
+  white-space: pre; }                                                /* its leading space kept: a flex item trims it */
+#panel .history-sub { grid-column: 1; grid-row: 2; min-width: 0; min-height: var(--line-height); overflow: hidden;
+  text-overflow: ellipsis; color: var(--dim); }                     /* a row is two lines, a prompt or none */
+#panel .history-row.chosen .history-sub, #panel .history-row.chosen .ctl, #panel .history-row .ctl:hover { color: var(--text); }
+#panel .history-acts { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; }
+#panel .history-acts .ctl { min-width: var(--s18); min-height: var(--s16); margin-left: var(--s10); }
+#panel .history-empty { min-height: var(--hint); padding: 0 var(--s12); color: var(--dim); }
+#panel .history-foot { display: flex; justify-content: space-between; gap: var(--s12); padding: 0 calc(var(--s12) - 1px);
+  color: var(--dim); }
+
+/* The filter's line (5.14), only while the view holds a text: under the Sessions head, 24 px, a dim `/` then the
+   field, the page's font and size, no box (as the Diff tab's filter line). */
+#sessions .filter-line { display: flex; align-items: center; gap: var(--s8); min-height: var(--control); padding: 0 var(--s12); }
+#sessions .filter-mark { color: var(--dim); }
+#sessions .filter-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+#sessions .filter-field::placeholder { color: var(--dim); }
+/* No caret while the highlight is elsewhere (a line of the offer, a hidden entry) or a folder is chosen with nothing
+   typed (`js/filter` sets the class); the field keeps the keys. */
+#sessions .filter-line.no-caret .filter-field { caret-color: transparent; }
+/* At the line's right end, how it closes: a `✕` (the shared small control, dim, `text` under the pointer) that closes
+   it as Esc does; the field takes the room up to it. The head's control that opens the line is a small control too,
+   lit while the line is open (`.ctl.on`, style.css). */
+/* A folder chosen, between the `/` and the field: its icon and its label in the text's colour (never the accent), no
+   box; a press lets it go (its title says so); whole, the field giving way, up to 60 % of the line, then cut with `…`. */
+#sessions .filter-chip { display: flex; flex: none; max-width: 60%; align-items: center; gap: var(--s8); padding: 0;
+  border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+#sessions .filter-chip[hidden] { display: none; }
+#sessions .filter-chip .icon { flex: none; }
+#sessions .filter-chip .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sessions .filter-close { flex: none; }
+#sessions .filter-close:hover { color: var(--text); }
+
+/* The filter's hidden matches under the rows: a dim line `history`, then each entry on one line from the column where
+   a row's name begins (as `… n more`), its name cut first; the highlighted one inverse. The folders offered before
+   the rows have the same look, with no title: a line a folder (its icon and label, then a dim count, the label cut
+   first), a dim line of the rest (its chevron and its words, dim, pressable as a folder line), then one small step
+   before the first row: an empty element, hidden, as high as a row's padding below minus a folder line's (`--s8`
+   minus `--s4`, each rounded at the zoom: with the line's it makes a row's at every zoom), so that the offer's last
+   text stands as far above the first row's text as a row's last text above the next row's. */
+#sessions .filter-history { display: block;
+  padding: var(--s8) var(--s12) var(--s4) calc(var(--s12) + var(--s28)); color: var(--dim); }
+/* With the offer drawn the list's top margin (style.css `.rows`, 12 px) is not drawn: the first folder line starts
+   right under the filter's line, and the small step stands between the offer and the first row: hidden (a press in
+   it falls on the list), never shrunk or grown by the list, not drawn when no row follows it. */
+#sessions .rows:has(.filter-folder) { margin-top: 0; }
+#sessions .filter-folders-gap { flex: none; height: calc(var(--s8) - var(--s4)); visibility: hidden; }
+#sessions .filter-folders-gap:not(:has(+ .row)) { display: none; }
+#sessions :is(.filter-hidden, .filter-folder, .filter-folders-more) {
+  display: flex;
+  gap: var(--s8);
+  padding: var(--s4) var(--s12) var(--s4) calc(var(--s12) + var(--s28));
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#sessions :is(.filter-hidden, .filter-folder) .name { flex: 0 1 auto; min-width: 0; overflow: hidden;
+  text-overflow: ellipsis; }
+#sessions :is(.filter-hidden, .filter-folder) .where { flex: none; color: var(--dim); }
+#sessions .filter-folders-more { color: var(--dim); align-items: center; }
+#sessions :is(.filter-hidden, .filter-folder, .filter-folders-more).chosen { background: var(--text); color: var(--ground); }
+#sessions :is(.filter-hidden, .filter-folder).chosen .where { color: var(--ground); }
+#sessions .filter-folder .icon { margin-right: var(--s8); vertical-align: -2px; }

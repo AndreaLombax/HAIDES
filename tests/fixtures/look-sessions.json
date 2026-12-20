@@ -1,0 +1,91 @@
+{
+ "claude_version": "2.1.322",
+ "recorded": "2026-11-13",
+ "source_kind": "made-up: eight entries in the shape of agents-list-run-p.json, for the look pass (tests/e2e/test_look.py)",
+ "data": [
+  {
+   "pid": 4100001,
+   "id": "0000000a",
+   "cwd": "/home/user/shop",
+   "kind": "background",
+   "startedAt": 1794509000000,
+   "sessionId": "00000000-0000-4000-8000-00000000000a",
+   "name": "tidy the retry test",
+   "status": "waiting",
+   "state": "blocked",
+   "waitingFor": "permission prompt"
+  },
+  {
+   "pid": 4100002,
+   "id": "0000000b",
+   "cwd": "/home/user/shop",
+   "kind": "background",
+   "startedAt": 1794508900000,
+   "sessionId": "00000000-0000-4000-8000-00000000000b",
+   "name": "move the settings file",
+   "status": "waiting",
+   "state": "blocked",
+   "waitingFor": "input needed"
+  },
+  {
+   "pid": 4100003,
+   "id": "0000000c",
+   "cwd": "/home/user/books",
+   "kind": "background",
+   "startedAt": 1794508500000,
+   "sessionId": "00000000-0000-4000-8000-00000000000c",
+   "name": "split the config reader",
+   "status": "idle",
+   "state": "done"
+  },
+  {
+   "pid": 4100004,
+   "id": "0000000d",
+   "cwd": "/home/user/guide",
+   "kind": "background",
+   "startedAt": 1794508800000,
+   "sessionId": "00000000-0000-4000-8000-00000000000d",
+   "name": "write the api guide",
+   "status": "busy",
+   "state": "working"
+  },
+  {
+   "pid": 4100005,
+   "id": "0000000e",
+   "cwd": "/home/user/books",
+   "kind": "background",
+   "startedAt": 1794508700000,
+   "sessionId": "00000000-0000-4000-8000-00000000000e",
+   "name": "round the invoice totals",
+   "status": "busy",
+   "state": "working"
+  },
+  {
+   "id": "0000000f",
+   "cwd": "/home/user/books",
+   "kind": "background",
+   "startedAt": 1794508400000,
+   "sessionId": "00000000-0000-4000-8000-00000000000f",
+   "name": "update the lint rules",
+   "state": "done"
+  },
+  {
+   "pid": 4100007,
+   "id": "00000010",
+   "cwd": "/home/user/a-folder-whose-name-is-far-too-long-for-the-bar",
+   "kind": "background",
+   "startedAt": 1794508600000,
+   "sessionId": "00000000-0000-4000-8000-000000000010",
+   "name": "a session whose name runs on well past the width of the bar",
+   "status": "busy",
+   "state": "working"
+  },
+  {
+   "pid": 4100008,
+   "cwd": "/home/user/shop",
+   "kind": "interactive",
+   "startedAt": 1794508300000,
+   "sessionId": "00000000-0000-4000-8000-000000000011"
+  }
+ ]
+}

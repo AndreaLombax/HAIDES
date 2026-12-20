@@ -1,0 +1,149 @@
+/* The accent's one sheet, linked last (index.html). Every rule that paints the accent (`--accent`, the palette's own)
+   lives here, but two: the list's marker is defined beside the list (`--marker`, style.css) and only read here, and
+   the mark's lit square is the mark's own (`.mark-lit`, control.css). Kept in one place so that it can be counted. */
+
+/* What works breathes: a working row's dot, the notice's dot, help's legend dot, a running subagent's `◐` in the strip
+   and in its list (the class `alive`, written beside the tone by the module that draws each). The accent WHOLE at
+   every moment (never fainter than an idle dot, the person's remark of 17 December), still, with no shadow of its
+   own; what breathes is its soft aura, a layer of its own: the mark's `::after`, its own glyph (`●` for a dot, `◐`
+   for the strip's mark) in no colour, placed exactly over it (the mark `position: relative` with no offset: nothing
+   moves; no touch reaches the layer), carrying the aura's full form as a still `text-shadow` (the orange dot's form
+   in the accent: `--s8`, the accent at 80 %, style.css's `.dot.orange`). Only the layer's opacity moves, 0 to 1 and
+   back once a period (`--breath`, style.css), in one phase for the whole window (js/breath): an opacity is drawn by
+   the compositor, so a working row no longer repaints the list at every frame (a `text-shadow` keyframe did). The
+   glyph and its size as they were. The strip's mark needs its own name to win over the strip's dim marks
+   (files.css). In «Coloured labels» the selected row's dot, and the switcher's marked entry's, stand on the text's
+   colour, where no aura can be drawn: they keep the ground's colour and today's breath by opacity, 0.4 to 1,
+   `breath-ground`, in the same period and phase, with no layer (style.css, switcher.css). Still when the person asks
+   for less motion: the accent whole, the layer still with the aura at half (the breath's middle: `--s4`, the accent
+   at 40 %). */
+.alive, #strip .mark.alive { position: relative; color: var(--accent); }
+.dot.alive::after, .mark.alive::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: transparent;
+  text-shadow: 0 0 var(--s8) color-mix(in srgb, var(--accent) 80%, transparent);
+  pointer-events: none;
+  animation: breath var(--breath) ease-in-out infinite;
+}
+.dot.alive::after { content: "●"; }
+.mark.alive::after { content: "◐"; }
+@keyframes breath {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+@keyframes breath-ground {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot.alive::after, .mark.alive::after {
+    animation: none;
+    opacity: 1;
+    text-shadow: 0 0 var(--s4) color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+}
+
+/* What is held: the pin under a pinned session row's number (js/pin `pinMark`; bar.css its place), in both looks. The
+   accent whole and still, the same colour as a working row's dot at the top of its breath (the person, 14 December:
+   «Make the teal match the pulsing icon»): no opacity, no animation, no glow, no shadow. Its own colour, never its
+   line's dim; on the inverse selected row of «Coloured labels» bar.css draws it in `ground`. No touch reaches it. */
+#sessions .row .pin-mark { color: var(--accent); }
+
+/* What answered: a control's answer, 1.5 s after a press. The file pane's copy shows Lucide's `check` in the accent
+   once the file is in the clipboard, then its `copy` again (js/filepane), in both looks: the answer is the press's,
+   not a touch. Under the pointer it is the same accent; a refusal shows none. */
+.ctl .icon[data-icon="check"] { color: var(--accent); }
+
+/* The cards' spinner (`attaching`, `bringing`, `waking`: centre.css draws its glyphs and its pace) in the accent, and
+   the same glyphs of a panel's sign while its first read is under way (`.loading`, loading.css). */
+.pane-card[data-kind="attaching"] .pane-card-title::before,
+.pane-card[data-kind="bringing"] .pane-card-title::before,
+.pane-card[data-kind="waking"] .pane-card-title::before,
+.loading::before { color: var(--accent); }
+
+/* The marker of the selection (`--marker`, style.css), quiet only: the selected row, the open file's row and the page
+   last clicked. */
+:root:not([data-colours="coloured"]) #sessions .row.selected { box-shadow: var(--marker); }
+:root:not([data-colours="coloured"]) #files .tree-line.open-row,
+:root:not([data-colours="coloured"]) #artifacts .page.open-row { box-shadow: var(--marker); }
+
+/* Where the keys are, quiet only: exactly one line in the accent (js/keys_here writes the answer on `#app`). The
+   pane's terminal or the Shell tab (`term`), or a panel with no field of its own focused (`panel`): the line under
+   `#tabs`. The drawer's shell: its top line. A field with a line of its own (the new-session panel's two boxes, a
+   rename), the Diff tab's focused head, or the session switcher's box while it holds the keys (its four borders,
+   wherever the keys were before it opened): that element's line and nothing else (`data-keys-own` on `#app`, the
+   element marked `data-keys-line`); a field with no line of its own (the settings' input) leaves its region's line
+   lit. The list, its filter and the Diff filter: nothing. With «Coloured labels» on, the outline says the tab and the
+   Diff head keeps its blue. */
+:root:not([data-colours="coloured"]) #app[data-keys="term"]:not([data-keys-own]) #tabs,
+:root:not([data-colours="coloured"]) #app[data-keys="panel"]:not([data-keys-own]) #tabs {
+  border-bottom-color: var(--accent);
+}
+:root:not([data-colours="coloured"]) #app[data-keys="shell"] #shell { border-top-color: var(--accent); }
+:root:not([data-colours="coloured"]) #app [data-keys-line] { border-color: var(--accent); }
+
+/* Touch, quiet only: under the pointer a glyph control's glyph, a drag handle's line and grip (also while dragged)
+   take the accent, in 120 ms (at once under reduced motion). A control's icon (`.ctl`; never the three made of words
+   nor the mark's, which is the brand), the branch's and the folders' icons in Files (their raised ground and ring
+   stay), the page's arrow in Artifacts (also 1.15 larger, by `transform`). The handles: the bar's dividers that move,
+   the line between the list and the pane (`.handle-line`), the file pane's LEFT border for the file's handle (it draws
+   nothing of its own: that border is the one line between the centre and the file, and the handle's grab zone reaches
+   over it, style.css; the frame's other three sides and the head's line stay at rest), the drawer's edge and
+   grip, the menu's grip (under the pointer only: it has no drag). The line under a link of the terminal, drawn only
+   under the pointer (files.css). Never a row (the bar's rows have their own band, below), a word, a scroll thumb, a
+   panel's chosen row or a number. An icon at rest takes no accent but two: the pinned row's mark (above, «what is
+   held», by the person's decision of 14 December), which the pointer never changes, and a control's answer, 1.5 s
+   after a press (above, «what answered»: the copy's check). */
+:root:not([data-colours="coloured"]) :is(.ctl .icon, #files .branch-icon, #files .folder-icon, #artifacts .page .go) {
+  transition: color 120ms, transform 120ms;
+}
+:root:not([data-colours="coloured"]) :is(#bar > .bar-divider .grip, .handle-line, #shell, .shell-grip),
+:root:not([data-colours="coloured"]) :is(#bar > .bar-divider, .menu-grip)::before {
+  transition: background-color 120ms, border-color 120ms;
+}
+:root:not([data-colours="coloured"]) #filepane { transition: border-left-color 120ms; }  /* the left side alone */
+:root:not([data-colours="coloured"]) .ctl:hover:not(.pane-card-control, .update-install, .resume-trust, .mark-ctl) .icon,
+:root:not([data-colours="coloured"]) #files :is(.branch-icon, .folder-icon):hover { color: var(--accent); }
+:root:not([data-colours="coloured"]) #artifacts .page:hover .go { color: var(--accent); transform: scale(1.15); }
+:root:not([data-colours="coloured"]) #term .link-hover .link-seg { border-bottom-color: var(--accent); }
+:root:not([data-colours="coloured"]) #bar > .bar-divider:not(.fixed):is(:hover, .dragging)::before,
+:root:not([data-colours="coloured"]) #bar > .bar-divider:not(.fixed):is(:hover, .dragging) .grip,
+:root:not([data-colours="coloured"]) #handle-bar:is(:hover, .dragging) .handle-line,
+:root:not([data-colours="coloured"]) :is(#handle-shell:hover, html.dragging-rows #shell) .shell-grip,
+:root:not([data-colours="coloured"]) .menu-grip:hover::before { background: var(--accent); }
+:root:not([data-colours="coloured"]) #shell:is(:has(> #handle-shell:hover), html.dragging-rows *) {
+  border-top-color: var(--accent);
+}
+:root:not([data-colours="coloured"]) #handle-file:is(:hover, .dragging) + #filepane { border-left-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-colours="coloured"]) :is(.ctl .icon, #files .branch-icon, #files .folder-icon, #artifacts .page .go,
+    #bar > .bar-divider .grip, .handle-line, #shell, .shell-grip, #filepane) { transition: none; }
+  :root:not([data-colours="coloured"]) :is(#bar > .bar-divider, .menu-grip)::before { transition: none; }
+}
+
+/* The row under the pointer, in the left bar's three lists (a session, a line of the Files tree, a page of
+   Artifacts), shown for real or peeked: one flat band across the bar, from its left edge to its right edge (in a
+   peek, from the window's edge to the peek's line), the row's own height, square corners, under the row's words,
+   icons, dot and marks, which keep their colours. Nothing else changes. Its tone, `--row-hover`, is the accent mixed
+   into the ground, 8% on either kind of palette: seen (1.10:1 or more on the ground of each built-in palette), never
+   stronger than the selected row's raised ground, the rows' words at 4.5:1 or more on it on `haides` and
+   `haides-light`. It comes and goes at once: a fade leaves a trail of rows when the pointer crosses a list. The row
+   draws it: its own ground, and around it a spread of the same tone (which fills its corners) cut to its height
+   (`clip-path`), which the list and the bar end at the bar's edges (in a peek the lists reach the peek's edges:
+   peek.css). Not on the selected session, the open file's row or the page last pressed, which keep their own look
+   alone; the same in «Coloured labels». The switcher's entries, the panels' rows and the worktrees' rows keep their
+   raised ground. The tone is set on the bar, which holds the three lists (the root's values are style.css's alone). A
+   Files row and a session row keep the band while their menu is open (`menu-open`, js/files_menu, js/sessions_menu),
+   so that it stays clear which row the menu acts on. A folder line the filter's line offers stands on the same band
+   (js/filter_folders), its words and icon in the label's colours, and so does the line of the rest (dim), but while
+   the keys highlight them (`chosen`). */
+#bar { --row-hover: color-mix(in srgb, var(--accent) 8%, var(--ground)); }
+:is(#sessions .row:not(.selected), #files .tree-line:not(.open-row), #artifacts .page:not(.open-row),
+  #sessions :is(.filter-folder, .filter-folders-more):not(.chosen)):hover,
+#sessions .row.menu-open:not(.selected), #files .tree-line.menu-open:not(.open-row) {
+  background: var(--row-hover);
+  box-shadow: 0 0 0 100vmax var(--row-hover);
+  clip-path: inset(0 -100vmax);
+}

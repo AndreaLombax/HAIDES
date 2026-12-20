@@ -1,0 +1,45 @@
+{
+  "about": "The app's own folders for a made-up home and environment, read by both copies of the rule: Env(environ).app_dirs() in ade/adapters/env.py (tests/contract/test_app_folders.py) and appFolders in shell/paths.js (shell/test/unit/paths.test.js), where the shell's app folder is the backend's data folder and its shell folder is <app>/shell. Every case gives an absolute HOME: no case depends on the account that runs the checks.",
+  "slug": "haides",
+  "cases": [
+    {
+      "name": "the three XDG variables, each absolute",
+      "host": "linux",
+      "environ": {"HOME": "/home/made", "XDG_CONFIG_HOME": "/made/config", "XDG_DATA_HOME": "/made/data",
+                  "XDG_RUNTIME_DIR": "/run/user/4242"},
+      "want": {"config": "/made/config/haides", "data": "/made/data/haides", "runtime": "/run/user/4242/haides",
+               "home": "/home/made"}
+    },
+    {
+      "name": "no XDG variable",
+      "host": "linux",
+      "environ": {"HOME": "/home/made"},
+      "want": {"config": "/home/made/.config/haides", "data": "/home/made/.local/share/haides",
+               "runtime": "/home/made/.local/share/haides", "home": "/home/made"}
+    },
+    {
+      "name": "a relative XDG_DATA_HOME, ignored",
+      "host": "linux",
+      "environ": {"HOME": "/home/made", "XDG_DATA_HOME": "relative/data"},
+      "want": {"config": "/home/made/.config/haides", "data": "/home/made/.local/share/haides",
+               "runtime": "/home/made/.local/share/haides", "home": "/home/made"}
+    },
+    {
+      "name": "the second host, no XDG variable",
+      "host": "macos",
+      "environ": {"HOME": "/Users/made"},
+      "want": {"config": "/Users/made/Library/Application Support/haides/config",
+               "data": "/Users/made/Library/Application Support/haides",
+               "runtime": "/Users/made/Library/Application Support/haides", "home": "/Users/made"}
+    },
+    {
+      "name": "the second host, the three XDG variables set and read by nothing",
+      "host": "macos",
+      "environ": {"HOME": "/Users/made", "XDG_CONFIG_HOME": "/made/config", "XDG_DATA_HOME": "/made/data",
+                  "XDG_RUNTIME_DIR": "/run/user/4242"},
+      "want": {"config": "/Users/made/Library/Application Support/haides/config",
+               "data": "/Users/made/Library/Application Support/haides",
+               "runtime": "/Users/made/Library/Application Support/haides", "home": "/Users/made"}
+    }
+  ]
+}

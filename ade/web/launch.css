@@ -1,0 +1,34 @@
+/* The launch layer (`#launch` in index.html): in the app's window, the page's first paint is the launch page's picture
+   (`shell/launch.js`), so that the mark never leaves while the page's modules load and its first state comes. It
+   exists only with the shell: `js/first_paint.js` sets `html[data-launch]` and the variables below when the window
+   handed its kept look (`adeHost.kept`); in a plain browser nothing sets them and nothing is drawn. Fixed over the
+   whole window, above everything, never pressed; on the kept ground, the 36-unit mark (the same drawing as
+   `js/mark.js`'s) with its rest in the kept dim and its lit square in the kept accent with its aura, breathing as the
+   launch page does (0.4 to 1, 2.4 s, its phase the wall clock's: `--launch-phase`; an animation of its own name, so
+   that `js/breath`, which moves every `breath` onto the document's phase, leaves it alone), still under reduced motion. The
+   mark stands where the launch page drew it, ALWAYS in the window's middle: at the kept mark's size (`--launch-size`),
+   else at the first start's mark size (`--first-mark`, 64 px before any state, the launch page's own); the start card's
+   mark stands on the same middle (centre.css). It goes by this sheet alone: once a state is drawn (`data-state`), or
+   when the link line shows (`data-link`). Linked right after style.css (its `--first-mark`), before the script. */
+#launch { display: none; }
+html[data-launch] #launch {
+  display: block; position: fixed; inset: 0; z-index: 2147483647; pointer-events: none;
+  background: var(--launch-ground);
+}
+html[data-state="ready"] #launch, html[data-link] #launch { display: none; }
+#launch .launch-mark {
+  position: absolute; overflow: visible;
+  left: calc(50% - var(--launch-size, var(--first-mark)) / 2); top: calc(50% - var(--launch-size, var(--first-mark)) / 2);
+  width: var(--launch-size, var(--first-mark)); height: var(--launch-size, var(--first-mark));
+}
+#launch .launch-rest { fill: var(--launch-dim); }
+#launch .launch-lit {
+  fill: var(--launch-accent); animation: launch-breath 2.4s ease-in-out infinite; animation-delay: var(--launch-phase, 0ms);
+}
+@keyframes launch-breath {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #launch .launch-lit { animation: none; opacity: 1; }
+}

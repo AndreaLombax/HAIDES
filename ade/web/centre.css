@@ -1,0 +1,326 @@
+/*
+  The centre's styles: the pane and its outline, the one line over the session (there is no top line's region), a
+  tab's content, the pane's note, the terminal, the key menu, and the notice that the backend is gone. Linked
+  after bar.css (index.html).
+*/
+
+/* The centre pane: the one line on top, one tab's content under it. Quiet: no outline, the pane's
+   line colour is `line` (the 1 px line under the line over the session; the strip's over it is files.css's), in the
+   accent while the pane under the tabs or a panel has the keys (accent.css, js/keys_here). With
+   «Coloured labels» on, a 2 px outline in the shown tab's colour (purple on Session and under a panel,
+   blue on Diff), the line under the tabs in that colour too. The inner lines stay 1 px. */
+#pane {
+  --pane-line: var(--line);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+:root[data-colours="coloured"] #pane { --pane-line: var(--purple); border: 2px solid var(--pane-line); }
+:root[data-colours="coloured"] #pane[data-tab="diff"]:not(.panel-open) { --pane-line: var(--blue); }
+
+/* The one line over the session, one line under it in the pane's colour: the bar's way back while
+   the bar is hidden, the tabs (words sized by their text, 24 px apart: no box, no half-width tab, no corner; the shown
+   one bold, the other dim) or a panel's title at the left in their place, room (an installed layer's nodes right after
+   it), the marks of who is acting, the one control. Its first word stands 16 px in, on the terminal's column (the
+   terminal's margin, below). The session's name is cut with `…` before the Diff tab is. */
+#tabs {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--s20);
+  min-height: var(--tab);
+  box-sizing: border-box;
+  padding: 0 0 0 var(--s16);
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--pane-line);
+}
+#tab-row { display: flex; flex: 0 1 auto; align-items: center; gap: var(--s24); min-width: 0; }
+.tab { display: flex; flex: none; align-items: center; min-width: 0; color: var(--dim); cursor: pointer; }
+.tab-session { flex: 0 1 auto; }
+.tab-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab.shown { color: var(--text); }
+.tab.shown .tab-text { font-weight: var(--weight-strong); }
+/* With «Coloured labels» on: the line's text inside the outline, the shown tab's word in the pane's colour. */
+:root[data-colours="coloured"] #tabs { padding: 0 var(--s8) 0 var(--s16); }
+:root[data-colours="coloured"] .tab.shown .tab-text { color: var(--pane-line); }
+#pane-title { display: none; flex: 0 1 auto; align-items: center; min-width: 0; font-weight: var(--weight-strong); }
+#pane.panel-open #pane-title { display: flex; }
+#pane.panel-open #tab-row { display: none; }
+#marks { display: flex; flex: none; align-items: center; gap: var(--s8); }
+#marks:empty { display: none; }
+/* The line's right end: help, then the fold, 8 px between their boxes (the mark stands in the top bar, topbar.css). */
+#controls { display: flex; flex: none; align-items: center; gap: var(--s8); }
+
+/* The session alone: the shown tab's content alone, as Claude Code in a window of its
+   own: no line over it, no strip, no outline (the colours' setting draws none either); the terminal refits once to the
+   larger box (js/terminal's own observer), with no motion. The way back, help and the marks stand in the top bar's
+   right group (topbar.css). */
+#app[data-alone] #tabs, #app[data-alone] #strip { display: none; }
+#app[data-alone] #pane { border: 0; }
+
+/* A tab's content, and a panel in its place, take what is left of the pane. */
+#session-tab, #diff-tab, #panel { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+/* The Session tab in three rows: the note, the terminal's place, the strip. The card and a subagent's view take the
+   terminal's place OVER the widget, out of its flow, so that the widget keeps its box and its grid under a card: the
+   page can fit and tell the pty its size while «Attaching…» shows, and the card's going changes no size. */
+#session-tab { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+#session-tab > .term-note { grid-row: 1; }
+#session-tab > #term, #session-tab > .pane-card, #session-tab > .agent-view { grid-row: 2; grid-column: 1; }
+#session-tab > #strip { grid-row: 3; }
+#pane.panel-open #session-tab, #pane.panel-open #diff-tab { display: none !important; }
+#diff-tab { padding: var(--s16) var(--s16) var(--s12); overflow: hidden; }
+
+/* The pane's note beside a pty that is shown («the attach ended · ↵ attaches again», a launch's line), dim, at the
+   terminal's margin; above a card only when the page says its own terminal socket closed. */
+.term-note { padding: var(--s16) var(--s16) 0; color: var(--dim); }
+.term-note.opens { cursor: pointer; }
+.term-note:not([hidden]) ~ #term { padding-top: var(--s8); }
+
+/* The pane's card where it shows no terminal: centred in the Session tab, no box; the title in the strong weight, its
+   lines dim, `--s8` apart, at most 60 characters a line; its text can be selected. While there is one the widget is
+   not displayed: nothing of another session stays in sight. The card of nothing selected is the start card: the mark,
+   the name and the actions in place of its title and lines (js/card_empty, below). The widget keeps its box under the card
+   (above): not drawn, not pressed, not reported on screen (js/terminal tests the card, never the box). */
+#session-tab.carded #term { visibility: hidden; }
+.pane-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--s8);
+  padding: var(--s16) var(--s18) var(--s12);
+  text-align: center;
+}
+.pane-card.opens { cursor: pointer; }
+.pane-card-title { max-width: 60ch; font-weight: var(--weight-strong); }
+.pane-card-lines { display: flex; flex-direction: column; align-items: center; gap: var(--s8); }
+.pane-card-line { max-width: 60ch; color: var(--dim); }
+/* The start card (js/card_empty): the mark and the name under it, 20 px apart, then the actions 32 px under them (and
+   the card's own gap); a card with no line of its own takes no gap for them. The actions stand in a column of their
+   own width (`--start-column`, never wider than the pane), always four lines high so that the mark never moves (two,
+   three or four actions: the switcher's only while the list is not shown); each
+   line one line that never wraps: the key bright (style.css's `.key-key`) in a column of its own, the word, and the
+   resumed session's name dim at the right, cut with `…`. Under the pointer a line takes the raised ground and nothing
+   else. While that card shows no rule is drawn under the empty line; a panel opened over it draws its title's line
+   again. */
+.card-mark-box { display: flex; flex-direction: column; align-items: center; gap: var(--s20); margin-bottom: var(--s32); }
+/* The start card's place: its mark's centre on the WINDOW's middle, across and down, with the list shown or not: the
+   place where the launch page and the launch layer drew it (shell/launch.js, launch.css), so that the mark never moves
+   from the first frame to the card; the name and the actions hang under it (beside a shown list the card stands left
+   of its pane's centre). The middle is CSS: viewport units, which the page's zoom does not scale, and the mark's own
+   size (`--first-mark`). Out of the pane's flow (fixed: no ancestor transforms, contains or filters), as wide as its
+   column. Two clamps keep the block whole inside its cell (the terminal's place, js/card_empty measures it: the
+   `--card-*` bounds, set on the card): where the middle is too near the cell's edge (a narrow window, a wide list), the
+   card moves across just enough; where the cell is too short, it rises just enough. */
+#pane[data-empty] .pane-card {
+  position: fixed;
+  left: clamp(var(--card-x-min, 0px), 50vw, var(--card-x-max, 100vw));
+  top: clamp(var(--card-y-min, 0px), calc(50vh - var(--first-mark) / 2), var(--card-y-max, 100vh));
+  width: max-content;
+  max-width: var(--card-w-max, 100vw);
+  padding: 0;
+  justify-content: flex-start;
+  transform: translateX(-50%);
+}
+.pane-card-lines:empty { display: none; }
+.start-acts {
+  display: grid;
+  grid-template-rows: repeat(4, var(--field));
+  row-gap: var(--s4);
+  width: var(--start-column);
+  max-width: 100%;
+  text-align: left;
+  user-select: none;
+}
+.start-act {
+  display: flex;
+  align-items: center;
+  gap: var(--s16);
+  min-width: 0;
+  padding: 0 var(--s12);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.start-act:hover { background: var(--raised); }
+.start-key { flex: 0 0 var(--s20); text-align: center; }
+.start-act-word { flex: none; color: var(--text); }
+.start-act-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dim);
+}
+#pane[data-empty]:not(.panel-open) #tabs { border-bottom-color: transparent; }
+
+/* The cover: a sleeping session's last lines, dim, above the card's title and line, across the pane's
+   width, wrapped; when it is taller than the room it is cut at its top (the newest lines stay in sight, at the bottom,
+   as in a terminal). With a cover the card sits at the bottom of the tab. */
+.pane-card.covered { justify-content: flex-end; }
+.pane-card-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  min-height: 0;
+  align-self: stretch;
+  overflow: hidden;
+  margin-bottom: var(--s8);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  color: var(--dim);
+}
+.pane-card-cover[hidden] { display: none; }
+
+/* The card's control (`bring it here`), under its lines: a `.ctl` (style.css) holding words, in `text`
+   inside a `line` border with the sheets' radius; once pressed (armed) its words and border take the warning's role
+   until the second press or a cancel. Its press never takes the focus (`js/card`). */
+.ctl.pane-card-control {
+  min-height: 0;
+  padding: 0 var(--s8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+.ctl.pane-card-control.armed { color: var(--yellow); border-color: var(--yellow); }
+
+/* The cards `attaching`, `bringing` and `waking`: the title carries a spinner
+   before the words, the glyphs ◐ ◓ ◑ ◒ (the font in use has them) one after the other, 120 ms each, in the accent
+   (accent.css), drawn by the sheet alone; one still glyph when the person asks for less motion. */
+.pane-card[data-kind="attaching"] .pane-card-title::before,
+.pane-card[data-kind="bringing"] .pane-card-title::before,
+.pane-card[data-kind="waking"] .pane-card-title::before {
+  content: "◐";
+  margin-right: var(--s8);
+  animation: pane-card-spin 480ms step-end infinite;
+}
+@keyframes pane-card-spin {
+  0% { content: "◐"; }
+  25% { content: "◓"; }
+  50% { content: "◑"; }
+  75% { content: "◒"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane-card[data-kind="attaching"] .pane-card-title::before,
+  .pane-card[data-kind="bringing"] .pane-card-title::before,
+  .pane-card[data-kind="waking"] .pane-card-title::before { animation: none; }
+}
+
+/* The terminal: inside the pane's margin, 16 px at both sides (the tabs' first word, the Diff tab, the shells, a
+   subagent's view on the same column), on the palette's ground; the widget keeps no history, so its bar never shows. */
+#term {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--s16) var(--s16) var(--s12);
+  background: var(--ground);
+}
+#term .xterm-viewport { overflow: hidden !important; }
+
+/* The key menu, along the window's bottom (style.css's grid: the whole row inside the margins), 16 px under the pane:
+   a cell at the left (empty of its own: the cell keeps the keys centred), the keys of the moment centred on the
+   window's middle (task p9c2e1, the person: «make sure to center the bottom commands»), each key bright and its word
+   dim, a bullet between two, at the right end the shell control then `settings`, 18 apart (the control left the top
+   line); a message line above, only while it says something, centred on the same middle. The left cell
+   holds the update line (js/update_line) when there is one; its column's minimum is 0, so the line never
+   pushes the keys (the right one keeps `1fr`: «settings» never overlaps them). Where the right cell needs more than
+   its half, the grid moves the keys left only as far as the column gap, 16 px before it. */
+#keymenu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1fr;
+  column-gap: var(--s16);
+  align-items: center;
+  min-height: var(--head);
+  margin-top: var(--s16);
+  color: var(--dim);
+}
+#keymenu .said { grid-column: 1 / -1; color: var(--yellow); text-align: center; }
+#keymenu .said:empty { display: none; }
+/* The message line alone: while the person's setting hides the menu (js/layout's `hidden`) and the window
+   is not the session alone, a message (`data-said`, put on the region by js/keymenu for five seconds from each one)
+   is drawn alone, out of the flow, along the window's lower edge over the centre, where and as the menu's peek is
+   drawn (peek.css): the grid and the centre keep their boxes and the terminal its size. The keys and `settings` are
+   not drawn; a peek draws the whole menu (peek.css), so this rule leaves a peeked region alone. `[hidden]` wipes the
+   display (style.css), so it is restated with !important. */
+#app:not([data-alone]) #keymenu[hidden][data-said]:not(.peek) {
+  display: grid !important;
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--s12) var(--s24);
+  border-top: 1px solid var(--line);
+  background: var(--ground);
+}
+#app:not([data-alone]) #keymenu[hidden][data-said]:not(.peek) > :not(.said) { display: none; }
+.menu-left, .menu-right { display: flex; }
+.menu-right { justify-content: flex-end; gap: var(--s18); }
+/* Every entry is a control in the menu's dim, as every bullet; its key in the text colour (style.css's `.key-key`). */
+#keymenu .ctl { min-width: 0; min-height: 0; color: inherit; }
+/* The arrow at the right end, which hides the menu or keeps it shown: a drawn chevron centred in a control's own
+   24 px box (style.css), as the list's `‹` takes one, in the menu's tone. */
+#keymenu .ctl.menu-arrow { min-width: var(--control); min-height: var(--control); }
+.menu-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--s2) var(--s10);
+  white-space: nowrap;
+}
+.with-icon { display: flex; align-items: center; gap: var(--s6); }
+/* The key menu's way back while the setting hides it, outside the session alone and any panel (js/menu_grip, drawn
+   as js/layout decides): a grip centred at the window's bottom edge, in the margin the menu left, out of the flow
+   (the centre keeps its height). Its box, for the pointer, is the margin's height and 40 px wide; the grip drawn in it
+   is 32 × 3, dim, with the corner, in `text` under the pointer. It stands over the lower edge's peek (z-index 20,
+   peek.css), in the peeked menu's bottom padding, so that a press reaches it. Placed `absolute` against the window (no
+   box around it is placed, the page never scrolls: the same place as `fixed`), so it is drawn with the page and lands
+   on whole device pixels like the bar's and the drawer's grips; `fixed` drew it apart and slid it half a device pixel
+   on a 150% screen at zoom 110 and 125 (6 rows, the others 5). */
+.menu-grip { position: absolute; bottom: 0; left: 50%; z-index: 21; width: var(--s40); height: var(--s12);
+  transform: translateX(-50%); cursor: pointer; }
+#app[data-folded] .menu-grip { height: var(--s8); }
+.menu-grip::before { content: ""; position: absolute; top: calc(50% - 1px); left: calc(50% - var(--s16));
+  width: var(--s32); height: 3px; border-radius: var(--radius); background: var(--dim); }
+.menu-grip:hover::before { background: var(--text); }
+/* The update line: one row that never wraps, its words, the menu's bullet and «install» 8 apart; only the
+   words clip, with an ellipsis (the whole words are its `title`); the bullet and the control never shrink. The words
+   in the menu's dim, the control's word in the text's role. */
+.update-line { display: flex; align-items: center; gap: var(--s8); min-width: 0; overflow: hidden; white-space: nowrap; }
+.update-words { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.update-line > .bullet, .update-line > .ctl { flex: none; }
+#keymenu .ctl.update-install { color: var(--text); }
+
+/* The page's sockets cannot reach the backend (they open again by themselves, js/reconnect): nothing for 2 s; then
+   one quiet line at the window's top right, dim, over everything; from 30 s the banner across the top, the rest
+   dimmed, in the product's name. Both start under the top bar, so that they cover neither its controls nor, in the
+   app's own frame, the desktop's. The words are js/main's (`data-link-words`); all of it goes at the next open. */
+html[data-link] body::before {
+  content: attr(data-link-words);
+  position: fixed;
+  top: var(--topbar);
+  right: 0;
+  z-index: 10;
+  padding: var(--s2) var(--s8);
+  color: var(--dim);
+}
+html[data-link="stopped"] body::before {
+  left: 0;
+  background: var(--yellow);
+  color: var(--ground);
+}
+html[data-link="stopped"] #app,
+html[data-link="stopped"] #topbar {
+  opacity: 0.45;
+}

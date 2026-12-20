@@ -1,0 +1,25 @@
+/* The sign of a panel whose first read for the selected session is under way (js/loading: Files' tree, the Artifacts'
+   note, the Diff tab's body): the pane card's spinner glyphs (◐ ◓ ◑ ◒, 120 ms each: `@keyframes pane-card-spin`,
+   centre.css) before the word «Loading…», dim, one line of the panel's own height. Laid out at once (its line's room is
+   kept) but painted only 300 ms after it enters the page, by the sheet alone (no script timer): a read that ends sooner
+   never flashes it. Its glyph in the accent (accent.css). Less motion: the glyph still, the word and the delay kept. */
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--s8);
+  min-height: var(--control);
+  color: var(--dim);
+  white-space: nowrap;
+  animation: loading-late 0s linear 300ms both;
+}
+.loading::before {
+  content: "◐";
+  animation: pane-card-spin 480ms step-end infinite;
+}
+@keyframes loading-late {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading::before { animation: none; }
+}

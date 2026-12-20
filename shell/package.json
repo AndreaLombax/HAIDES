@@ -1,0 +1,16 @@
+{
+  "name": "shell",
+  "version": "0.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test \"test/unit/*.test.js\"",
+    "e2e": "node test/e2e/run.js"
+  },
+  "devDependencies": {
+    "electron": "45.5.0"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
+  }
+}

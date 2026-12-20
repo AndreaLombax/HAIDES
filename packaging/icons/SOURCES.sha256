@@ -1,0 +1,30 @@
+90ca08632d3c8cf309e035223f2048309f1718974661ecce368816df560fce21  hicolor/128x128/apps/haides.png  from src/haides.svg
+d01faf0f9904c0ea43b696717e15d024e689ebfae8be89361a49c0c1cb58a460  hicolor/16x16/apps/haides.png  from src/haides-16.svg
+11865c39616ceb1c0801591fcb37b264ea717d194ba40ec4380a7b6c7d40e087  hicolor/24x24/apps/haides.png  from src/haides-24.svg
+bcbf2a91ad40e539dad76614767b3d902aed3e62968a8c145026f14a099dbbbd  hicolor/256x256/apps/haides.png  from src/haides.svg
+7c38ba06e3b50eb9c1777893c7729144a874f63d3ce6c8d6e69e54ce1e929c4c  hicolor/32x32/apps/haides.png  from src/haides-32.svg
+a0b6c6af8d3852335eb5fe8b56b7d413a9ae38ba2efb27e97969e912b9c976db  hicolor/48x48/apps/haides.png  from src/haides.svg
+cce026e148cdc0aebd8df06616ec8c0fbef9003c362d968d71ab864c4c86a920  hicolor/512x512/apps/haides.png  from src/haides.svg
+beed9229266d0bbbeb5af90812e18bc9e06604e7e9d1f50d47b2cc5eddd3e5b9  hicolor/64x64/apps/haides.png  from src/haides.svg
+8c65bc40d34509a2a39141860322424db8773628ad2128047b23a0efb888344b  hicolor/scalable/apps/haides.svg  from src/haides.svg
+b3f2ac076acb0edfecbf9228de39b70a708ab8839bfb7115405d7f689e02f664  hicolor/symbolic/apps/haides-symbolic.svg  from src/haides-symbolic.svg
+90ca08632d3c8cf309e035223f2048309f1718974661ecce368816df560fce21  set/128x128.png  from src/haides.svg
+d01faf0f9904c0ea43b696717e15d024e689ebfae8be89361a49c0c1cb58a460  set/16x16.png  from src/haides-16.svg
+11865c39616ceb1c0801591fcb37b264ea717d194ba40ec4380a7b6c7d40e087  set/24x24.png  from src/haides-24.svg
+bcbf2a91ad40e539dad76614767b3d902aed3e62968a8c145026f14a099dbbbd  set/256x256.png  from src/haides.svg
+7c38ba06e3b50eb9c1777893c7729144a874f63d3ce6c8d6e69e54ce1e929c4c  set/32x32.png  from src/haides-32.svg
+a0b6c6af8d3852335eb5fe8b56b7d413a9ae38ba2efb27e97969e912b9c976db  set/48x48.png  from src/haides.svg
+cce026e148cdc0aebd8df06616ec8c0fbef9003c362d968d71ab864c4c86a920  set/512x512.png  from src/haides.svg
+beed9229266d0bbbeb5af90812e18bc9e06604e7e9d1f50d47b2cc5eddd3e5b9  set/64x64.png  from src/haides.svg
+0d11dcbfd382b3fec51e0052c2830141da49c2dc69a5cc203de001e532362bdb  site/apple-touch-icon.png  from src/haides.svg
+7c38ba06e3b50eb9c1777893c7729144a874f63d3ce6c8d6e69e54ce1e929c4c  site/favicon-32.png  from src/haides-32.svg
+8c65bc40d34509a2a39141860322424db8773628ad2128047b23a0efb888344b  site/favicon.svg  from src/haides.svg
+a2d72b06a8b9d24c4bc298ef50b6115565b59230d219efe3357e8234348c47dd  site/social-preview.png  from src/social-preview.svg
+a5003d05826d85f7e7b297d9e38f95eb682f41f3330288865f9f673ba24b8bfd  src/haides-16.svg
+4fd1f14e5bb2538a0c64cc54c95f3e1f0fd0ea71e71cfea2159deec1f785ec30  src/haides-24.svg
+b592d1ce3c26b72baf4b49dd375119b43eea3420aa82c9aef88f5f6cb3ca9105  src/haides-32.svg
+b3f2ac076acb0edfecbf9228de39b70a708ab8839bfb7115405d7f689e02f664  src/haides-symbolic.svg
+8c65bc40d34509a2a39141860322424db8773628ad2128047b23a0efb888344b  src/haides.svg
+186536ccef5328d63765379d291c17ac92024b510e9a4b0ce350e2ed063550b9  src/mark.svg
+a98424567785d3d2634fcff7c712e7704200418e10407907143f123bca1b81e1  src/social-preview.svg
+824ff076e411a1c31c4414adc0d85ee42455fee6eb38d173a3898fda22d3fc2a  src/wordmark.svg

@@ -1,0 +1,147 @@
+{
+ "claude_version": "2.1.322",
+ "recorded": "2026-11-12",
+ "source_kind": "jsonl",
+ "data": [
+  {
+   "t": 1794508204.4830303,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000001.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 1",
+    "prompt_id": "00000000-0000-4000-8000-000000000002",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 2"
+   }
+  },
+  {
+   "t": 1794508277.4053364,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000001.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 1",
+    "prompt_id": "00000000-0000-4000-8000-000000000003",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 3"
+   }
+  },
+  {
+   "t": 1794508282.7818184,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000001.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 1",
+    "prompt_id": "00000000-0000-4000-8000-000000000004",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 4"
+   }
+  },
+  {
+   "t": 1794508523.3111846,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000005",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000005.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 5",
+    "prompt_id": "00000000-0000-4000-8000-000000000006",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 6"
+   }
+  },
+  {
+   "t": 1794508531.3729272,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000007",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000007.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 7",
+    "prompt_id": "00000000-0000-4000-8000-000000000008",
+    "permission_mode": "default",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 8"
+   }
+  },
+  {
+   "t": 1794508545.223833,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000007",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000007.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 7",
+    "prompt_id": "00000000-0000-4000-8000-000000000009",
+    "permission_mode": "default",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 9"
+   }
+  },
+  {
+   "t": 1794508561.3868816,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000010",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000010.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 10",
+    "prompt_id": "00000000-0000-4000-8000-000000000011",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 11"
+   }
+  },
+  {
+   "t": 1794508593.8465989,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000010",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000010.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 10",
+    "prompt_id": "00000000-0000-4000-8000-000000000012",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 12"
+   }
+  },
+  {
+   "t": 1794508601.1348145,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000010",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000010.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 10",
+    "prompt_id": "00000000-0000-4000-8000-000000000013",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 13"
+   }
+  },
+  {
+   "t": 1794508607.2148194,
+   "env_session_id_equals_payload": true,
+   "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000010",
+    "transcript_path": "/home/user/project-1/-home-user-project/00000000-0000-4000-8000-000000000010.jsonl",
+    "cwd": "/home/user/project-2",
+    "scratchpad_dir": "made-up text 10",
+    "prompt_id": "00000000-0000-4000-8000-000000000014",
+    "permission_mode": "auto",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "made-up text 14"
+   }
+  }
+ ]
+}
