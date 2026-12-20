@@ -100,7 +100,8 @@ def test_every_picture_shown_exists_and_every_picture_is_shown():
     for rel in ["README.md", *(p.relative_to(REPO).as_posix() for p in sorted((REPO / "docs").glob("*.md")))]:
         base = (REPO / rel).parent                                           # a document's links are relative to it
         for match in PICTURE.finditer(read(rel)):                            # each picture it shows
-            target = (base / (match.group(1) or match.group(2))).resolve()   # where it points
+            path = (match.group(1) or match.group(2)).split("#", 1)[0]     # GitHub's #gh-…-mode-only is no part of the file
+            target = (base / path).resolve()                                # where it points
             assert target.is_file(), (rel, match.group(0))                   # there
             shown.add(target.relative_to(REPO).as_posix())                   # counted
     made = {p.relative_to(REPO).as_posix() for p in (REPO / "docs" / "images").glob("*.png")}  # every picture made

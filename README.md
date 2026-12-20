@@ -1,16 +1,10 @@
 <div align="center">
 
-<a href="https://asynchronousx.github.io/HAIDES/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-    <img alt="HAIDES · Αἵδης, the unseen one" src=".github/assets/banner-light.svg" width="44%">
-  </picture>
-</a>
+<img alt="HAIDES · Αἵδης, the unseen one" src=".github/assets/banner-light.svg#gh-light-mode-only" width="44%">
+<img alt="HAIDES · Αἵδης, the unseen one" src=".github/assets/banner-dark.svg#gh-dark-mode-only" width="44%">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.webp">
-  <img alt="The HAIDES window in a teal glow: four sessions in its list, one of them needing approval, its terminal and an edit to approve. Around it, faded and out of focus, coding sessions in loose terminals. Under it: Every session, in one window." src=".github/assets/hero-light.webp" width="100%">
-</picture>
+<img alt="The HAIDES window in a teal glow: four sessions in its list, one of them needing approval, its terminal and an edit to approve. Around it, faded and out of focus, coding sessions in loose terminals. Under it: Every session, in one window." src=".github/assets/hero-light.webp#gh-light-mode-only" width="100%">
+<img alt="The HAIDES window in a teal glow: four sessions in its list, one of them needing approval, its terminal and an edit to approve. Around it, faded and out of focus, coding sessions in loose terminals. Under it: Every session, in one window." src=".github/assets/hero-dark.webp#gh-dark-mode-only" width="100%">
 
 Run many coding sessions at once: see which one needs you, switch, type, and close the window without losing any.
 
@@ -87,10 +81,8 @@ HAIDES runs your own Claude Code, unmodified: your settings and your status line
 
 For example, the HAIDES usage bar, an extra of this repository: under the input, the model, then the context, the 5-hour window and the week, each with its meter ([how to turn it on](#extra-the-haides-usage-bar)).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/usagebar-dark.webp">
-  <img alt="The HAIDES usage bar: Sonnet 5.5 · ctx 31% 62k · 5h 64% 3h11m · wk 86% 4d5h, each with a meter of ten places from teal to orange" src=".github/assets/usagebar-light.webp" width="92%">
-</picture>
+<img alt="The HAIDES usage bar: Sonnet 5.5 · ctx 31% 62k · 5h 64% 3h11m · wk 86% 4d5h, each with a meter of ten places from teal to orange" src=".github/assets/usagebar-light.webp#gh-light-mode-only" width="92%">
+<img alt="The HAIDES usage bar: Sonnet 5.5 · ctx 31% 62k · 5h 64% 3h11m · wk 86% 4d5h, each with a meter of ten places from teal to orange" src=".github/assets/usagebar-dark.webp#gh-dark-mode-only" width="92%">
 
 ### Also in the window
 
@@ -585,12 +577,8 @@ trademark law to use them: a modified version is distributed under another name 
 
 <hr width="50%">
 
-<a href="https://asynchronousx.github.io/HAIDES/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-    <img alt="HAIDES · Αἵδης, the unseen one" src=".github/assets/banner-light.svg" width="30%">
-  </picture>
-</a>
+<img alt="HAIDES · Αἵδης, the unseen one" src=".github/assets/banner-light.svg#gh-light-mode-only" width="30%">
+<img alt="HAIDES · Αἵδης, the unseen one" src=".github/assets/banner-dark.svg#gh-dark-mode-only" width="30%">
 
 **Every session, in one window. HAIDES keeps watch over the ones you can't see.**
 
