@@ -15,7 +15,7 @@ Run many coding sessions at once: see which one needs you, switch, type, and clo
 
 **[Download](#install)** · [Features](#made-for-many-sessions-at-once) · [Today, and next](#today-and-next) · [Keys](#keys) · [Privacy](#yours-on-your-machine) · [Website](https://asynchronousx.github.io/HAIDES/)
 
-https://github.com/user-attachments/assets/7c8f5cc1-be8e-4627-b791-8fd75eba9140
+https://github.com/user-attachments/assets/46f2f88b-8369-4f4e-b465-4a9d943a043c
 
 <sub>Sound on · <a href="https://asynchronousx.github.io/HAIDES/#tour">The full tour</a> · <a href="https://asynchronousx.github.io/HAIDES/">Website</a></sub>
 
@@ -189,10 +189,9 @@ macOS and Windows: later. One file for each system:
 |---|---|---|
 | Ubuntu, Debian | [`HAIDES_0.1.0_amd64.deb`](https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES_0.1.0_amd64.deb) | `sudo apt install ./HAIDES_0.1.0_amd64.deb` |
 | Fedora | [`HAIDES-0.1.0.x86_64.rpm`](https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0.x86_64.rpm) | `sudo dnf install ./HAIDES-0.1.0.x86_64.rpm` |
-| image-based Fedora (Silverblue, Kinoite), other distributions | [`HAIDES-0.1.0-x86_64.AppImage`](https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0-x86_64.AppImage) | make it executable and start it |
+| any distribution | [`HAIDES-0.1.0-x86_64.AppImage`](https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0-x86_64.AppImage) | make it executable and start it |
 
-The deb and the rpm add HAIDES to your applications; the AppImage needs the lines in the fold below (from 0.1.1,
-HAIDES does it itself on its first start).
+The deb and the rpm add HAIDES to your applications; the AppImage needs the lines in the fold below.
 
 Every file is listed with its checksum in the release's `SHA256SUMS`.
 
