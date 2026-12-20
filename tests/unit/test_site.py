@@ -280,7 +280,7 @@ def test_the_first_screen_film_has_minimal_controls_that_rest_with_the_pointer()
     # Catches: a film the person cannot pause; a control drawn as a bordered box, or an icon over 16 px; controls
     # that never hide while the pointer rests, or that hide while the film is paused.
     controls = [a for t, a, _ in page().tags if t == "button" and "ctl" in a.get("class", "").split()]  # the film's
-    assert [a.get("id") for a in controls] == ["mute", "pause", "grow"]       # sound, pause/play beside it, enlarge
+    assert [a.get("id") for a in controls] == ["mute", "pause", "again", "grow"]  # sound, pause/play, back to the start, enlarge
     assert all(a.get("aria-label") for a in controls)                         # each says what it does
     assert [b for b in rules(".ctl") if re.search(r"(?<![-\w])border\s*:(?!\s*0\b)", b)] == []  # no box drawn
     assert any("width: 16px" in b and "height: 16px" in b for b in rules(".ctl svg"))  # the icon alone, 16 px
@@ -288,6 +288,29 @@ def test_the_first_screen_film_has_minimal_controls_that_rest_with_the_pointer()
     script = SCRIPT.read_text(encoding="utf-8")                              # the script, as text
     assert "const SHOWN_MOVE = 2000, SHOWN_TAP = 3000, HELD_SHOWN = 4000;" in script  # after a move, a tap; the cue
     assert 'film.addEventListener("click"' in script                          # a press on the film pauses it
+
+
+
+def test_the_first_screen_film_can_be_taken_back_and_moved_through():
+    # Catches: a film that starts and can only go forwards: no way back to its start and no bar to move through it,
+    # or a bar the keyboard and a screen reader cannot use; the bar hidden while the buttons show (or the reverse).
+    tags = page().tags                                                       # the page's tags
+    seek = [a for t, a, _ in tags if t == "input" and a.get("id") == "seek"]  # the seek bar
+    assert seek and seek[0].get("type") == "range" and seek[0].get("aria-label")  # a range, named
+    assert any("opacity: 1" in b for b in rules(".frame.paused .seek"))  # shown with the buttons
+    script = SCRIPT.read_text(encoding="utf-8")                              # the script, as text
+    assert 'again.addEventListener("click"' in script and "goTo(0)" in script  # the circle arrow: from the start
+    assert "if (!calm) setTimeout(start, BY_ITSELF);" in script              # it starts by itself, less motion aside
+    assert 'seek.addEventListener("keydown"' in script and "aria-valuetext" in script  # arrows move it; said as a time
+
+
+def test_the_one_place_section_comes_before_the_tour():
+    # Catches: the story of loose terminals gathered in one window missing, after the tour, or its picture unnamed.
+    text = PAGE.read_text(encoding="utf-8")                                  # the page, as text
+    assert text.index('id="hero"') < text.index('id="one-place"') < text.index('id="tour"')  # the second screen
+    imgs = [a for t, a, _ in page().tags if t == "img" and a.get("src") == "media2/converge.jpg"]  # its picture
+    assert imgs and imgs[0].get("alt")                                       # described
+    assert '<span class="hl">all in one app</span>' in text                  # the key words in the accent
 
 
 def test_each_panel_s_tour_link_sits_on_its_title_line():

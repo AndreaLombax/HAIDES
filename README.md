@@ -23,6 +23,17 @@ https://github.com/user-attachments/assets/7c8f5cc1-be8e-4627-b791-8fd75eba9140
 
 <div align="center">
 
+<img alt="Four coding sessions in loose terminals, each linked by a teal line to its own row in the HAIDES session list: your turn, needs approval, working, ready. Under them: No more stressful terminals: all in one app." src=".github/assets/converge-light.webp#gh-light-mode-only" width="100%">
+<img alt="Four coding sessions in loose terminals, each linked by a teal line to its own row in the HAIDES session list: your turn, needs approval, working, ready. Under them: No more stressful terminals: all in one app." src=".github/assets/converge-dark.webp#gh-dark-mode-only" width="100%">
+
+Four coding sessions mean four terminals: one waits for your answer, one finished minutes ago, one is still working, and you only find out by checking each.
+
+HAIDES puts them in one window. Each session runs your own coding CLI, unmodified, in its own terminal, and the list beside them shows which one is working, which is ready and which needs you. Sessions you started before HAIDES come in too: they wait in the new-session panel, ready to be brought in.
+
+</div>
+
+<div align="center">
+
 ## Made for many sessions at once
 
 Your own coding CLI, unmodified, in each terminal. HAIDES is the window around all of them.

@@ -1,5 +1,5 @@
 // The site's one script, a file of the site itself (the page's policy refuses any other): the intro and the first
-// screen's film (sound asked for, else muted until a press; its fade; pause and play; enlarge; its controls, shown
+// screen's film (it starts by itself once the logo has come in; sound asked for, else muted until a press; its fade; pause and play; enlarge; its controls, shown
 // while the pointer moves), the tour's chapters, the rise into view, the copy button, the two long sections' index.
 // No request, no storage, no cookie: the script only shows, hides and plays what the page holds.
 const film = document.getElementById("film");                                 // the short film, first screen
@@ -27,7 +27,7 @@ function drawSound() {
   const off = film.muted || !wantSound;                                       // silent, by the browser or the person
   mute.classList.toggle("pressed", off);                                      // the crossed speaker
   frame.classList.toggle("held", started && film.muted && wantSound);          // held back by the browser: in sight
-  mute.setAttribute("aria-label", off ? "Sound off" : "Sound on");            // said
+  mute.setAttribute("aria-pressed", String(off));                             // said: «Mute», pressed or not
 }
 
 const OPEN_AT = 5.6;                                                           // the film's second the intro shows
@@ -47,10 +47,37 @@ function drawPlay() {
   const still = !started || film.paused;                                       // not playing
   pause.classList.toggle("pressed", still);                                    // the play triangle
   pause.setAttribute("aria-label", still ? "Play the film" : "Pause the film"); // said
-  pause.setAttribute("title", still ? "Play" : "Pause");                       // and shown on hover
   frame.classList.toggle("paused", started && film.paused);                    // the controls kept in sight
 }
 film.addEventListener("play", drawPlay); film.addEventListener("pause", drawPlay);  // each change drawn
+
+const again = document.getElementById("again");                               // back to the beginning
+const seek = document.getElementById("seek");                                 // the film's position, along its foot
+let dragging = false;                                                          // the person holds the seek bar
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;  // 1:05
+function drawSeek() {
+  // the seek bar follows the film, unless the person is moving it
+  if (!film.duration) return;                                                  // not known yet
+  if (!dragging) { seek.max = film.duration.toFixed(1); seek.value = film.currentTime; }  // where the film is
+  seek.style.setProperty("--at", `${(seek.value / seek.max) * 100}%`);          // the played part drawn
+  seek.setAttribute("aria-valuetext", `${clock(Number(seek.value))} of ${clock(film.duration)}`);  // said as a time
+}
+film.addEventListener("timeupdate", drawSeek); film.addEventListener("loadedmetadata", drawSeek);  // kept in step
+function goTo(s) {
+  // the film moved to second `s`, started if it had not, and kept playing unless the person paused it
+  if (!started) start();                                                       // a first press starts it
+  film.currentTime = Math.max(0, Math.min(s, film.duration || s)); drawSeek(); // moved
+}
+seek.addEventListener("input", () => { dragging = true; goTo(Number(seek.value)); wake(tapped ? SHOWN_TAP : SHOWN_MOVE); });
+seek.addEventListener("change", () => { dragging = false; drawSeek(); });     // let go
+seek.addEventListener("keydown", (e) => {                                       // the arrows: five seconds a press
+  const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+  if (step) { e.preventDefault(); goTo(film.currentTime + step); }             // the bar's own small step skipped
+});
+again.addEventListener("click", (e) => {                                       // the circle arrow
+  e.stopPropagation(); goTo(0); stopped = false; film.play().catch(() => {});  // from the first picture, playing
+  wake(tapped ? SHOWN_TAP : SHOWN_MOVE);                                       // the controls kept in sight
+});
 
 function toggle() {
   // a press on the film or on its button: paused, or played again; a person's pause outlasts the scroll
@@ -113,6 +140,8 @@ addEventListener("scroll", place, { passive: true });                         //
 const fit = () => words.style.setProperty("--h", words.scrollHeight + "px");  // the words' own height, for «enlarge»
 addEventListener("resize", () => { fit(); place(); });                         // each resize: measured, placed
 fit(); place();                                                                // drawn once
+const BY_ITSELF = 1800;                                                        // ms: the logo come in, then the film
+if (!calm) setTimeout(start, BY_ITSELF);                                       // starts by itself (out of sight: it rests)
 
 const grow = document.getElementById("grow");                                 // the enlarge button, top right
 function big(on) {
@@ -128,14 +157,21 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") big(false); });   /
 
 const tour = document.getElementById("tour-film");                            // the long film
 const chips = [...document.querySelectorAll("#chapters button")];            // its chapters
-chips.forEach((b) => b.addEventListener("click", () => {                      // a chapter pressed:
-  tour.currentTime = Number(b.dataset.t); tour.play().catch(() => {});         // the tour from its second
-}));
+const say = (text) => { const s = document.getElementById("say"); s.textContent = ""; setTimeout(() => { s.textContent = text; }, 50); };
+function playFrom(t) {
+  // the tour from second `t`, said aloud with its chapter's name
+  tour.currentTime = t; tour.play().catch(() => {});                           // played
+  const c = chips.filter((b) => Number(b.dataset.t) <= t).pop();               // the chapter it falls in
+  say(`Playing the tour from ${clock(t)}${c ? `, ${c.childNodes[c.childNodes.length - 2].textContent}` : ""}`);  // said
+}
+chips.forEach((b) => b.addEventListener("click", () => playFrom(Number(b.dataset.t))));  // a chapter pressed
 tour.addEventListener("play", () => { wantSound = false; drawSound(); aim(0); });  // one sound at a time
 tour.addEventListener("timeupdate", () => {                                   // the chapter now playing, lit
   const now = tour.currentTime;                                                // where the film is
-  chips.forEach((b, i) => b.classList.toggle("on",                            // lit: the last chapter started
-    now >= Number(b.dataset.t) && (i === chips.length - 1 || now < Number(chips[i + 1].dataset.t))));  // and the next not
+  chips.forEach((b, i) => {                                                    // lit: the last chapter started
+    const on = now >= Number(b.dataset.t) && (i === chips.length - 1 || now < Number(chips[i + 1].dataset.t));  // and the next not
+    b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  });
 });
 
 const rise = new IntersectionObserver((seen) => seen.forEach((e) => {         // coming into view
@@ -145,8 +181,9 @@ document.querySelectorAll(".reveal").forEach((el) => rise.observe(el));       //
 
 document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {  // a copy button
   const text = document.getElementById(b.dataset.copy).textContent;           // the words to copy
-  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } // copied
-  catch { getSelection().selectAllChildren(document.getElementById(b.dataset.copy)); } // else selected
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; say("The prompt is copied"); }  // copied
+  catch { getSelection().selectAllChildren(document.getElementById(b.dataset.copy)); b.textContent = "Selected";
+    say("The prompt is selected: press Control and C to copy it"); }        // else selected, and said
   setTimeout(() => { b.textContent = "Copy"; }, 1600);                         // back after a moment
 }));
 
@@ -157,23 +194,38 @@ document.querySelectorAll(".feat").forEach((feat) => {                         /
   const spy = new IntersectionObserver((seen) => seen.forEach((e) => {          // the part crossing the middle band
     if (!e.isIntersecting) return;                                             // only the one arriving
     parts.forEach((x) => x.classList.toggle("on", x === e.target));            // lit alone
-    lines.forEach((l) => l.classList.toggle("on", l.dataset.go === e.target.id));  // its index line lit too
+    lines.forEach((l) => { const on = l.dataset.go === e.target.id; l.classList.toggle("on", on);  // its index line lit too
+      if (on) l.setAttribute("aria-current", "true"); else l.removeAttribute("aria-current"); });
   }), { rootMargin: "-45% 0px -45% 0px" });                                    // the band across the middle
   parts.forEach((x) => spy.observe(x));                                        // watched
   lines.forEach((l) => l.addEventListener("click", () =>                      // an index line pressed:
     document.getElementById(l.dataset.go).scrollIntoView({ behavior: "smooth", block: "center" })));  // its part, centred
 });
-document.querySelectorAll(".panel .watch").forEach((w) => w.addEventListener("click", () => {  // each «Watch it»
-  // a feature's link: the tour scrolled into view and played from its chapter
+const back = document.getElementById("back");                                // the way back after a jump
+let from = 0, arrived = false;                                                 // where the person was; the tour reached
+function jump(t) {
+  // a feature's link or a small card: the tour scrolled into view and played from its chapter; the way back shown
+  from = scrollY; arrived = false; back.hidden = false;                        // where they were reading
   document.getElementById("tour").scrollIntoView({ behavior: "smooth", block: "center" });  // to the tour
-  tour.currentTime = Number(w.closest(".panel").dataset.t); tour.play().catch(() => {});  // from the chapter
-}));
+  playFrom(t);                                                                 // from the chapter
+}
+document.querySelectorAll(".panel .watch").forEach((w) => w.addEventListener("click", () => jump(Number(w.closest(".panel").dataset.t))));
+document.querySelectorAll(".mini-card").forEach((c) => c.addEventListener("click", () => jump(Number(c.dataset.t))));
+back.addEventListener("click", () => { back.hidden = true; tour.pause(); scrollTo({ top: from, behavior: calm ? "auto" : "smooth" }); });
+new IntersectionObserver(([e]) => {                                           // the tour in view, or left
+  if (e.isIntersecting) arrived = true; else if (arrived) back.hidden = true;  // scrolled away by hand: no longer needed
+}, { threshold: 0.3 }).observe(document.getElementById("tour"));
 
-document.querySelectorAll(".mini-card").forEach((c) => c.addEventListener("click", () => {  // each small card
-  // a small screenshot: the tour scrolled into view and played from its chapter
-  document.getElementById("tour").scrollIntoView({ behavior: "smooth", block: "center" });  // to the tour
-  tour.currentTime = Number(c.dataset.t); tour.play().catch(() => {});        // from the chapter
-}));
+// the header: the section in view lit in it; Download a filled button once the first screen is passed
+const navs = [...document.querySelectorAll('.bar nav a[href^="#"]')];         // the in-page links
+const where = new IntersectionObserver((seen) => seen.forEach((e) => {        // a section crossing the middle band
+  if (!e.isIntersecting) return;                                               // only the one arriving
+  navs.forEach((a) => { if (a.getAttribute("href") === `#${e.target.id}`) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current"); });                               // lit alone
+}), { rootMargin: "-45% 0px -45% 0px" });                                      // the band across the middle
+document.querySelectorAll("main > section, main > .run > section").forEach((x) => where.observe(x));  // every section
+const bar = document.querySelector(".bar");                                    // the top bar
+addEventListener("scroll", () => bar.classList.toggle("past", scrollY > hero.offsetHeight * 0.6), { passive: true });
 
 const totop = document.getElementById("totop");                                // back to the top
 addEventListener("scroll", () => totop.classList.toggle("shown", scrollY > innerHeight),  // shown past the first screen

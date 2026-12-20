@@ -34,13 +34,16 @@
 </head>
 <body>
 
+<a class="skip" href="#hero">Skip to the content</a>
 <header class="bar">
   <a class="brand" href="#top"><img class="b-mark" src="mark.svg" alt="" width="26" height="26"><img class="b-word" src="wordmark.svg" alt="HAIDES" height="15"></a>
-  <a class="pill" href="https://github.com/Asynchronousx/HAIDES/releases/latest"><i class="live"></i>v0.1.0 · the first release is out</a>
-  <nav>
+  <a class="pill" href="https://github.com/Asynchronousx/HAIDES/releases/latest"><span class="live" aria-hidden="true"></span>v0.1.0 · the first release is out</a>
+  <nav aria-label="Sections">
     <a href="#tour">Tour</a>
-    <a href="#download">Download</a>
-    <a href="https://github.com/Asynchronousx/HAIDES">GitHub</a>
+    <a href="#features">Features</a>
+    <a href="#get">Privacy</a>
+    <a class="nav-gh" href="https://github.com/Asynchronousx/HAIDES">GitHub</a>
+    <a class="nav-dl" href="#download">Download</a>
   </nav>
 </header>
 
@@ -56,77 +59,97 @@
       <a class="button primary" href="#download">Download for Linux</a>
       <a class="button" href="https://github.com/Asynchronousx/HAIDES">View on GitHub</a>
     </div>
-    <p class="small">Works with Claude Code today · more coding CLIs, macOS and Windows to come</p>
+    <p class="small">Free and open source · Linux x86_64 · works with Claude Code today · more coding CLIs, macOS and Windows to come</p>
   </div>
   <div class="stage">
     <div class="frame working" id="frame">
       <video id="film" src="media/haides.mp4" poster="media2/poster.jpg" width="1920" height="1080" muted playsinline preload="auto"
              aria-label="HAIDES in 1 minute 28"></video>
       <img class="intro" id="intro" src="media2/poster.jpg" width="1920" height="1080" alt="" aria-hidden="true">
-      <button type="button" class="ctl left" id="mute" aria-label="Sound off" title="Sound">
-        <svg viewBox="0 0 16 16" class="on"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/></svg>
-        <svg viewBox="0 0 16 16" class="off"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg>
+      <button type="button" class="ctl left" id="mute" aria-label="Mute" aria-pressed="true">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="on"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="off"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg>
       </button>
-      <button type="button" class="ctl next pressed" id="pause" aria-label="Play the film" title="Play">
-        <svg viewBox="0 0 16 16" class="on"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
-        <svg viewBox="0 0 16 16" class="off"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>
+      <button type="button" class="ctl next pressed" id="pause" aria-label="Play the film">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="on"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="off"><path d="M5 3.2v9.6l7.6-4.8z"/></svg>
       </button>
-      <button type="button" class="ctl right" id="grow" aria-label="Enlarge the film" title="Enlarge">
-        <svg viewBox="0 0 16 16" class="on"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg>
-        <svg viewBox="0 0 16 16" class="off"><path d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5"/></svg>
+      <button type="button" class="ctl again" id="again" aria-label="Back to the beginning">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3.3 8.6a4.8 4.8 0 1 0 1.5-4.1"/><path d="M4.3 1.9v2.9h2.9"/></svg>
+      </button>
+      <input type="range" class="seek" id="seek" min="0" max="88" step="0.1" value="0" aria-label="Position in the film" aria-valuetext="0:00">
+      <button type="button" class="ctl right" id="grow" aria-label="Enlarge the film">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="on"><path d="M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9"/></svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="off"><path d="M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5"/></svg>
       </button>
     </div>
   </div>
 </section>
 </div>
 
+<!-- The problem, then the answer: loose terminals, each to its row in one window -->
+<section class="band full story" id="one-place" aria-labelledby="one-place-h">
+  <div class="story-grid">
+    <img src="media2/converge.jpg" width="1800" height="1100" loading="lazy"
+         alt="Four coding sessions in loose terminals, each linked by a teal line to its own row in the HAIDES session list: your turn, needs approval, working, ready.">
+    <div class="story-words">
+      <h2 id="one-place-h">No more stressful terminals: <span class="hl">all in one app</span>.</h2>
+      <p>Four coding sessions mean four terminals: one waits for your answer, one finished minutes ago, one is still working,
+        and you only find out by checking each.</p>
+      <p>HAIDES puts them in one window. Each session runs your own coding CLI, unmodified, in its own terminal, and the list
+        beside them shows which one is working, which is ready and which needs you.</p>
+      <p>Sessions you started before HAIDES come in too: they wait in the new-session panel, ready to be brought in.</p>
+    </div>
+  </div>
+</section>
+
 <!-- The long film, its chapters beside it -->
-<section class="band reveal" id="tour">
+<section class="band reveal" id="tour" aria-labelledby="tour-h">
   <div class="fit">
-  <h2>See it in action</h2>
-  <p class="sub">The whole tour, 4 minutes 31, chapter by chapter. Pick one to jump to it.</p>
+  <h2 id="tour-h">See it in action</h2>
+  <p class="sub">The full tour, 4 minutes 31: pick a chapter to jump to the part you care about.</p>
   <div class="tour">
     <div class="frame">
       <video id="tour-film" src="media/haides-long.mp4" poster="media2/tour-poster.jpg" width="1920" height="1080" controls playsinline
              preload="metadata" aria-label="The HAIDES tour, 4 minutes 31"></video>
     </div>
     <div class="list"><ol id="chapters">
-      <li><button type="button" data-t="6"><svg viewBox="0 0 16 16"><path d="M2.5 4h1M6 4h7.5M2.5 8h1M6 8h7.5M2.5 12h1M6 12h7.5"/></svg>The list<i>0:06</i></button></li>
-      <li><button type="button" data-t="25.5"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8.2l1.8 1.8 3.2-3.6"/></svg>Ready<i>0:25</i></button></li>
-      <li><button type="button" data-t="42"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M4.5 6.5l2 1.5-2 1.5M8.5 10h3"/></svg>The terminal<i>0:42</i></button></li>
-      <li><button type="button" data-t="58.5"><svg viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>The session alone<i>0:58</i></button></li>
-      <li><button type="button" data-t="77"><svg viewBox="0 0 16 16"><path d="M3 5h5M5.5 2.5v5M8 11h5"/></svg>Diff<i>1:17</i></button></li>
-      <li><button type="button" data-t="95.5"><svg viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4zM9 1.5v3h3"/></svg>Files<i>1:35</i></button></li>
-      <li><button type="button" data-t="115"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M3.5 11.5l3-3 2 2 2-2.5 2 3.5"/><circle cx="5.5" cy="6" r="1"/></svg>Artifacts<i>1:55</i></button></li>
-      <li><button type="button" data-t="128.5"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5.5v5M5.5 8h5"/></svg>New session<i>2:08</i></button></li>
-      <li><button type="button" data-t="147"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Finding and keeping<i>2:27</i></button></li>
-      <li><button type="button" data-t="173.7"><svg viewBox="0 0 16 16"><path d="M3 4l3.5 4L3 12M8.5 12.5h4.5"/></svg>The shell<i>2:53</i></button></li>
-      <li><button type="button" data-t="189.2"><svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M4.5 6.5h1M7.5 6.5h1M10.5 6.5h1M5 9.5h6"/></svg>Keys<i>3:09</i></button></li>
-      <li><button type="button" data-t="202.7"><svg viewBox="0 0 16 16"><path d="M2 5h6.5M12.5 5H14M2 11h2.5M8.5 11H14"/><circle cx="10.5" cy="5" r="1.8"/><circle cx="6.5" cy="11" r="1.8"/></svg>Yours<i>3:22</i></button></li>
-      <li><button type="button" data-t="229.2"><svg viewBox="0 0 16 16"><path d="M8 2v5.5M4.6 4.4a5 5 0 1 0 6.8 0"/></svg>First start<i>3:49</i></button></li>
-      <li><button type="button" data-t="249.7"><svg viewBox="0 0 16 16"><path d="M9.5 2.5h4v11h-4M7 5L4 8l3 3M4 8h7"/></svg>Leaving<i>4:09</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="6"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M2.5 4h1M6 4h7.5M2.5 8h1M6 8h7.5M2.5 12h1M6 12h7.5"/></svg>The list<i>0:06</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="25.5"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 8.2l1.8 1.8 3.2-3.6"/></svg>Ready<i>0:25</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="42"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M4.5 6.5l2 1.5-2 1.5M8.5 10h3"/></svg>The terminal<i>0:42</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="58.5"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>The session alone<i>0:58</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="77"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 5h5M5.5 2.5v5M8 11h5"/></svg>Diff<i>1:17</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="95.5"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 1.5h5l3 3v10H4zM9 1.5v3h3"/></svg>Files<i>1:35</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="115"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="2"/><path d="M3.5 11.5l3-3 2 2 2-2.5 2 3.5"/><circle cx="5.5" cy="6" r="1"/></svg>Artifacts<i>1:55</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="128.5"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5.5v5M5.5 8h5"/></svg>New session<i>2:08</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="147"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>Finding and keeping<i>2:27</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="173.7"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 4l3.5 4L3 12M8.5 12.5h4.5"/></svg>The shell<i>2:53</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="189.2"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="2"/><path d="M4.5 6.5h1M7.5 6.5h1M10.5 6.5h1M5 9.5h6"/></svg>Keys<i>3:09</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="202.7"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M2 5h6.5M12.5 5H14M2 11h2.5M8.5 11H14"/><circle cx="10.5" cy="5" r="1.8"/><circle cx="6.5" cy="11" r="1.8"/></svg>Yours<i>3:22</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="229.2"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M8 2v5.5M4.6 4.4a5 5 0 1 0 6.8 0"/></svg>First start<i>3:49</i></button></li>
+      <li><button type="button" aria-controls="tour-film" data-t="249.7"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M9.5 2.5h4v11h-4M7 5L4 8l3 3M4 8h7"/></svg>Leaving<i>4:09</i></button></li>
     </ol></div>
   </div>
   </div>
 </section>
 
 <!-- What it does: six cards, a sharp picture each, cut from the film's 4K frames -->
-<section class="band" id="features">
+<section class="band" id="features" aria-labelledby="features-h">
   <div class="feat">
-    <aside class="feat-head">
-      <h2>Made for many sessions at once</h2>
+    <div class="feat-head">
+      <h2 id="features-h">Made for many sessions at once</h2>
       <p class="sub">Your own coding CLI, unmodified, in each terminal. HAIDES is the window around all of them.</p>
       <ol class="feat-index">
-        <li><button type="button" data-go="f0">All your sessions, one list</button></li>
-        <li><button type="button" data-go="f-else">Bring in the ones already running</button></li>
-        <li><button type="button" data-go="f1">See who needs you</button></li>
-        <li><button type="button" data-go="f2">Focus on one, see the rest</button></li>
-        <li><button type="button" data-go="f3">See what it changed</button></li>
-        <li><button type="button" data-go="f-files">Every file, one click away</button></li>
-        <li><button type="button" data-go="f4">Close it, keep them</button></li>
+        <li><button type="button" data-go="f0" aria-controls="f0">All your sessions, one list</button></li>
+        <li><button type="button" data-go="f-else" aria-controls="f-else">Bring in the ones already running</button></li>
+        <li><button type="button" data-go="f1" aria-controls="f1">See who needs you</button></li>
+        <li><button type="button" data-go="f2" aria-controls="f2">Focus on one, see the rest</button></li>
+        <li><button type="button" data-go="f3" aria-controls="f3">See what it changed</button></li>
+        <li><button type="button" data-go="f-files" aria-controls="f-files">Every file, one click away</button></li>
+        <li><button type="button" data-go="f4" aria-controls="f4">Close it, keep them</button></li>
         <li><button type="button" data-go="f-also" class="minor">Also in the window</button></li>
       </ol>
-    </aside>
+    </div>
     <div class="feat-list">
       <article class="panel" id="f0" data-spy data-t="147">
         <img src="media2/list.jpg" width="1200" height="750" alt="The session list, filtered by folder" loading="lazy">
@@ -139,7 +162,7 @@
       <article class="panel" id="f1" data-spy data-t="25.5">
         <img src="media2/ready.jpg" width="1200" height="750" alt="The list of sessions, each with its state" loading="lazy">
         <div class="panel-title"><h3>See who needs you</h3><button type="button" class="watch">Watch it in the tour · 0:25</button></div><p>Each session says its state in a word: working, ready, or, in orange, needs approval, asks a question or needs you. When one out of view needs you, a short notice says so.</p>
-        <p class="waits"><span class="working"><i class="dot"></i>working</span><span class="ready"><i class="dot"></i>ready</span><span><i class="dot"></i>needs approval</span><span><i class="dot"></i>asks a question</span><span><i class="dot"></i>needs you</span><span class="turn"><i class="dot"></i>your turn</span></p>
+        <p class="waits"><span class="working"><span class="dot" aria-hidden="true"></span>working</span><span class="ready"><span class="dot" aria-hidden="true"></span>ready</span><span><span class="dot" aria-hidden="true"></span>needs approval</span><span><span class="dot" aria-hidden="true"></span>asks a question</span><span><span class="dot" aria-hidden="true"></span>needs you</span><span class="turn"><span class="dot" aria-hidden="true"></span>your turn</span></p>
       </article>
       <article class="panel" id="f2" data-spy data-t="58.5">
         <img src="media2/alone.jpg" width="1200" height="750" alt="One session alone, the switcher open over it" loading="lazy">
@@ -173,164 +196,164 @@
 </section>
 
 <!-- What the design rests on: each finding, what HAIDES does because of it (checked in the code), its source -->
-<section class="band" id="research">
+<section class="band" id="research" aria-labelledby="research-h">
   <div class="feat">
-    <aside class="feat-head">
-      <h2>Calm by design</h2>
+    <div class="feat-head">
+      <h2 id="research-h">Calm by design</h2>
       <p class="sub">Many sessions at once is mostly a question of attention. Below is what published research and platform
     guidelines say about interruptions, resuming work, colour, motion and sound, and what HAIDES does about each: the design,
     not a measured effect.</p>
       <ol class="feat-index">
-        <li><button type="button" data-go="g0">Interruptions</button></li>
-        <li><button type="button" data-go="g1">Picking up where you left off</button></li>
-        <li><button type="button" data-go="g2">Seen at a glance</button></li>
-        <li><button type="button" data-go="g3">Colour, light and motion</button></li>
-        <li><button type="button" data-go="g4">Sound</button></li>
-        <li><button type="button" data-go="g5">Music</button></li>
+        <li><button type="button" data-go="g0" aria-controls="g0">Interruptions</button></li>
+        <li><button type="button" data-go="g1" aria-controls="g1">Picking up where you left off</button></li>
+        <li><button type="button" data-go="g2" aria-controls="g2">Seen at a glance</button></li>
+        <li><button type="button" data-go="g3" aria-controls="g3">Colour, light and motion</button></li>
+        <li><button type="button" data-go="g4" aria-controls="g4">Sound</button></li>
+        <li><button type="button" data-go="g5" aria-controls="g5">Music</button></li>
       </ol>
-    </aside>
+    </div>
     <div class="feat-list study">
     <div class="group reveal" id="g0" data-spy>
-      <h3><svg viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 0-4 4v2.5l-1.2 2h10.4l-1.2-2V6.5a4 4 0 0 0-4-4z"/><path d="M6.6 13a1.5 1.5 0 0 0 2.8 0"/></svg>Interruptions</h3>
+      <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M8 2.5a4 4 0 0 0-4 4v2.5l-1.2 2h10.4l-1.2-2V6.5a4 4 0 0 0-4-4z"/><path d="M6.6 13a1.5 1.5 0 0 0 2.8 0"/></svg>Interruptions</h3>
       <dl>
         <dt>People who are interrupted finish sooner, at the same quality, but report more stress, frustration, time pressure and effort.</dt>
         <dd>A notice never takes the keyboard or the pane; what you type keeps going into the session in front.</dd>
-        <dd class="src">Mark, Gudith &amp; Klocke, «The cost of interrupted work: more speed and stress», CHI 2008 · <a href="https://doi.org/10.1145/1357054.1357072">doi</a></dd>
+        <dd class="src">Mark, Gudith &amp; Klocke, «The cost of interrupted work: more speed and stress», CHI 2008 · <a href="https://doi.org/10.1145/1357054.1357072" aria-label="Mark, Gudith &amp; Klocke, The cost of interrupted work: more speed and stress, CHI 2008 (doi)">doi</a></dd>
         <dt>Annoying alerts make the work feel heavier.</dt>
         <dd>HAIDES has one short, soft tap; a second one asked for while it plays is dropped, never queued.</dd>
-        <dd class="src">Wiese &amp; Lee, <i>Ergonomics</i> 47, 2004 · <a href="https://doi.org/10.1080/00140130410001686294">doi</a></dd>
+        <dd class="src">Wiese &amp; Lee, <i>Ergonomics</i> 47, 2004 · <a href="https://doi.org/10.1080/00140130410001686294" aria-label="Wiese &amp; Lee, Ergonomics 47, 2004 (doi)">doi</a></dd>
         <dt>Every switch between tasks costs time; the cost shrinks with time to prepare and with a visible cue to the next task.</dt>
         <dd>Each row names its session, its folder and its state, and the switcher shows the same two lines before you switch.</dd>
-        <dd class="src">Monsell, «Task switching», <i>Trends in Cognitive Sciences</i> 7, 2003 · <a href="https://doi.org/10.1016/S1364-6613(03)00028-7">doi</a>; Rubinstein, Meyer &amp; Evans, <i>JEP: Human Perception and Performance</i> 27, 2001 · <a href="https://doi.org/10.1037/0096-1523.27.4.763">doi</a></dd>
+        <dd class="src">Monsell, «Task switching», <i>Trends in Cognitive Sciences</i> 7, 2003 · <a href="https://doi.org/10.1016/S1364-6613(03)00028-7" aria-label="Monsell, Task switching, Trends in Cognitive Sciences 7, 2003 (doi)">doi</a>; Rubinstein, Meyer &amp; Evans, <i>JEP: Human Perception and Performance</i> 27, 2001 · <a href="https://doi.org/10.1037/0096-1523.27.4.763" aria-label="Rubinstein, Meyer &amp; Evans, JEP: Human Perception and Performance 27, 2001 (doi)">doi</a></dd>
       </dl>
       <details class="more"><summary>More sources · 2</summary>
       <dl>
         <dt>In a field study, about a quarter of email and chat alerts pulled people away from the window they were using for over two hours.</dt>
         <dd>A notice comes for two events only, «needs you» and «ready», and never for the session already in front.</dd>
-        <dd class="src">Iqbal &amp; Horvitz, «Disruption and recovery of computing tasks», CHI 2007 · <a href="https://doi.org/10.1145/1240624.1240730">doi</a></dd>
+        <dd class="src">Iqbal &amp; Horvitz, «Disruption and recovery of computing tasks», CHI 2007 · <a href="https://doi.org/10.1145/1240624.1240730" aria-label="Iqbal &amp; Horvitz, Disruption and recovery of computing tasks, CHI 2007 (doi)">doi</a></dd>
         <dt>A passing notice suits a single event, not an ongoing state.</dt>
         <dd>A notice names one event and goes by itself after about six seconds; the lasting state stays in the list and in the window title, «HAIDES · 1 needs you».</dd>
-        <dd class="src">GNOME Human Interface Guidelines, Toasts · <a href="https://developer.gnome.org/hig/patterns/feedback/toasts.html">link</a></dd>
+        <dd class="src">GNOME Human Interface Guidelines, Toasts · <a href="https://developer.gnome.org/hig/patterns/feedback/toasts.html" aria-label="GNOME Human Interface Guidelines, Toasts (link)">link</a></dd>
       </dl>
       </details>
     </div>
     <div class="group reveal" id="g1" data-spy>
-      <h3><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3 2.5v2.5h2.5"/></svg>Picking up where you left off</h3>
+      <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.5-3.6"/><path d="M3 2.5v2.5h2.5"/></svg>Picking up where you left off</h3>
       <dl>
         <dt>A goal set aside is found again through cues linked to it.</dt>
         <dd>A session that finished while you were elsewhere keeps an emerald dot, «ready», until you look at it, even across a restart.</dd>
-        <dd class="src">Altmann &amp; Trafton, «Memory for goals: an activation-based model», <i>Cognitive Science</i> 26, 2002 · <a href="https://doi.org/10.1207/s15516709cog2601_2">doi</a></dd>
+        <dd class="src">Altmann &amp; Trafton, «Memory for goals: an activation-based model», <i>Cognitive Science</i> 26, 2002 · <a href="https://doi.org/10.1207/s15516709cog2601_2" aria-label="Altmann &amp; Trafton, Memory for goals: an activation-based model, Cognitive Science 26, 2002 (doi)">doi</a></dd>
         <dt>People went back sooner to a set-aside task whose window stayed in view than to one left covered.</dt>
         <dd>Every session stays in the list with its dot and its state, and the window title counts the ones that need you.</dd>
-        <dd class="src">Iqbal &amp; Horvitz, «Disruption and recovery of computing tasks», CHI 2007 · <a href="https://doi.org/10.1145/1240624.1240730">doi</a></dd>
+        <dd class="src">Iqbal &amp; Horvitz, «Disruption and recovery of computing tasks», CHI 2007 · <a href="https://doi.org/10.1145/1240624.1240730" aria-label="Iqbal &amp; Horvitz, Disruption and recovery of computing tasks, CHI 2007 (doi)">doi</a></dd>
         <dt>Tasks people had to return to were the hardest to switch back to, and software did little to bring a long project's state back.</dt>
         <dd>Closing the window stops no session, and «Resume where I left» reopens the last one with the window as it was.</dd>
-        <dd class="src">Czerwinski, Horvitz &amp; Wilhite, «A diary study of task switching and interruptions», CHI 2004 · <a href="https://doi.org/10.1145/985692.985715">doi</a></dd>
+        <dd class="src">Czerwinski, Horvitz &amp; Wilhite, «A diary study of task switching and interruptions», CHI 2004 · <a href="https://doi.org/10.1145/985692.985715" aria-label="Czerwinski, Horvitz &amp; Wilhite, A diary study of task switching and interruptions, CHI 2004 (doi)">doi</a></dd>
       </dl>
       <details class="more"><summary>More sources · 3</summary>
       <dl>
         <dt>Longer and more demanding interruptions make people slower to resume.</dt>
         <dd>A notice is one line that goes by itself in about six seconds, and one press on it opens its session.</dd>
-        <dd class="src">Monk, Trafton &amp; Boehm-Davis, <i>J. Exp. Psychology: Applied</i> 14, 2008 · <a href="https://doi.org/10.1037/a0014402">doi</a></dd>
+        <dd class="src">Monk, Trafton &amp; Boehm-Davis, <i>J. Exp. Psychology: Applied</i> 14, 2008 · <a href="https://doi.org/10.1037/a0014402" aria-label="Monk, Trafton &amp; Boehm-Davis, J. Exp. Psychology: Applied 14, 2008 (doi)">doi</a></dd>
         <dt>In 10,000 recorded programming sessions, only 10% started editing within a minute; programmers first looked for their task's context.</dt>
         <dd>Each session keeps its own tab, open file and shell drawer while another one is in front.</dd>
-        <dd class="src">Parnin &amp; Rugaber, «Resumption strategies for interrupted programming tasks», IEEE ICPC 2009 · <a href="https://doi.org/10.1109/ICPC.2009.5090030">doi</a></dd>
+        <dd class="src">Parnin &amp; Rugaber, «Resumption strategies for interrupted programming tasks», IEEE ICPC 2009 · <a href="https://doi.org/10.1109/ICPC.2009.5090030" aria-label="Parnin &amp; Rugaber, Resumption strategies for interrupted programming tasks, IEEE ICPC 2009 (doi)">doi</a></dd>
         <dt>Programmers shown a summary of their recent work resumed with twice the success of those using notes alone.</dt>
         <dd>Each session's Diff tab lists the files changed in its folder, and its row shows the lines added and removed.</dd>
-        <dd class="src">Parnin &amp; DeLine, «Evaluating cues for resuming interrupted programming tasks», CHI 2010 · <a href="https://doi.org/10.1145/1753326.1753342">doi</a></dd>
+        <dd class="src">Parnin &amp; DeLine, «Evaluating cues for resuming interrupted programming tasks», CHI 2010 · <a href="https://doi.org/10.1145/1753326.1753342" aria-label="Parnin &amp; DeLine, Evaluating cues for resuming interrupted programming tasks, CHI 2010 (doi)">doi</a></dd>
       </dl>
       </details>
     </div>
     <div class="group reveal" id="g2" data-spy>
-      <h3><svg viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>Seen at a glance</h3>
+      <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8 12.1 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>Seen at a glance</h3>
       <dl>
         <dt>Overview first, zoom and filter, then details on demand.</dt>
         <dd>The list is the overview, the filter narrows it, <kbd>f</kbd> shows one session alone, and a row's raw values wait in its hint.</dd>
-        <dd class="src">Shneiderman, «The eyes have it», IEEE Symposium on Visual Languages 1996 · <a href="https://doi.org/10.1109/VL.1996.545307">doi</a></dd>
+        <dd class="src">Shneiderman, «The eyes have it», IEEE Symposium on Visual Languages 1996 · <a href="https://doi.org/10.1109/VL.1996.545307" aria-label="Shneiderman, The eyes have it, IEEE Symposium on Visual Languages 1996 (doi)">doi</a></dd>
         <dt>A mark that differs from all the others by one property, such as its hue, is found in one glance however many others there are.</dt>
         <dd>Orange means «needs you» and nothing else, in the list, its count and the notice.</dd>
-        <dd class="src">Healey &amp; Enns, «Attention and visual memory in visualization and computer graphics», <i>IEEE TVCG</i> 18, 2012 · <a href="https://doi.org/10.1109/TVCG.2011.127">doi</a></dd>
+        <dd class="src">Healey &amp; Enns, «Attention and visual memory in visualization and computer graphics», <i>IEEE TVCG</i> 18, 2012 · <a href="https://doi.org/10.1109/TVCG.2011.127" aria-label="Healey &amp; Enns, Attention and visual memory in visualization and computer graphics, IEEE TVCG 18, 2012 (doi)">doi</a></dd>
         <dt>Show the actions people can take so they need not remember them, and leave out what is rarely needed.</dt>
         <dd>The line of keys at the bottom shows only the keys that work now, each with its word; the full list is in Help.</dd>
-        <dd class="src">Nielsen, «10 usability heuristics», 1994, updated 2020 · <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">link</a></dd>
+        <dd class="src">Nielsen, «10 usability heuristics», 1994, updated 2020 · <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" aria-label="Nielsen, 10 usability heuristics, 1994, updated 2020 (link)">link</a></dd>
       </dl>
       <details class="more"><summary>More sources · 3</summary>
       <dl>
         <dt>What is written outside the head can cut the mental effort a problem takes.</dt>
         <dd>Each row writes its session's state, folder and lines changed, so none of it has to be kept in mind.</dd>
-        <dd class="src">Scaife &amp; Rogers, «External cognition: how do graphical representations work?», <i>IJHCS</i> 45, 1996 · <a href="https://doi.org/10.1006/ijhc.1996.0048">doi</a></dd>
+        <dd class="src">Scaife &amp; Rogers, «External cognition: how do graphical representations work?», <i>IJHCS</i> 45, 1996 · <a href="https://doi.org/10.1006/ijhc.1996.0048" aria-label="Scaife &amp; Rogers, External cognition: how do graphical representations work?, IJHCS 45, 1996 (doi)">doi</a></dd>
         <dt>People take in a choice at a steady rate, about five bits a second, so a choice among more options takes longer.</dt>
         <dd>A new session starts on Auto; model and effort are one folded row, opened only when pressed.</dd>
-        <dd class="src">Hick, «On the rate of gain of information», <i>Quarterly J. Exp. Psychology</i> 4, 1952 · <a href="https://doi.org/10.1080/17470215208416600">doi</a></dd>
+        <dd class="src">Hick, «On the rate of gain of information», <i>Quarterly J. Exp. Psychology</i> 4, 1952 · <a href="https://doi.org/10.1080/17470215208416600" aria-label="Hick, On the rate of gain of information, Quarterly J. Exp. Psychology 4, 1952 (doi)">doi</a></dd>
         <dt>A control carries a label or an icon, not both.</dt>
         <dd>Each control is a 16 px icon or a word, never both.</dd>
-        <dd class="src">GNOME Human Interface Guidelines, UI icons · <a href="https://developer.gnome.org/hig/guidelines/ui-icons.html">link</a></dd>
+        <dd class="src">GNOME Human Interface Guidelines, UI icons · <a href="https://developer.gnome.org/hig/guidelines/ui-icons.html" aria-label="GNOME Human Interface Guidelines, UI icons (link)">link</a></dd>
       </dl>
       </details>
     </div>
     <div class="group reveal" id="g3" data-spy>
-      <h3><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>Colour, light and motion</h3>
+      <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>Colour, light and motion</h3>
       <dl>
         <dt>Colour alone must not carry meaning.</dt>
         <dd>Every session row says its state in words, «ready», «working», beside its dot.</dd>
-        <dd class="src">Apple Human Interface Guidelines, Color · <a href="https://developer.apple.com/design/human-interface-guidelines/color">link</a></dd>
+        <dd class="src">Apple Human Interface Guidelines, Color · <a href="https://developer.apple.com/design/human-interface-guidelines/color" aria-label="Apple Human Interface Guidelines, Color (link)">link</a></dd>
         <dt>Text and marks need enough contrast against what they sit on.</dt>
         <dd>Every bundled palette is checked: its text colours hold 4.5:1 or more against what they sit on.</dd>
-        <dd class="src">W3C, WCAG 2.2, 1.4.3 and 1.4.11 · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">link</a></dd>
+        <dd class="src">W3C, WCAG 2.2, 1.4.3 and 1.4.11 · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" aria-label="W3C, WCAG 2.2, 1.4.3 and 1.4.11 (link)">link</a></dd>
         <dt>Motion that starts by itself must be stoppable.</dt>
         <dd>With reduced motion set on the system, the working dots stop breathing and stay lit.</dd>
-        <dd class="src">W3C, WCAG 2.2, 2.2.2 Pause, Stop, Hide · <a href="https://www.w3.org/TR/WCAG22/#pause-stop-hide">link</a></dd>
+        <dd class="src">W3C, WCAG 2.2, 2.2.2 Pause, Stop, Hide · <a href="https://www.w3.org/TR/WCAG22/#pause-stop-hide" aria-label="W3C, WCAG 2.2, 2.2.2 Pause, Stop, Hide (link)">link</a></dd>
       </dl>
       <details class="more"><summary>More sources · 2</summary>
       <dl>
         <dt>Keep the number of type sizes and weights small.</dt>
         <dd>One monospace face, one text size, two weights.</dd>
-        <dd class="src">GNOME Human Interface Guidelines, Typography · <a href="https://developer.gnome.org/hig/guidelines/typography.html">link</a></dd>
+        <dd class="src">GNOME Human Interface Guidelines, Typography · <a href="https://developer.gnome.org/hig/guidelines/typography.html" aria-label="GNOME Human Interface Guidelines, Typography (link)">link</a></dd>
         <dt>People take an indicator that stands still for a process that has stalled.</dt>
         <dd>A working session's dot breathes, every 2.4 s, all dots in one phase.</dd>
-        <dd class="src">Apple Human Interface Guidelines, Progress indicators · <a href="https://developer.apple.com/design/human-interface-guidelines/progress-indicators">link</a></dd>
+        <dd class="src">Apple Human Interface Guidelines, Progress indicators · <a href="https://developer.apple.com/design/human-interface-guidelines/progress-indicators" aria-label="Apple Human Interface Guidelines, Progress indicators (link)">link</a></dd>
       </dl>
       </details>
     </div>
     <div class="group reveal" id="g4" data-spy>
-      <h3><svg viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5"/></svg>Sound</h3>
+      <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5"/></svg>Sound</h3>
       <dl>
         <dt>A sound must not be the only carrier of a message.</dt>
         <dd>The written notice says what happened; the tap only adds to it, and Settings turns it off.</dd>
-        <dd class="src">Apple Human Interface Guidelines, Notifications · <a href="https://developer.apple.com/design/human-interface-guidelines/notifications">link</a></dd>
+        <dd class="src">Apple Human Interface Guidelines, Notifications · <a href="https://developer.apple.com/design/human-interface-guidelines/notifications" aria-label="Apple Human Interface Guidelines, Notifications (link)">link</a></dd>
         <dt>How fast a sound rises changes how much it startles.</dt>
         <dd>The tap rises over 5 to 6 ms along a smooth curve; it is built live, no audio file.</dd>
-        <dd class="src">Putnam &amp; Roth, <i>Psychophysiology</i> 27, 1990 · <a href="https://doi.org/10.1111/j.1469-8986.1990.tb00383.x">doi</a></dd>
+        <dd class="src">Putnam &amp; Roth, <i>Psychophysiology</i> 27, 1990 · <a href="https://doi.org/10.1111/j.1469-8986.1990.tb00383.x" aria-label="Putnam &amp; Roth, Psychophysiology 27, 1990 (doi)">doi</a></dd>
         <dt>Pitch, speed and repetition change how urgent a sound feels.</dt>
         <dd>«Needs you» is the same tap and one softer note a minor third above: no speed-up, no repeat.</dd>
-        <dd class="src">Edworthy, Loxley &amp; Dennis, <i>Human Factors</i> 33, 1991 · <a href="https://doi.org/10.1177/001872089103300206">doi</a>; Hellier, Edworthy &amp; Dennis, <i>Human Factors</i> 35, 1993 · <a href="https://doi.org/10.1177/001872089303500408">doi</a></dd>
+        <dd class="src">Edworthy, Loxley &amp; Dennis, <i>Human Factors</i> 33, 1991 · <a href="https://doi.org/10.1177/001872089103300206" aria-label="Edworthy, Loxley &amp; Dennis, Human Factors 33, 1991 (doi)">doi</a>; Hellier, Edworthy &amp; Dennis, <i>Human Factors</i> 35, 1993 · <a href="https://doi.org/10.1177/001872089303500408" aria-label="Hellier, Edworthy &amp; Dennis, Human Factors 35, 1993 (doi)">doi</a></dd>
       </dl>
       <details class="more"><summary>More sources · 2</summary>
       <dl>
         <dt>What makes an alert urgent also makes it annoying.</dt>
         <dd>The tap is half a second long, mid-register, once per event.</dd>
-        <dd class="src">Marshall, Lee &amp; Austria, <i>Human Factors</i> 49, 2007 · <a href="https://doi.org/10.1518/001872007779598145">doi</a></dd>
+        <dd class="src">Marshall, Lee &amp; Austria, <i>Human Factors</i> 49, 2007 · <a href="https://doi.org/10.1518/001872007779598145" aria-label="Marshall, Lee &amp; Austria, Human Factors 49, 2007 (doi)">doi</a></dd>
         <dt>Short structured sounds were recognised better than unstructured bursts, and musical timbres better than simple tones.</dt>
         <dd>The tap is a pitched wooden note, E4; «needs you» adds a second note of the same family, G4.</dd>
-        <dd class="src">Brewster, Wright &amp; Edwards, «An evaluation of earcons for use in auditory human-computer interfaces», INTERCHI '93 · <a href="https://doi.org/10.1145/169059.169179">doi</a></dd>
+        <dd class="src">Brewster, Wright &amp; Edwards, «An evaluation of earcons for use in auditory human-computer interfaces», INTERCHI '93 · <a href="https://doi.org/10.1145/169059.169179" aria-label="Brewster, Wright &amp; Edwards, An evaluation of earcons for use in auditory human-computer interfaces, INTERCHI &#x27;93 (doi)">doi</a></dd>
       </dl>
       </details>
     </div>
     <div class="group reveal" id="g5" data-spy>
-      <h3><svg viewBox="0 0 16 16"><path d="M6 12.5V3.5l7-1.5v9"/><circle cx="4.5" cy="12.5" r="1.8"/><circle cx="11.5" cy="11" r="1.8"/></svg>Music</h3>
+      <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M6 12.5V3.5l7-1.5v9"/><circle cx="4.5" cy="12.5" r="1.8"/><circle cx="11.5" cy="11" r="1.8"/></svg>Music</h3>
       <dl>
         <dt>Listeners prefer harmonic tones and consonant chords.</dt>
         <dd>The tour's music is a soft pad in G major, built from harmonic tones, one chord every eight seconds, no drums.</dd>
-        <dd class="src">McDermott, Lehr &amp; Oxenham, <i>Current Biology</i> 20, 2010 · <a href="https://doi.org/10.1016/j.cub.2010.04.019">doi</a></dd>
+        <dd class="src">McDermott, Lehr &amp; Oxenham, <i>Current Biology</i> 20, 2010 · <a href="https://doi.org/10.1016/j.cub.2010.04.019" aria-label="McDermott, Lehr &amp; Oxenham, Current Biology 20, 2010 (doi)">doi</a></dd>
         <dt>Sound that starts by itself must be easy to stop.</dt>
         <dd>This page's film asks the browser for sound and plays muted where it says no; your first press brings the sound in, and the film has a mute button.</dd>
-        <dd class="src">W3C, WCAG 2.2, 1.4.2 Audio Control · <a href="https://www.w3.org/TR/WCAG22/#audio-control">link</a></dd>
+        <dd class="src">W3C, WCAG 2.2, 1.4.2 Audio Control · <a href="https://www.w3.org/TR/WCAG22/#audio-control" aria-label="W3C, WCAG 2.2, 1.4.2 Audio Control (link)">link</a></dd>
       </dl>
       <details class="more"><summary>More sources · 1</summary>
       <dl>
         <dt>A browser lets a film play by itself only while it is muted.</dt>
         <dd>Where the browser refuses sound, this page's film plays muted and shows a crossed speaker you can press.</dd>
-        <dd class="src">Chrome for Developers, Autoplay policy · <a href="https://developer.chrome.com/blog/autoplay">link</a></dd>
+        <dd class="src">Chrome for Developers, Autoplay policy · <a href="https://developer.chrome.com/blog/autoplay" aria-label="Chrome for Developers, Autoplay policy (link)">link</a></dd>
       </dl>
       </details>
     </div>
@@ -339,18 +362,20 @@
 </section>
 
 <!-- Download: one file per system; a session can install it too -->
-<section class="band full" id="download">
+<section class="band full" id="download" aria-labelledby="download-h">
   <img class="dl-mark" src="mark.svg" alt="" width="64" height="64">
-  <h2>Download HAIDES</h2>
+  <h2 id="download-h">Download HAIDES</h2>
   <p class="sub">Linux x86_64. Free and open source, AGPL-3.0. macOS and Windows later.</p>
   <div class="get">
     <a class="row" href="https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES_0.1.0_amd64.deb">
-      <b>.deb</b><span>Ubuntu, Debian</span><i>115 MB</i><svg class="dl-arrow" viewBox="0 0 16 16"><path d="M8 2.5v9M4 8l4 4 4-4M3 13.5h10"/></svg></a>
+      <b>.deb</b><span>Ubuntu, Debian</span><i>115 MB</i><svg aria-hidden="true" focusable="false" class="dl-arrow" viewBox="0 0 16 16"><path d="M8 2.5v9M4 8l4 4 4-4M3 13.5h10"/></svg></a>
     <a class="row" href="https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0.x86_64.rpm">
-      <b>.rpm</b><span>Fedora</span><i>103 MB</i><svg class="dl-arrow" viewBox="0 0 16 16"><path d="M8 2.5v9M4 8l4 4 4-4M3 13.5h10"/></svg></a>
+      <b>.rpm</b><span>Fedora</span><i>103 MB</i><svg aria-hidden="true" focusable="false" class="dl-arrow" viewBox="0 0 16 16"><path d="M8 2.5v9M4 8l4 4 4-4M3 13.5h10"/></svg></a>
     <a class="row" href="https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0-x86_64.AppImage">
-      <b>AppImage</b><span>Fedora Silverblue, other distributions · needs FUSE 2</span><i>142 MB</i><svg class="dl-arrow" viewBox="0 0 16 16"><path d="M8 2.5v9M4 8l4 4 4-4M3 13.5h10"/></svg></a>
+      <b>AppImage</b><span>Fedora Silverblue, other distributions · needs FUSE 2</span><i>142 MB</i><svg aria-hidden="true" focusable="false" class="dl-arrow" viewBox="0 0 16 16"><path d="M8 2.5v9M4 8l4 4 4-4M3 13.5h10"/></svg></a>
   </div>
+  <p class="sub check">Check a file: <a href="https://github.com/Asynchronousx/HAIDES/releases/latest/download/SHA256SUMS">SHA256SUMS</a>, then <code>sha256sum -c SHA256SUMS --ignore-missing</code></p>
+  <p class="trust-line"><a href="#get">Your login stays yours · On your machine · No telemetry · Keeps no conversation</a></p>
   <p class="sub">The AppImage joins your applications with <a href="https://github.com/Asynchronousx/HAIDES#install">a few lines</a>; from 0.1.1, on its own.</p>
   <h3 class="mini">Let a coding session install it</h3>
   <div class="command">
@@ -360,9 +385,9 @@
 </section>
 
 <!-- The closing call -->
-<section class="end" id="get">
+<section class="end" id="get" aria-labelledby="get-h">
   <img class="mark" src="mark.svg" alt="" width="72" height="72">
-  <h2>Yours, on your machine</h2>
+  <h2 id="get-h">Yours, on your machine</h2>
   <p class="sub">Free and open source. No account of its own, no telemetry.</p>
   <p class="name-note">HAIDES is the ancient Greek spelling of Hades, long read as «the unseen one»: it keeps watch
     over the sessions you can't see.</p>
@@ -396,11 +421,13 @@
 
 </main>
 
+<p class="sr" id="say" role="status"></p>
+<button type="button" class="back-btn" id="back" hidden>Back to where you were</button>
 <footer id="foot">
   <a href="https://github.com/Asynchronousx/HAIDES">github.com/Asynchronousx/HAIDES</a>
   <span>AGPL-3.0</span>
 </footer>
-<button type="button" class="top-btn" id="totop" aria-label="Back to the top" title="Back to the top"><svg viewBox="0 0 16 16"><path d="M8 13V3.5M3.5 8L8 3.5 12.5 8"/></svg></button>
+<button type="button" class="top-btn" id="totop" aria-label="Back to the top" title="Back to the top"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M8 13V3.5M3.5 8L8 3.5 12.5 8"/></svg></button>
 
 <script src="site.js"></script>
 </body>
