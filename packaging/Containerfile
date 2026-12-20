@@ -8,20 +8,24 @@
 # The `fetch` stage · the interpreter and Node, fetched by checksum and unpacked, so the final image keeps no archive
 FROM docker.io/library/ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS fetch
 # python-build-standalone 20261124, CPython 3.14.10, stripped, shared libpython (sha256 from the release's SHA256SUMS)
-ADD --checksum=sha256:73ee0629c19e9f87077f318cd50d7e703137c274479ce8e8fd5723e75c86c9bc https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.14.10%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz /tmp/python.tar.gz
+ADD https://github.com/astral-sh/python-build-standalone/releases/download/20261124/cpython-3.14.10%2B20261124-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz /tmp/python.tar.gz
 # Node 24.22.3 LTS (sha256 from nodejs.org's SHASUMS256.txt)
-ADD --checksum=sha256:061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2 https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.gz /tmp/node.tar.gz
+ADD https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.gz /tmp/node.tar.gz
 # Both unpacked under /opt: the interpreter's archive holds `python/`, Node's its own top folder
-RUN mkdir -p /opt/node && tar -xzf /tmp/python.tar.gz -C /opt && tar -xzf /tmp/node.tar.gz -C /opt/node --strip-components=1
+# Each archive checked against its sha256 before it is unpacked: a RUN, as `ADD --checksum` is refused by the Podman of
+# GitHub's ubuntu-24.04 runner (4.9, «ADD only supports the --chmod=<permissions>»)
+RUN printf '%s  %s\n' 73ee0629c19e9f87077f318cd50d7e703137c274479ce8e8fd5723e75c86c9bc /tmp/python.tar.gz 061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2 /tmp/node.tar.gz | sha256sum -c - \
+ && mkdir -p /opt/node && tar -xzf /tmp/python.tar.gz -C /opt && tar -xzf /tmp/node.tar.gz -C /opt/node --strip-components=1
 
 # The `base` stage · the floor with its system tools, from a dated snapshot of Ubuntu's archive
 FROM docker.io/library/ubuntu@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS base
 # The one CA root apt needs to reach the snapshot over https before `ca-certificates` is there (ISRG Root X1,
 # certificate sha256 fingerprint 96bcec06…08c6); the stock image has no CA store, and the snapshot is https only
-ADD --checksum=sha256:22b557a27055b33606b6559f37703928d3e4ad79f110b407d04986e1843543d1 https://letsencrypt.org/certs/isrgrootx1.pem /etc/apt/isrg-root-x1.pem
+ADD https://letsencrypt.org/certs/isrgrootx1.pem /etc/apt/isrg-root-x1.pem
 # apt from the snapshot of 2026-11-28 only (the three pockets); binutils (objdump: PyInstaller), rpm (rpmbuild:
 # electron-builder's rpm), xz-utils (the deb's data), ca-certificates (pip and npm over https)
-RUN chmod 644 /etc/apt/isrg-root-x1.pem \
+RUN echo '22b557a27055b33606b6559f37703928d3e4ad79f110b407d04986e1843543d1  /etc/apt/isrg-root-x1.pem' | sha256sum -c - \
+ && chmod 644 /etc/apt/isrg-root-x1.pem \
  && printf 'deb https://snapshot.ubuntu.com/ubuntu/20261128T000000Z %s main universe\n' jammy jammy-updates jammy-security > /etc/apt/sources.list \
  && apt-get -q -o Acquire::https::CaInfo=/etc/apt/isrg-root-x1.pem update \
  && DEBIAN_FRONTEND=noninteractive apt-get -q -o Acquire::https::CaInfo=/etc/apt/isrg-root-x1.pem install -y --no-install-recommends ca-certificates binutils rpm xz-utils \
