@@ -95,7 +95,9 @@ LONG = '{"ready": [' + "1" * 5000 + '], "working": []}'                      # a
 LARGE = '{"ready": [], "working": []}' + " " * (1024 * 1024)                 # well formed, yet past the 1 MiB bound
 
 
-@pytest.mark.parametrize("text, why", [(DEEP, "cannot be read"), (LONG, "cannot be read"), (LARGE, "larger than")],
+# DEEP: refused as unreadable where the parser's stack ends first, as not the two lists where it holds (a larger stack)
+@pytest.mark.parametrize("text, why", [(DEEP, "cannot be read|an object of ready and working is expected"),
+                                       (LONG, "cannot be read"), (LARGE, "larger than")],
                          ids=["nested", "digits", "large"])
 def test_a_file_too_deep_too_long_or_too_large_is_refused_with_its_name(tmp_path, text, why):
     # Catches: a damaged file whose error is not the store's (a `RecursionError`, a bare `ValueError`) leaving the

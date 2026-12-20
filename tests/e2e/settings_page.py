@@ -21,7 +21,11 @@ async def click(person, selector: str, text: "str | None" = None, page=None) -> 
     box = await until(page, f"(() => {{ const e = [...document.querySelectorAll({json.dumps(selector)})].find((e) => "
                             f"e.offsetParent && ({json.dumps(text)} === null || e.innerText.trim().startsWith({json.dumps(text)}))); "
                             "if (!e) return null; const r = e.getBoundingClientRect(); "
-                            "return [r.left + r.width / 2, r.top + r.height / 2]; })()")  # where it is drawn
+                            "const at = [r.left + r.width / 2, r.top + r.height / 2], k = at.join(); "
+                            f"const s = (window.__still ||= {{}}), was = s[{json.dumps(selector + '|' + str(text))}]; "
+                            f"s[{json.dumps(selector + '|' + str(text))}] = k; "
+                            "return was === k ? at : null; })()")                # where it is drawn, and stays: a list
+    # filling above it (the palettes, the fonts) moves it between a look and a press on a slow machine
     await (await person.front(page)).mouse(box[0], box[1])                   # pressed and released
 
 
