@@ -31,9 +31,10 @@ XMLNS = re.compile(r"\sxmlns(?::\w+)?=\"[^\"]*\"")                           # a
 REFERENCING = {"href", "src", "poster", "srcset"}                            # the attributes that load or link
 # The budgets. The tour film, with its music, is about 26.6 MB and the first screen's about 9.6 MB: GitHub Pages serves
 # a film by byte ranges, and the tour's loads only its header (`preload="metadata"`) until it is played, so a visitor
-# downloads what is watched, not the whole file. One file may reach 28 MB for the tour; the whole site, both films, the
-# pictures and the font, stays under 45 MB.
-SITE_BYTES, FILE_BYTES = 45_000_000, 28_000_000                              # the budgets: the whole site, one file
+# downloads what is watched, not the whole file. One file may reach 28 MB for the tour; the whole site, both films in
+# two encodings (WebM first, MP4 where a browser has no VP9: a visitor fetches one), the pictures and the font, stays
+# under 64 MB.
+SITE_BYTES, FILE_BYTES = 64_000_000, 28_000_000                              # the budgets: the whole site, one file
 SCRIPT_LINES, FUNCTION_LINES = 400, 50                                       # the page script's budgets
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}  # no end tag
 POLICED = ("default-src", "img-src", "media-src", "style-src", "script-src")  # each `'self'` and nothing else
@@ -248,6 +249,10 @@ def test_the_first_screen_film_is_muted_in_markup():
     # says `muted`; the script asks for sound when it starts the film and falls back to muted when the browser refuses.
     parsed = page()                                                          # the page
     assert [a.get("id") for t, a, _ in parsed.tags if t == "video"] == ["film", "tour-film"]  # the two films
+    # each film offered as WebM (VP9) first, then MP4 (H.264): a browser with no H.264 decoder (Firefox on a Fedora
+    # without the full codecs) said «the file is corrupt» to the MP4 alone
+    sources = [a.get("src") for t, a, _ in parsed.tags if t == "source"]   # in the page's order
+    assert sources == ["media/haides.webm", "media/haides.mp4", "media/haides-long.webm", "media/haides-long.mp4"]
     hero = video(parsed, "film")                                             # the first screen's
     assert {"muted", "playsinline"} <= hero.keys() and "autoplay" not in hero  # silent; started by the script
     script = SCRIPT.read_text(encoding="utf-8")                              # the script, as text
@@ -337,8 +342,8 @@ def test_every_time_the_page_names_lies_inside_its_film():
     # says a length the film no longer has, after a film is swapped. The lengths come from each film's `mvhd` box.
     parsed = page()                                                          # the page
     hero, tour = video(parsed, "film"), video(parsed, "tour-film")           # the two films
-    long = film_seconds(local(tour["src"]))                                  # the tour's length
-    short = film_seconds(local(hero["src"]))                                 # the first screen's
+    long = film_seconds(local("media/haides-long.mp4"))                                  # the tour's length
+    short = film_seconds(local("media/haides.mp4"))                                 # the first screen's
     text = PAGE.read_text(encoding="utf-8")                                  # the page, as text
     jumps = [(float(t), SHOWN.findall(inner)) for _, t, inner in TIMED.findall(text)]  # (second, times shown)
     assert len(jumps) == text.count(' data-t="') >= 25                       # every jump read: chapters, panels, cards
@@ -346,7 +351,7 @@ def test_every_time_the_page_names_lies_inside_its_film():
     assert [t for t, times in jumps if not times] == []                      # each shows a time
     shown = [(t, times[-1]) for t, times in jumps]                           # each jump's own time, its last m:ss
     assert [t for t, (m, s) in shown if int(m) * 60 + int(s) != math.floor(t)] == []  # the time it jumps to
-    assert 0 < float(OPEN_AT.search(SCRIPT.read_text(encoding="utf-8")).group(1)) < short  # opens inside the film
+    assert 0 <= float(OPEN_AT.search(SCRIPT.read_text(encoding="utf-8")).group(1)) < short  # opens inside the film
     assert said(hero["aria-label"]) == round(short) and said(tour["aria-label"]) == round(long)  # each says its length
     lengths = {int(m) * 60 + int(s) for m, s in SAID.findall(text)}          # every length the page's words say
     assert lengths == {round(short), round(long)}                            # each one a film's, the prose too

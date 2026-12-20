@@ -63,9 +63,12 @@
   </div>
   <div class="stage">
     <div class="frame working" id="frame">
-      <video id="film" src="media/haides.mp4" poster="media2/poster.jpg" width="1920" height="1080" muted playsinline preload="auto"
-             aria-label="HAIDES in 1 minute 28"></video>
-      <img class="intro" id="intro" src="media2/poster.jpg" width="1920" height="1080" alt="" aria-hidden="true">
+      <video id="film" poster="media2/opening.jpg" width="1920" height="1080" muted playsinline preload="auto"
+             aria-label="HAIDES in 1 minute 28">
+        <source src="media/haides.webm" type="video/webm">
+        <source src="media/haides.mp4" type="video/mp4">
+      </video>
+      <img class="intro" id="intro" src="media2/opening.jpg" width="1920" height="1080" alt="" aria-hidden="true">
       <button type="button" class="ctl left" id="mute" aria-label="Mute" aria-pressed="true">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="on"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8"/></svg>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" class="off"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg>
@@ -110,8 +113,11 @@
   <p class="sub">The full tour, 4 minutes 31: pick a chapter to jump to the part you care about.</p>
   <div class="tour">
     <div class="frame">
-      <video id="tour-film" src="media/haides-long.mp4" poster="media2/tour-poster.jpg" width="1920" height="1080" controls playsinline
-             preload="metadata" aria-label="The HAIDES tour, 4 minutes 31"></video>
+      <video id="tour-film" poster="media2/tour-poster.jpg" width="1920" height="1080" controls playsinline
+             preload="metadata" aria-label="The HAIDES tour, 4 minutes 31">
+        <source src="media/haides-long.webm" type="video/webm">
+        <source src="media/haides-long.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="list"><ol id="chapters">
       <li><button type="button" aria-controls="tour-film" data-t="6"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M2.5 4h1M6 4h7.5M2.5 8h1M6 8h7.5M2.5 12h1M6 12h7.5"/></svg>The list<i>0:06</i></button></li>

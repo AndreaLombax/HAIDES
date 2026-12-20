@@ -1,5 +1,5 @@
 // The site's one script, a file of the site itself (the page's policy refuses any other): the intro and the first
-// screen's film (it starts by itself once the logo has come in; sound asked for, else muted until a press; its fade; pause and play; enlarge; its controls, shown
+// screen's film (it starts by itself from its first picture once that has come in; sound asked for, else muted until a press; its fade; pause and play; enlarge; its controls, shown
 // while the pointer moves), the tour's chapters, the rise into view, the copy button, the two long sections' index.
 // No request, no storage, no cookie: the script only shows, hides and plays what the page holds.
 const film = document.getElementById("film");                                 // the short film, first screen
@@ -30,13 +30,15 @@ function drawSound() {
   mute.setAttribute("aria-pressed", String(off));                             // said: «Mute», pressed or not
 }
 
-const OPEN_AT = 5.6;                                                           // the film's second the intro shows
+const OPEN_AT = 0;                                                             // the film from its first picture (the intro's)
 function start() {
   // the intro gives way to the film, from its first picture: with sound whenever the browser allows it, else silent
   if (started) return;                                                         // once
   started = true; film.currentTime = OPEN_AT; film.loop = true;                // on from the intro's picture, looping
-  film.muted = false; vol = 0; film.volume = 0;                                // asked with sound, faded in
-  film.play().catch(() => { film.muted = true; drawSound(); film.play(); });  // refused (a first visit): silent
+  const asked = !!(navigator.userActivation && navigator.userActivation.hasBeenActive);  // a press or key came first
+  film.muted = !asked; vol = 0; film.volume = 0;                               // with sound only after one, faded in: a
+  // browser pauses a film that turns audible by itself, so one started by itself is silent until the first press
+  film.play().catch(() => { film.muted = true; drawSound(); film.play().catch(() => {}); });  // refused: silent
   frame.classList.add("playing");                                             // the crossfade
   frame.classList.add("fresh"); setTimeout(() => frame.classList.remove("fresh"), HELD_SHOWN);  // the held cue, 4 s
   drawSound(); drawPlay(); place();                                            // drawn, and the volume aimed
@@ -140,7 +142,7 @@ addEventListener("scroll", place, { passive: true });                         //
 const fit = () => words.style.setProperty("--h", words.scrollHeight + "px");  // the words' own height, for «enlarge»
 addEventListener("resize", () => { fit(); place(); });                         // each resize: measured, placed
 fit(); place();                                                                // drawn once
-const BY_ITSELF = 1800;                                                        // ms: the logo come in, then the film
+const BY_ITSELF = 1200;                                                        // ms: the first picture come in, then the film
 if (!calm) setTimeout(start, BY_ITSELF);                                       // starts by itself (out of sight: it rests)
 
 const grow = document.getElementById("grow");                                 // the enlarge button, top right
