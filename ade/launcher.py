@@ -226,13 +226,9 @@ def build(adapters: Adapters | None = None) -> Backend:
     sessions.on_selected(tab_shells.polled)                                  # a whole read ends a hidden row's
     add_shell_tab_socket(backend.app, access, tab_shells)                    # the Shell tab's socket
     _guarded(backend.app, a)                                                 # accounts checked, closes said
-    backend.readiness = readiness = Readiness(a.cli, a.env, a.clock, hub, sessions, terminal, a.log)  # first-run words
+    backend.readiness = _readiness(a, hub, sessions, terminal)               # first-run words, wired
     backend.diff_seen = diff_seen                                            # loaded at start, flushed at the end
     backend.ready = ready                                                    # «ready»: loaded and flushed as well
-    sessions.use_pushed_problem(readiness.pushed_problem)                    # a verdict in the bar
-    terminal.use_cards(readiness.card)                                       # and in the card of nothing selected
-    sessions.on_selected(readiness.polled)                                   # a failed read asks a check
-    terminal.on_view_ended(readiness.view_ended)                             # the login's end asks one at once
     picker = None if a.dialog is None else FolderPicker(a.dialog, a.fs, a.env)  # the folder dialog, where there is one
     wake = None if a.process_end is None else Wake(sessions, lifecycle, terminal, hub, a.process_end, a.clock)  # a bring
     register_all(table, Deps(hub, sessions, lifecycle, terminal, transcripts, changes, tree, settings, a.cli,
@@ -240,6 +236,17 @@ def build(adapters: Adapters | None = None) -> Backend:
                              wake=wake, worktrees=worktrees, shells=shells, tab_shells=tab_shells,
                              account=Account(a.cli, terminal, sessions, a.env, hub), default_app=a.default_app))  # the opener
     return backend                                                           # ready for `run`
+
+
+def _readiness(a: Adapters, hub: ViewHub, sessions: Sessions, terminal: Terminal) -> Readiness:
+    """The first-run words: a verdict in the bar and in the card of nothing selected, a check asked after a failed read
+    and at once when the login's own pane ends."""
+    readiness = Readiness(a.cli, a.env, a.clock, hub, sessions, terminal, a.log)  # what a first run says
+    sessions.use_pushed_problem(readiness.pushed_problem)                    # a verdict in the bar
+    terminal.use_cards(readiness.card)                                       # and in the card of nothing selected
+    sessions.on_selected(readiness.polled)                                   # a failed read asks a check
+    terminal.on_view_ended(readiness.view_ended)                             # the login's end asks one at once
+    return readiness                                                         # kept on the backend
 
 
 def _recorder(a: Adapters) -> Recorder:
