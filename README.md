@@ -191,22 +191,21 @@ macOS and Windows: later. One file for each system:
 | Fedora | [`HAIDES-0.1.0.x86_64.rpm`](https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0.x86_64.rpm) | `sudo dnf install ./HAIDES-0.1.0.x86_64.rpm` |
 | any distribution | [`HAIDES-0.1.0-x86_64.AppImage`](https://github.com/Asynchronousx/HAIDES/releases/latest/download/HAIDES-0.1.0-x86_64.AppImage) | make it executable and start it |
 
-The deb and the rpm add HAIDES to your applications; the AppImage needs the lines in the fold below.
-
-Every file is listed with its checksum in the release's `SHA256SUMS`.
-
-<details>
-<summary>Add the AppImage to your applications menu</summary>
-
-With `A` the path where you put the AppImage:
+The deb and the rpm add HAIDES to your applications on install. The AppImage joins them with these lines, `A` being
+the path where you put it:
 
     A=~/Applications/HAIDES-0.1.0-x86_64.AppImage
+    chmod +x "$A"
     T=$(mktemp -d); (cd "$T" && "$A" --appimage-extract haides.desktop && "$A" --appimage-extract 'usr/share/icons/*') >/dev/null
     mkdir -p ~/.local/share/applications ~/.local/share/icons
     cp -r "$T/squashfs-root/usr/share/icons/hicolor" ~/.local/share/icons/
     sed "s|^Exec=.*|Exec=\"$A\" %U|" "$T/squashfs-root/haides.desktop" > ~/.local/share/applications/haides.desktop; rm -r "$T"
 
-</details>
+**Already downloaded the AppImage?** Give a coding session this prompt, and it adds HAIDES to your applications:
+
+    Add the HAIDES AppImage to the applications menu of this Linux machine: move the downloaded HAIDES-0.1.0-x86_64.AppImage into ~/Applications and make it executable; in a temporary folder, extract haides.desktop and usr/share/icons from it with --appimage-extract; copy the hicolor icons into ~/.local/share/icons; write the entry to ~/.local/share/applications/haides.desktop with its Exec line set to the AppImage's full path, in quotes, followed by %U; then remove the temporary folder.
+
+Every file is listed with its checksum in the release's `SHA256SUMS`.
 
 <details>
 <summary>Notes on the rpm and the AppImage</summary>
@@ -222,7 +221,7 @@ With `A` the path where you put the AppImage:
 
 **Let a coding session install it.** Give a coding session this prompt:
 
-    Install HAIDES on this Linux machine: from https://github.com/Asynchronousx/HAIDES/releases/latest/download/ fetch SHA256SUMS and the file for this system (the .deb on Ubuntu or Debian, the .rpm on Fedora, the AppImage on an image-based system such as Fedora Silverblue and everywhere else), check it against its line in SHA256SUMS, and install it with its entry in the applications menu.
+    Install HAIDES on this Linux machine: from https://github.com/Asynchronousx/HAIDES/releases/latest/download/ fetch SHA256SUMS and the file for this system (the .deb on Ubuntu or Debian, the .rpm on Fedora, the AppImage on any other distribution, such as Arch, openSUSE or Fedora Silverblue), check it against its line in SHA256SUMS, and install it with its entry in the applications menu.
 
 The sessions HAIDES runs find its command `haides` on their own `PATH`. For the same command in any other terminal, link
 it once, after HAIDES's first start, into a folder of your `PATH` (it answers while HAIDES runs):
