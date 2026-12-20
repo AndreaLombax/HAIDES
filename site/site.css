@@ -438,8 +438,8 @@ footer#foot.shown { transform: none; }
 .waits .working { color: #10b8b8; }                      /* the accent; its dot breathes, as a working session's */
 .waits .working .dot { box-shadow: none; animation: breathe 2.4s ease-in-out infinite; }
 .waits .ready { color: #4ba35f; }                        /* the app's --ready of the haides palette: lit and still */
-.waits .turn { color: #97a2a2; }                         /* the dim words; the dot hollow, at 55 % */
-.waits .turn .dot { background: none; border: 1.5px solid rgba(151, 162, 162, 0.6); box-shadow: none; }
+.waits .turn { color: #97a2a2; }                         /* the dim words */
+.waits .turn .dot { background: rgba(138, 150, 150, 0.55); box-shadow: none; }   /* the app's dim dot: --dim at 55 %, filled, no glow */
 @media (prefers-reduced-motion: reduce) { .waits .working .dot { animation: none; } }
 /* «In detail» and its line centred, as the «In short» box above them */
 .trust-more > .facts-head, .trust-more > .facts-note { text-align: center; }
