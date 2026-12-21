@@ -164,17 +164,17 @@ Every key is in [Keys](#keys); every change, release by release, in `CHANGELOG.m
 
 ## Calm by design
 
-Many sessions at once is mostly a question of attention. What published research says, and what HAIDES does about it: the design, not a measured effect.
+Many sessions at once is mostly a question of attention. What published research says, and what HAIDES does about it. Many of these papers were read after the design and match it; none of this is a measured effect of HAIDES.
 
 | | What research says | What HAIDES does |
 |:---:|:---:|:---:|
 | **Interruptions** | People who are interrupted finish sooner, at the same quality, but report more stress, frustration, time pressure and effort. <sub>[Mark, Gudith & Klocke, CHI 2008](https://doi.org/10.1145/1357054.1357072)</sub> | A notice never takes the keyboard or the pane; what you type keeps going into the session in front. |
 | **Picking up again** | A goal set aside is found again through cues linked to it. <sub>[Altmann & Trafton, Cognitive Science 2002](https://doi.org/10.1207/s15516709cog2601_2)</sub> | A session that finished while you were elsewhere keeps an emerald dot, «ready», until you look at it, even across a restart. |
-| **Context** | In 10,000 recorded programming sessions, only 10% started editing within a minute; programmers first looked for their task's context. <sub>[Parnin & Rugaber, IEEE ICPC 2009](https://doi.org/10.1109/ICPC.2009.5090030)</sub> | Each session keeps its own tab, open file and shell drawer while another one is in front. |
-| **At a glance** | A mark that differs from all the others by one property, such as its hue, is found in one glance however many others there are. <sub>[Healey & Enns, IEEE TVCG 2012](https://doi.org/10.1109/TVCG.2011.127)</sub> | Orange means «needs you» and nothing else, in the list, its count and the notice. |
-| **Sound** | How fast a sound rises changes how much it startles. <sub>[Putnam & Roth, Psychophysiology 1990](https://doi.org/10.1111/j.1469-8986.1990.tb00383.x)</sub> | The tap rises over 5 to 6 ms along a smooth curve; it is built live, no audio file. |
+| **Kept in view** | People went back sooner to a set-aside task whose window stayed in view than to one left covered. <sub>[Iqbal & Horvitz, CHI 2007](https://doi.org/10.1145/1240624.1240730)</sub> | Every session stays in the list with its dot, and the window title counts the ones that need you. |
+| **At a glance** | A mark that differs clearly from all the others by one property, such as its hue, tends to be found quickly even among many. <sub>[Healey & Enns, IEEE TVCG 2012](https://doi.org/10.1109/TVCG.2011.127)</sub> | Orange means «needs you» and nothing else, in the list, its count and the notice. |
+| **Sound** | With loud sounds, a slower rise startles less. <sub>[Putnam & Roth, Psychophysiology 1990](https://doi.org/10.1111/j.1469-8986.1990.tb00383.x)</sub> | The tap rises over 5 to 6 ms along a smooth curve; it is built live, no audio file. |
 
-Every source, and the rest of the study (colour, motion, sound and music), is on [the website](https://asynchronousx.github.io/HAIDES/#research).
+Every source, with colour, motion, sound and music, is on [the website](https://asynchronousx.github.io/HAIDES/#research).
 
 </div>
 

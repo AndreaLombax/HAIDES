@@ -207,8 +207,8 @@
     <div class="feat-head">
       <h2 id="research-h">Calm by design</h2>
       <p class="sub">Many sessions at once is mostly a question of attention. Below is what published research and platform
-    guidelines say about interruptions, resuming work, colour, motion and sound, and what HAIDES does about each: the design,
-    not a measured effect.</p>
+    guidelines say about interruptions, resuming work, colour, motion and sound, and what HAIDES does about each. Many of these
+    papers were read after the design and match it; none of this is a measured effect of HAIDES.</p>
       <ol class="feat-index">
         <li><button type="button" data-go="g0" aria-controls="g0">Interruptions</button></li>
         <li><button type="button" data-go="g1" aria-controls="g1">Picking up where you left off</button></li>
@@ -225,8 +225,8 @@
         <dt>People who are interrupted finish sooner, at the same quality, but report more stress, frustration, time pressure and effort.</dt>
         <dd>A notice never takes the keyboard or the pane; what you type keeps going into the session in front.</dd>
         <dd class="src">Mark, Gudith &amp; Klocke, «The cost of interrupted work: more speed and stress», CHI 2008 · <a href="https://doi.org/10.1145/1357054.1357072" aria-label="Mark, Gudith &amp; Klocke, The cost of interrupted work: more speed and stress, CHI 2008 (doi)">doi</a></dd>
-        <dt>Annoying alerts make the work feel heavier.</dt>
-        <dd>HAIDES has one short, soft tap; a second one asked for while it plays is dropped, never queued.</dd>
+        <dt>In a driving study, the alerts people rated more annoying went with a heavier felt workload.</dt>
+        <dd>HAIDES has two short, soft sounds, one for each event; a second one asked for while one plays is dropped, never queued.</dd>
         <dd class="src">Wiese &amp; Lee, <i>Ergonomics</i> 47, 2004 · <a href="https://doi.org/10.1080/00140130410001686294" aria-label="Wiese &amp; Lee, Ergonomics 47, 2004 (doi)">doi</a></dd>
         <dt>Every switch between tasks costs time; the cost shrinks with time to prepare and with a visible cue to the next task.</dt>
         <dd>Each row names its session, its folder and its state, and the switcher shows the same two lines before you switch.</dd>
@@ -252,7 +252,7 @@
         <dt>People went back sooner to a set-aside task whose window stayed in view than to one left covered.</dt>
         <dd>Every session stays in the list with its dot and its state, and the window title counts the ones that need you.</dd>
         <dd class="src">Iqbal &amp; Horvitz, «Disruption and recovery of computing tasks», CHI 2007 · <a href="https://doi.org/10.1145/1240624.1240730" aria-label="Iqbal &amp; Horvitz, Disruption and recovery of computing tasks, CHI 2007 (doi)">doi</a></dd>
-        <dt>Tasks people had to return to were the hardest to switch back to, and software did little to bring a long project's state back.</dt>
+        <dt>In a week-long diary study of eleven people, tasks they had to return to were harder to switch to than others.</dt>
         <dd>Closing the window stops no session, and «Resume where I left» reopens the last one with the window as it was.</dd>
         <dd class="src">Czerwinski, Horvitz &amp; Wilhite, «A diary study of task switching and interruptions», CHI 2004 · <a href="https://doi.org/10.1145/985692.985715" aria-label="Czerwinski, Horvitz &amp; Wilhite, A diary study of task switching and interruptions, CHI 2004 (doi)">doi</a></dd>
       </dl>
@@ -261,7 +261,7 @@
         <dt>Longer and more demanding interruptions make people slower to resume.</dt>
         <dd>A notice is one line that goes by itself in about six seconds, and one press on it opens its session.</dd>
         <dd class="src">Monk, Trafton &amp; Boehm-Davis, <i>J. Exp. Psychology: Applied</i> 14, 2008 · <a href="https://doi.org/10.1037/a0014402" aria-label="Monk, Trafton &amp; Boehm-Davis, J. Exp. Psychology: Applied 14, 2008 (doi)">doi</a></dd>
-        <dt>In 10,000 recorded programming sessions, only 10% started editing within a minute; programmers first looked for their task's context.</dt>
+        <dt>In 10,000 recorded programming sessions, only 10% started editing within a minute; most first moved through other parts of the code.</dt>
         <dd>Each session keeps its own tab, open file and shell drawer while another one is in front.</dd>
         <dd class="src">Parnin &amp; Rugaber, «Resumption strategies for interrupted programming tasks», IEEE ICPC 2009 · <a href="https://doi.org/10.1109/ICPC.2009.5090030" aria-label="Parnin &amp; Rugaber, Resumption strategies for interrupted programming tasks, IEEE ICPC 2009 (doi)">doi</a></dd>
         <dt>Programmers shown a summary of their recent work resumed with twice the success of those using notes alone.</dt>
@@ -276,23 +276,20 @@
         <dt>Overview first, zoom and filter, then details on demand.</dt>
         <dd>The list is the overview, the filter narrows it, <kbd>f</kbd> shows one session alone, and a row's raw values wait in its hint.</dd>
         <dd class="src">Shneiderman, «The eyes have it», IEEE Symposium on Visual Languages 1996 · <a href="https://doi.org/10.1109/VL.1996.545307" aria-label="Shneiderman, The eyes have it, IEEE Symposium on Visual Languages 1996 (doi)">doi</a></dd>
-        <dt>A mark that differs from all the others by one property, such as its hue, is found in one glance however many others there are.</dt>
+        <dt>A mark that differs clearly from all the others by one property, such as its hue, tends to be found quickly even among many.</dt>
         <dd>Orange means «needs you» and nothing else, in the list, its count and the notice.</dd>
         <dd class="src">Healey &amp; Enns, «Attention and visual memory in visualization and computer graphics», <i>IEEE TVCG</i> 18, 2012 · <a href="https://doi.org/10.1109/TVCG.2011.127" aria-label="Healey &amp; Enns, Attention and visual memory in visualization and computer graphics, IEEE TVCG 18, 2012 (doi)">doi</a></dd>
         <dt>Show the actions people can take so they need not remember them, and leave out what is rarely needed.</dt>
         <dd>The line of keys at the bottom shows only the keys that work now, each with its word; the full list is in Help.</dd>
         <dd class="src">Nielsen, «10 usability heuristics», 1994, updated 2020 · <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" aria-label="Nielsen, 10 usability heuristics, 1994, updated 2020 (link)">link</a></dd>
       </dl>
-      <details class="more"><summary>More sources · 3</summary>
+      <details class="more"><summary>More sources · 2</summary>
       <dl>
         <dt>What is written outside the head can cut the mental effort a problem takes.</dt>
-        <dd>Each row writes its session's state, folder and lines changed, so none of it has to be kept in mind.</dd>
+        <dd>Each row shows its session's folder and, when it works, is ready or needs you, says so in words.</dd>
         <dd class="src">Scaife &amp; Rogers, «External cognition: how do graphical representations work?», <i>IJHCS</i> 45, 1996 · <a href="https://doi.org/10.1006/ijhc.1996.0048" aria-label="Scaife &amp; Rogers, External cognition: how do graphical representations work?, IJHCS 45, 1996 (doi)">doi</a></dd>
-        <dt>People take in a choice at a steady rate, about five bits a second, so a choice among more options takes longer.</dt>
-        <dd>A new session starts on Auto; model and effort are one folded row, opened only when pressed.</dd>
-        <dd class="src">Hick, «On the rate of gain of information», <i>Quarterly J. Exp. Psychology</i> 4, 1952 · <a href="https://doi.org/10.1080/17470215208416600" aria-label="Hick, On the rate of gain of information, Quarterly J. Exp. Psychology 4, 1952 (doi)">doi</a></dd>
-        <dt>A control carries a label or an icon, not both.</dt>
-        <dd>Each control is a 16 px icon or a word, never both.</dd>
+        <dt>As a general rule, a control carries a label or an icon, not both.</dt>
+        <dd>Most controls are an icon or a word; shell and settings in the line of keys have both.</dd>
         <dd class="src">GNOME Human Interface Guidelines, UI icons · <a href="https://developer.gnome.org/hig/guidelines/ui-icons.html" aria-label="GNOME Human Interface Guidelines, UI icons (link)">link</a></dd>
       </dl>
       </details>
@@ -301,12 +298,12 @@
       <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11" /><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></svg>Colour, light and motion</h3>
       <dl>
         <dt>Colour alone must not carry meaning.</dt>
-        <dd>Every session row says its state in words, «ready», «working», beside its dot.</dd>
+        <dd>A session that is working, is ready or needs you says so in words beside its dot; one at rest says nothing, and its hint explains the dot.</dd>
         <dd class="src">Apple Human Interface Guidelines, Color · <a href="https://developer.apple.com/design/human-interface-guidelines/color" aria-label="Apple Human Interface Guidelines, Color (link)">link</a></dd>
         <dt>Text and marks need enough contrast against what they sit on.</dt>
-        <dd>Every bundled palette is checked: its text colours hold 4.5:1 or more against what they sit on.</dd>
+        <dd>Every bundled palette is checked: its text colours hold 4.5:1 or more against the window's ground.</dd>
         <dd class="src">W3C, WCAG 2.2, 1.4.3 and 1.4.11 · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html" aria-label="W3C, WCAG 2.2, 1.4.3 and 1.4.11 (link)">link</a></dd>
-        <dt>Motion that starts by itself must be stoppable.</dt>
+        <dt>Motion that starts by itself and goes on beside other content should be stoppable.</dt>
         <dd>With reduced motion set on the system, the working dots stop breathing and stay lit.</dd>
         <dd class="src">W3C, WCAG 2.2, 2.2.2 Pause, Stop, Hide · <a href="https://www.w3.org/TR/WCAG22/#pause-stop-hide" aria-label="W3C, WCAG 2.2, 2.2.2 Pause, Stop, Hide (link)">link</a></dd>
       </dl>
@@ -327,7 +324,7 @@
         <dt>A sound must not be the only carrier of a message.</dt>
         <dd>The written notice says what happened; the tap only adds to it, and Settings turns it off.</dd>
         <dd class="src">Apple Human Interface Guidelines, Notifications · <a href="https://developer.apple.com/design/human-interface-guidelines/notifications" aria-label="Apple Human Interface Guidelines, Notifications (link)">link</a></dd>
-        <dt>How fast a sound rises changes how much it startles.</dt>
+        <dt>With loud sounds, a slower rise startles less.</dt>
         <dd>The tap rises over 5 to 6 ms along a smooth curve; it is built live, no audio file.</dd>
         <dd class="src">Putnam &amp; Roth, <i>Psychophysiology</i> 27, 1990 · <a href="https://doi.org/10.1111/j.1469-8986.1990.tb00383.x" aria-label="Putnam &amp; Roth, Psychophysiology 27, 1990 (doi)">doi</a></dd>
         <dt>Pitch, speed and repetition change how urgent a sound feels.</dt>
@@ -336,8 +333,8 @@
       </dl>
       <details class="more"><summary>More sources · 2</summary>
       <dl>
-        <dt>What makes an alert urgent also makes it annoying.</dt>
-        <dd>The tap is half a second long, mid-register, once per event.</dd>
+        <dt>The features that make an alert urgent also affect how annoying it is, though not equally.</dt>
+        <dd>Each sound lasts about half a second, mid-register, once per event.</dd>
         <dd class="src">Marshall, Lee &amp; Austria, <i>Human Factors</i> 49, 2007 · <a href="https://doi.org/10.1518/001872007779598145" aria-label="Marshall, Lee &amp; Austria, Human Factors 49, 2007 (doi)">doi</a></dd>
         <dt>Short structured sounds were recognised better than unstructured bursts, and musical timbres better than simple tones.</dt>
         <dd>The tap is a pitched wooden note, E4; «needs you» adds a second note of the same family, G4.</dd>
@@ -348,7 +345,7 @@
     <div class="group reveal" id="g5" data-spy>
       <h3><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M6 12.5V3.5l7-1.5v9"/><circle cx="4.5" cy="12.5" r="1.8"/><circle cx="11.5" cy="11" r="1.8"/></svg>Music</h3>
       <dl>
-        <dt>Listeners prefer harmonic tones and consonant chords.</dt>
+        <dt>Listeners used to Western music tend to prefer harmonic tones and consonant chords.</dt>
         <dd>The tour's music is a soft pad in G major, built from harmonic tones, one chord every eight seconds, no drums.</dd>
         <dd class="src">McDermott, Lehr &amp; Oxenham, <i>Current Biology</i> 20, 2010 · <a href="https://doi.org/10.1016/j.cub.2010.04.019" aria-label="McDermott, Lehr &amp; Oxenham, Current Biology 20, 2010 (doi)">doi</a></dd>
         <dt>Sound that starts by itself must be easy to stop.</dt>
@@ -357,7 +354,7 @@
       </dl>
       <details class="more"><summary>More sources · 1</summary>
       <dl>
-        <dt>A browser lets a film play by itself only while it is muted.</dt>
+        <dt>A browser always lets a muted film play by itself; one with sound only in some cases.</dt>
         <dd>Where the browser refuses sound, this page's film plays muted and shows a crossed speaker you can press.</dd>
         <dd class="src">Chrome for Developers, Autoplay policy · <a href="https://developer.chrome.com/blog/autoplay" aria-label="Chrome for Developers, Autoplay policy (link)">link</a></dd>
       </dl>
