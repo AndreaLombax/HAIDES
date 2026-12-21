@@ -22,7 +22,7 @@ SCRIPT, STYLE = SITE / "site.js", SITE / "site.css"                          # i
 TEXT_KINDS = (".html", ".css", ".js", ".svg")                                # the files that can name an address
 ALLOWED = (re.compile(r"^https://github\.com/Asynchronousx/HAIDES(?:[/?#].*)?$"),  # the repository and its pages
            re.compile(r"^https://asynchronousx\.github\.io/HAIDES/.*$"))     # the site itself (the og: tags)
-CITED = frozenset({"doi.org", "developer.apple.com", "developer.chrome.com", "developer.gnome.org",
+CITED = frozenset({"doi.org", "developer.apple.com", "developer.gnome.org",
                    "www.nngroup.com", "www.w3.org"})                         # the research section's sources' hosts
 ABSOLUTE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")                   # a scheme, or a host with no scheme
 URL_IN_TEXT = re.compile(r"(?:https?:)?//[\w.-]+\.[a-z]{2,}[^\s\"'<>)]*")    # an address written anywhere in a text
