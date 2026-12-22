@@ -85,8 +85,7 @@ its class:
 
 On the second host `lsof`, run by the person's account, lists only that account's processes, so a client of
 another account has no owner there and is refused, as on the first host. Every other adapter is the same class on
-both; the folder dialog (GTK), the font list (`fc-list`) and the terminal profiles (`dconf`) find nothing on macOS
-and say so.
+both; the font list (`fc-list`) and the terminal profiles (`dconf`) find nothing on macOS and say so.
 
 Every adapter the launcher's `Adapters` holds has a fake in `tests/fakes/`: a class with the same public names and
 signatures, and an `ADAPTER` attribute naming the class it stands for. `tests/test_contracts.py` checks each fake
