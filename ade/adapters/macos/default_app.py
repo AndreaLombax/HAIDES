@@ -7,20 +7,21 @@ of `OPENED` (documents and media) is opened with `open <path>`; any other file t
 first 8000 bytes) is opened with `open -t <path>`, in the default text editor, whatever its suffix or execute bit;
 the rest is refused (`UNOPENED_TYPE`). It is an allow list because the program that LaunchServices picks for a type
 differs per machine (Python Launcher runs a `.py`, a terminal a `.sh` or `.command`, an installer a `.pkg`, and
-anyone may install a handler that runs), so a deny list of suffixes can never be complete; `open -t` never hands a
-file to a handler.
+anyone may install a handler that runs), so a deny list of suffixes can never be complete; `open -t` hands a file
+only to the person's default plain-text editor, never to the handler of its type.
 
 A Finder alias is a regular file of any name that `open` resolves to its target, bypassing every check above, so it
 is refused. It is known two ways, either one enough: its first bytes are a bookmark file's magic (`book` at offset 0,
-`mark` at offset 8), or its `com.apple.FinderInfo` attribute, read with `xattr`, has the kIsAlias flag (0x8000 of the
-big-endian finder flags at byte 8). A missing `xattr`, an answer other than 0 (no such attribute) or a timeout say
-nothing. The program is named by its full path.
+`mark` at offset 8), or its `com.apple.FinderInfo` attribute, read in the process with libc's `getxattr`, has the
+kIsAlias flag (0x8000 of the big-endian finder flags at byte 8). Only "no such attribute" (ENOATTR) says it is not one;
+any other error, or an answer that is not the 32 bytes of FinderInfo, is refused as an alias (fail closed). The program
+is named by its full path.
 """
 from __future__ import annotations
 
+import ctypes                                                                # libc's `getxattr`
 import os                                                                    # the one read
 import stat                                                                  # what kind of file it is
-import subprocess                                                            # `xattr`, bounded
 from pathlib import Path                                                     # what is opened
 
 from ade.adapters.default_app import (_PROBE, PROGRAM, SPECIAL, DefaultApp, DefaultAppError, _answer,  # the first
@@ -28,17 +29,18 @@ from ade.adapters.default_app import (_PROBE, PROGRAM, SPECIAL, DefaultApp, Defa
 from ade.adapters.macos.browser import OPENER                                # the system's opener
 from ade.adapters.spawn import start                                         # started apart, reaped, handed back
 
-XATTR = "/usr/bin/xattr"                                                    # the system's own, never the PATH's
-XATTR_S = 2                                                                  # how long `xattr` may take
+FINDER_INFO = b"com.apple.FinderInfo"                                        # the attribute that holds the flags
+_INFO_SIZE = 32                                                              # the bytes of FinderInfo
+_ENOATTR = 93                                                                # macOS: no such attribute
 UNOPENED_TYPE = "is not a type opened from here"                             # neither a document nor text
 _IS_ALIAS = 0x8000                                                           # kIsAlias in the finder flags
 OPENED = frozenset(f".{n}" for n in (                                        # documents and media: opened as they are
-    "pdf png jpg jpeg gif heic heif webp tif tiff bmp ico mp3 m4a aac wav aif aiff flac mp4 m4v mov webm "
-    "doc docx xls xlsx ppt pptx odt ods odp rtf pages numbers key").split())  # by suffix, any case
+    "pdf png jpg jpeg gif heic heif webp tif tiff bmp ico flac mp4 mov webm "
+    "docx xlsx pptx odt ods odp rtf pages numbers").split())                 # by suffix, any case
 
 
 class MacDefaultApp(DefaultApp):
-    """`DefaultApp`, over the system's `open`: one plain file, or a text file that can run, in its program."""
+    """`DefaultApp`, over the system's `open`: a document or media file in its program, other text in the text editor."""
 
     def open(self, path: Path) -> None:
         """Open the absolute `path` with `open` (`open -t` for text that is not a document), its answer waited for
@@ -79,17 +81,34 @@ def _head(path: Path) -> bytes:
         os.close(fd)                                                         # closed whatever happened
 
 
+def _read_finder_info(path: Path) -> bytes | None:
+    """The `com.apple.FinderInfo` bytes of `path` (symlinks followed), or None when it has no such attribute. Any
+    other failure raises `OSError`."""
+    libc = ctypes.CDLL(None, use_errno=True)                                 # the process's own libc
+    libc.getxattr.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t,
+                              ctypes.c_uint32, ctypes.c_int]                 # macOS's signature
+    buf = ctypes.create_string_buffer(_INFO_SIZE)                            # room for FinderInfo
+    size = libc.getxattr(os.fsencode(path), FINDER_INFO, buf, _INFO_SIZE, 0, 0)  # follows symlinks
+    if size >= 0:                                                            # read
+        return buf.raw[:size]                                                # as many bytes as given
+    code = ctypes.get_errno()                                                # why not
+    if code == _ENOATTR:                                                     # none set
+        return None                                                          # not flagged
+    raise OSError(code, os.strerror(code))                                   # any other: said
+
+
 def _is_alias(path: Path, head: bytes) -> bool:
-    """True when `path` is a Finder alias: a bookmark's magic in `head`, or the alias flag in its FinderInfo."""
+    """True when `path` is a Finder alias: a bookmark's magic in `head`, or the alias flag in its FinderInfo. Fails
+    closed: an unreadable or unexpected FinderInfo counts as an alias."""
     if head[:4] == b"book" and head[8:12] == b"mark":                        # a bookmark file
         return True                                                          # which `open` follows
     try:
-        ran = subprocess.run([XATTR, "-px", "com.apple.FinderInfo", str(path)], capture_output=True,
-                             text=True, timeout=XATTR_S, check=False)        # hex bytes, bounded
-        info = bytes.fromhex("".join(ran.stdout.split())) if ran.returncode == 0 else b""  # none when it failed
-    except (OSError, subprocess.TimeoutExpired, ValueError):                 # missing, too slow, not hex
-        return False                                                         # nothing said by this signal
-    return len(info) >= 10 and bool(int.from_bytes(info[8:10], "big") & _IS_ALIAS)  # the flags' bit
+        info = _read_finder_info(path)                                       # none, or its bytes
+    except OSError:                                                          # could not be read
+        return True                                                          # refused, not guessed
+    if info is None:                                                         # no attribute
+        return False                                                         # not flagged
+    return len(info) != _INFO_SIZE or bool(int.from_bytes(info[8:10], "big") & _IS_ALIAS)  # short: refused
 
 
 def unopened(code: int) -> str:
