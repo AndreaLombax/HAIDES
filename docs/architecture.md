@@ -81,6 +81,7 @@ its class:
 | `default_app` | `xdg-open <path>` | an allow list: `open <path>` for documents and media; `open -t <path>` for any other text file; a Finder alias and every other type refused |
 | `backend_end` | `/proc/<pid>/cmdline` and a pidfd | `sysctl` `KERN_PROCARGS2` and a kqueue on `NOTE_EXIT`; a framework Python (`…/Python.app/Contents/MacOS/Python`) named `python` for the rule |
 | `autostart` | `~/.config/autostart/haides.desktop` | `~/Library/LaunchAgents/haides.backend.plist`; switched off in System Settings read from `launchctl print-disabled` |
+| `folder_dialog` | a GTK 4 helper (`_folder_dialog_gtk.py`) | an `osascript` «choose folder» helper (`_folder_dialog_osascript.py`), the same protocol; the folder an argument, never part of the script |
 
 On the second host `lsof`, run by the person's account, lists only that account's processes, so a client of
 another account has no owner there and is refused, as on the first host. Every other adapter is the same class on
