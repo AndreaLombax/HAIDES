@@ -2,40 +2,56 @@
 answer waited for at most the first host's bound; never a shell line.
 
 The first host's refusals hold (a folder, which an application bundle is; a special file; a program that is not
-text), and the second host adds its own launchers: a file that the system would run, install, mount or follow
-instead of showing (`.command`, `.terminal`, `.pkg`, `.dmg`, `.webloc` and the like, `LAUNCHERS`). A text file with
-an execute bit is opened with `open -t`, in the default text editor: the system would run an extensionless script
-in a terminal. The program is named by its full path.
+text). Then the second host decides by an ALLOW list, in this order: a Finder alias is refused (`PROGRAM`); a suffix
+of `OPENED` (documents and media) is opened with `open <path>`; any other file that is text (no NUL byte among its
+first 8000 bytes) is opened with `open -t <path>`, in the default text editor, whatever its suffix or execute bit;
+the rest is refused (`UNOPENED_TYPE`). It is an allow list because the program that LaunchServices picks for a type
+differs per machine (Python Launcher runs a `.py`, a terminal a `.sh` or `.command`, an installer a `.pkg`, and
+anyone may install a handler that runs), so a deny list of suffixes can never be complete; `open -t` never hands a
+file to a handler.
+
+A Finder alias is a regular file of any name that `open` resolves to its target, bypassing every check above, so it
+is refused. It is known two ways, either one enough: its first bytes are a bookmark file's magic (`book` at offset 0,
+`mark` at offset 8), or its `com.apple.FinderInfo` attribute, read with `xattr`, has the kIsAlias flag (0x8000 of the
+big-endian finder flags at byte 8). A missing `xattr`, an answer other than 0 (no such attribute) or a timeout say
+nothing. The program is named by its full path.
 """
 from __future__ import annotations
 
-import os                                                                    # the execute bit
+import os                                                                    # the one read
+import stat                                                                  # what kind of file it is
+import subprocess                                                            # `xattr`, bounded
 from pathlib import Path                                                     # what is opened
 
-from ade.adapters.default_app import PROGRAM, DefaultApp, DefaultAppError, _answer, refusal  # the first host's
+from ade.adapters.default_app import PROGRAM, SPECIAL, DefaultApp, DefaultAppError, _answer, _PROBE, refusal  # the first host's
 from ade.adapters.macos.browser import OPENER                                # the system's opener
 from ade.adapters.spawn import start                                         # started apart, reaped, handed back
 
-LAUNCHERS = frozenset({".command", ".tool", ".terminal", ".app", ".workflow", ".action", ".scpt", ".scptd",  # run
-                       ".pkg", ".mpkg", ".dmg", ".mobileconfig", ".prefpane", ".saver", ".jar",  # installed, mounted
-                       ".webloc", ".inetloc", ".fileloc", ".url", ".shortcut", ".desktop"})  # followed elsewhere
-_ANY_EXECUTE = 0o111                                                         # the execute bit of owner, group, others
+XATTR = "/usr/bin/xattr"                                                    # the system's own, never the PATH's
+XATTR_S = 2                                                                  # how long `xattr` may take
+UNOPENED_TYPE = "is not a type opened from here"                             # neither a document nor text
+_IS_ALIAS = 0x8000                                                           # kIsAlias in the finder flags
+OPENED = frozenset(f".{n}" for n in (                                        # documents and media: opened as they are
+    "pdf png jpg jpeg gif heic heif webp tif tiff bmp ico mp3 m4a aac wav aif aiff flac mp4 m4v mov webm "
+    "doc docx xls xlsx ppt pptx odt ods odp rtf pages numbers key").split())  # by suffix, any case
 
 
 class MacDefaultApp(DefaultApp):
     """`DefaultApp`, over the system's `open`: one plain file, or a text file that can run, in its program."""
 
     def open(self, path: Path) -> None:
-        """Open the absolute `path` with `open` (`open -t` for a text file that can run), its answer waited for at
-        most the bound. Raises `DefaultAppError` with one reason when the path may not be opened, when `open`
+        """Open the absolute `path` with `open` (`open -t` for text that is not a document), its answer waited for
+        at most the bound. Raises `DefaultAppError` with one reason when the path may not be opened, when `open`
         cannot be started, or when it answers a code other than 0 within the bound."""
-        reason = refusal(path) or (PROGRAM if path.suffix.lower() in LAUNCHERS else "")  # the first host's, then ours
+        reason = refusal(path)                                               # the first host's
+        head = b"" if reason else _head(path)                                # its first bytes, one safe read
+        if not reason and _is_alias(path, head):                             # `open` would follow it
+            reason = PROGRAM                                                 # a program, not a file
+        if not reason and path.suffix.lower() not in OPENED and b"\0" in head:  # not a document, not text
+            reason = UNOPENED_TYPE                                           # a type not opened from here
         if reason:                                                           # not a file to open
             raise DefaultAppError(reason)                                    # nothing starts
-        try:
-            editor = ["-t"] if os.stat(path).st_mode & _ANY_EXECUTE else []  # text that can run: never run
-        except OSError as error:                                             # gone since the refusals' look
-            raise DefaultAppError(error.strerror or str(error)) from error   # said in the system's words
+        editor = [] if path.suffix.lower() in OPENED else ["-t"]             # its own program, or the text editor
         try:
             proc = start([OPENER, *editor, str(path)])                       # no shell
         except OSError as error:                                             # `open` not runnable
@@ -43,6 +59,36 @@ class MacDefaultApp(DefaultApp):
         code = _answer(proc)                                                 # its end, or 0 at the bound
         if code:                                                             # it said nothing opened
             raise DefaultAppError(unopened(code))                            # in words carrying the code
+
+
+def _head(path: Path) -> bytes:
+    """The first `_PROBE` bytes of `path`: one open without blocking, looked at again after it (a swap for a FIFO is
+    `SPECIAL`, never waited on). A failure raises `DefaultAppError` with the system's words."""
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK)                      # never waits, even on a FIFO
+    except OSError as error:                                                 # gone, or not readable
+        raise DefaultAppError(error.strerror or str(error)) from error       # said in the system's words
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):                           # swapped since the `stat`
+            raise DefaultAppError(SPECIAL)                                   # never read
+        return os.read(fd, _PROBE)                                           # its first bytes, once
+    except OSError as error:                                                 # unreadable
+        raise DefaultAppError(error.strerror or str(error)) from error       # said in the system's words
+    finally:
+        os.close(fd)                                                         # closed whatever happened
+
+
+def _is_alias(path: Path, head: bytes) -> bool:
+    """True when `path` is a Finder alias: a bookmark's magic in `head`, or the alias flag in its FinderInfo."""
+    if head[:4] == b"book" and head[8:12] == b"mark":                        # a bookmark file
+        return True                                                          # which `open` follows
+    try:
+        ran = subprocess.run([XATTR, "-px", "com.apple.FinderInfo", str(path)], capture_output=True,
+                             text=True, timeout=XATTR_S, check=False)        # hex bytes, bounded
+        info = bytes.fromhex("".join(ran.stdout.split())) if ran.returncode == 0 else b""  # none when it failed
+    except (OSError, subprocess.TimeoutExpired, ValueError):                 # missing, too slow, not hex
+        return False                                                         # nothing said by this signal
+    return len(info) >= 10 and bool(int.from_bytes(info[8:10], "big") & _IS_ALIAS)  # the flags' bit
 
 
 def unopened(code: int) -> str:
