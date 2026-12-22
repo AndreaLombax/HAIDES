@@ -4,14 +4,16 @@ import pytest                                                                # o
 
 from ade.adapters import host, hosted                                        # under test
 from ade.adapters import browser as browsers                                 # the first host's default browser
-from ade.adapters.backend_end import BackendEnd                              # the first host's halves
+from ade.adapters.autostart import Autostart                                 # the first host's halves
+from ade.adapters.backend_end import BackendEnd
 from ade.adapters.browser import Browser
 from ade.adapters.clock import Clock
 from ade.adapters.default_app import DefaultApp
 from ade.adapters.env import Env
 from ade.adapters.file_manager import FileManager
 from ade.adapters.macos import browser as mac_browsers                       # the second host's default browser
-from ade.adapters.macos.backend_end import MacBackendEnd                     # the second host's halves
+from ade.adapters.macos.autostart import MacAutostart                        # the second host's halves
+from ade.adapters.macos.backend_end import MacBackendEnd
 from ade.adapters.macos.browser import MacBrowser
 from ade.adapters.macos.default_app import MacDefaultApp
 from ade.adapters.macos.env import MacEnv
@@ -26,8 +28,9 @@ PORTS = [                                                                    # (
     (lambda name: hosted.browser(name), Browser, MacBrowser),
     (lambda name: hosted.file_manager("/home/made", name), FileManager, MacFileManager),
     (lambda name: hosted.default_app(name), DefaultApp, MacDefaultApp),
+    (lambda name: hosted.autostart(hosted.env({}, name), name), Autostart, MacAutostart),
 ]
-IDS = ["env", "peer", "backend_end", "browser", "file_manager", "default_app"]  # one per port
+IDS = ["env", "peer", "backend_end", "browser", "file_manager", "default_app", "autostart"]  # one per port
 
 
 @pytest.mark.parametrize("build, first, second", PORTS, ids=IDS)
