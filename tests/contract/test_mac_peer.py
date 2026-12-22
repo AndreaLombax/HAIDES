@@ -84,11 +84,13 @@ def test_the_line_asked_names_the_client_s_address_and_port(lsof):
 
 def test_none_found_is_no_owner_and_a_fault_is_said(lsof):
     # Catches: a fault taken for «nobody» (said nowhere), or «nobody» said as a fault in the log at each request.
-    lsof(code=1)                                                             # `lsof` found nothing
+    record = lsof(code=1)                                                    # `lsof` found nothing
     assert asked() == Owner()                                                # no account, no fault
     lsof(code=2, stderr="made-up fault")                                     # another answer, nothing listed
     assert asked() == Owner(error=f"{peer.EXECUTABLE}: answered 2")          # no account, the reason
+    before = len(calls(record))                                              # the calls so far
     assert asked(("not-an-address", 1)) == Owner()                           # not an address: nothing run
+    assert len(calls(record)) == before                                      # nothing started
 
 
 def test_a_missing_or_hung_lsof_is_no_owner_with_its_reason(lsof, tmp_path, monkeypatch):
@@ -98,3 +100,20 @@ def test_a_missing_or_hung_lsof_is_no_owner_with_its_reason(lsof, tmp_path, monk
     monkeypatch.setattr(peer, "TIMEOUT_S", 0.5)                              # a short bound for the check
     lsof(sleep=5, stdout=THE_CLIENT)                                         # answers too late
     assert asked() == Owner(error=f"{peer.EXECUTABLE}: no answer within 0.5 s")  # killed at the bound
+
+
+def test_an_answer_of_one_with_a_message_is_a_fault_and_without_one_is_none_found(lsof):
+    # Catches: `lsof`'s error exit (1, a message on stderr) taken for «nobody», so a fault is never said in the log.
+    lsof(code=1, stderr="lsof: WARNING: can't stat() made-up\nsecond line")  # an error, also exit 1
+    assert asked() == Owner(error=f"{peer.EXECUTABLE}: answered 1: lsof: WARNING: can't stat() made-up")  # first line
+    lsof(code=1, stderr="  \n")                                              # blank: nothing said
+    assert asked() == Owner()                                                # none found
+    lsof(code=1, stderr="x" * 500)                                           # a long message
+    assert asked().error == f"{peer.EXECUTABLE}: answered 1: " + "x" * 200   # cut at 200 characters
+
+
+def test_an_answer_cut_at_the_byte_bound_is_a_fault(lsof, monkeypatch):
+    # Catches: a long list cut short and parsed, so that the client's line may be missing: it must fail closed.
+    monkeypatch.setattr(peer, "MAX_BYTES", 64)                               # a small bound
+    lsof(stdout=THE_CLIENT * 20)                                             # more than the bound, client listed
+    assert asked() == Owner(error=f"{peer.EXECUTABLE}: more than 64 bytes")  # no account, the reason

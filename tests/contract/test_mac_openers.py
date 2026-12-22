@@ -32,6 +32,8 @@ def opener(tmp_path, monkeypatch):
     for module in (browser, default_app, file_manager):                      # each names the system's opener
         monkeypatch.setattr(module, "OPENER", str(folder / "open"))          # restored after the test
 
+    monkeypatch.setattr(default_app, "XATTR", str(tmp_path / "no-xattr"))     # none by default: no real `xattr`
+
     def make(**spec):
         standin(folder, "open", record=record, **spec)                       # written as the test says
         return record                                                        # its calls
@@ -79,7 +81,14 @@ def test_finder_that_cannot_select_opens_the_folder(opener):
     # Catches: an error where the folder could still be shown, or the file itself handed to `open`.
     record = opener(rules={"-R": {"code": 1}})                               # nothing selected
     assert file_manager.MacFileManager("/Users/made").reveal(Path("/Users/made/p/app.py")) == "folder"
-    assert wait_until(lambda: argvs(record) == [["-R", "/Users/made/p/app.py"], ["/Users/made/p"]])
+    assert wait_until(lambda: argvs(record) == [["-R", "/Users/made/p/app.py"], ["-R", "/Users/made/p"]])
+
+
+def test_the_fallback_never_opens_a_folder_that_is_a_bundle(opener):
+    # Catches: `open <parent>` for a parent named `Made.app`, which the system would launch.
+    record = opener(rules={"-R": {"code": 1}})                               # nothing selected
+    assert file_manager.MacFileManager("/Users/made").reveal(Path("/Users/made/Made.app/x.py")) == "folder"
+    assert wait_until(lambda: argvs(record) == [["-R", "/Users/made/Made.app/x.py"], ["-R", "/Users/made/Made.app"]])
 
 
 def test_finder_refuses_a_relative_path_and_a_missing_open(tmp_path, monkeypatch):
@@ -91,27 +100,69 @@ def test_finder_refuses_a_relative_path_and_a_missing_open(tmp_path, monkeypatch
         file_manager.MacFileManager("/Users/made").reveal(Path("/Users/made/p/app.py"))
 
 
-def test_a_plain_file_opens_in_its_program_and_a_script_in_the_editor(opener, tmp_path):
-    # Catches: a script that can run handed to `open` without `-t` (the system would run it in a terminal).
+def test_a_document_opens_in_its_program(opener, tmp_path):
+    # Catches: a document handed to the text editor, or its suffix in capitals not recognised.
     record = opener()                                                        # opens everything
-    plain, script = tmp_path / "notes.md", tmp_path / "hook"                 # one of each
-    plain.write_text("# notes\n")                                            # a plain file
-    script.write_text("#!/bin/sh\necho made-up\n")                           # text that can run
-    os.chmod(script, 0o755)                                                  # its execute bit
-    default_app.MacDefaultApp().open(plain)                                  # its program
-    default_app.MacDefaultApp().open(script)                                 # the text editor
-    assert argvs(record) == [[str(plain)], ["-t", str(script)]] and wait_until(no_reaper_left)
+    image = tmp_path / "Shot.PNG"                                            # media, binary
+    image.write_bytes(b"\x89PNG\0\0")                                       # a NUL among its bytes
+    default_app.MacDefaultApp().open(image)                                  # its program
+    assert wait_until(lambda: argvs(record) == [[str(image)]]) and wait_until(no_reaper_left)
 
 
-@pytest.mark.parametrize("name", ["run.command", "Run.TERMINAL", "setup.pkg", "disk.dmg", "site.webloc", "tool.jar"])
-def test_a_launcher_of_the_system_is_refused(name, opener, tmp_path):
-    # Catches: a file that the system would run, install, mount or follow handed to `open` (any case of its suffix).
+@pytest.mark.parametrize("name, mode", [("tool.py", 0o644), ("run.sh", 0o755), ("a.term", 0o644),
+                                        ("a.terminal", 0o644), ("hook", 0o755), ("notes.md", 0o644)])
+def test_text_opens_in_the_text_editor(name, mode, opener, tmp_path):
+    # Catches: text handed to the program its suffix names (Python Launcher, a terminal), which would run it.
+    record = opener()                                                        # opens everything
+    path = tmp_path / name                                                   # text of any name
+    path.write_text("#!/bin/sh\necho made-up\n")                            # a script's lines
+    os.chmod(path, mode)                                                     # with or without an execute bit
+    default_app.MacDefaultApp().open(path)                                   # the text editor
+    assert wait_until(lambda: argvs(record) == [["-t", str(path)]]) and wait_until(no_reaper_left)
+
+
+@pytest.mark.parametrize("name", ["a.zip", "a.dmg", "a.iso", "a.cer", "a.TERMINAL"])
+def test_a_binary_of_another_type_is_refused(name, opener, tmp_path):
+    # Catches: an archive, image, certificate or launcher that is not text handed to the system's handler.
     record = opener()                                                        # would record anything started
     path = tmp_path / name                                                   # a plain file, no execute bit
-    path.write_text("made-up\n")                                             # its content does not matter
+    path.write_bytes(b"PK\3\4\0made-up")                                    # a NUL byte: not text
+    with pytest.raises(DefaultAppError, match=default_app.UNOPENED_TYPE):    # this host's word
+        default_app.MacDefaultApp().open(path)                               # nothing starts
+    assert calls(record) == []                                               # no process at all
+
+
+def test_a_bookmark_is_refused_whatever_its_name(opener, tmp_path):
+    # Catches: a Finder alias (`open` follows it to its target) passed as a text file.
+    record = opener()                                                        # would record anything started
+    path = tmp_path / "readme.txt"                                           # looks like text
+    path.write_bytes(b"book\0\0\0\0mark" + b"\0" * 20)                      # a bookmark file's magic
     with pytest.raises(DefaultAppError, match=PROGRAM):                      # the first host's word
         default_app.MacDefaultApp().open(path)                               # nothing starts
     assert calls(record) == []                                               # no process at all
+
+
+ALIAS = " ".join(["00"] * 8 + ["80", "00"] + ["00"] * 6 + ["00"] * 16)       # FinderInfo with kIsAlias
+PLAIN = " ".join(["00"] * 32)                                                # FinderInfo with flags 00 00
+
+
+@pytest.mark.parametrize("spec, refused", [({"stdout": ALIAS + "\n"}, True), ({"stdout": PLAIN + "\n"}, False),
+                                           ({"code": 1, "stderr": "No such xattr"}, False),
+                                           ({"stdout": "zz"}, False)],
+                         ids=["alias", "flags-zero", "no-attribute", "not-hex"])
+def test_the_finder_flags_decide_an_alias(spec, refused, opener, tmp_path, monkeypatch):
+    # Catches: an alias with no bookmark magic followed by `open`, or a plain file refused for a failed `xattr`.
+    record = opener()                                                        # would record anything started
+    monkeypatch.setattr(default_app, "XATTR", str(standin(tmp_path / "x", "xattr", **spec)))  # the stand-in
+    path = tmp_path / "plain.txt"                                            # text
+    path.write_text("made-up\n")                                             # made
+    if refused:                                                              # an alias
+        with pytest.raises(DefaultAppError, match=PROGRAM):                  # the first host's word
+            default_app.MacDefaultApp().open(path)                           # nothing starts
+        assert calls(record) == []                                           # no process at all
+    else:                                                                    # not one by this signal
+        default_app.MacDefaultApp().open(path)                               # opened as text
+        assert wait_until(lambda: argvs(record) == [["-t", str(path)]]) and wait_until(no_reaper_left)
 
 
 def test_an_application_bundle_is_a_folder(opener, tmp_path):

@@ -77,12 +77,13 @@ its class:
 | `env` | the `XDG_*` folders | `~/Library/Application Support/haides` |
 | `peer` | the kernel's TCP tables, `/proc/self/net/tcp{,6}` | `/usr/sbin/lsof -F pun -i TCP@<client>:<port>` |
 | `browser`, `open_default` | the Flatpak Chrome, Chrome on the `PATH`, `xdg-open` | `open -n -a "Google Chrome"`, then Chromium, then `open <url>` |
-| `file_manager` | `gdbus` `ShowItems`, then `xdg-open <folder>` | `open -R <path>`, then `open <folder>` |
-| `default_app` | `xdg-open <path>` | `open <path>`; `open -t` for text that can run; the system's launchers (`.command`, `.pkg`, `.webloc`, …) refused |
+| `file_manager` | `gdbus` `ShowItems`, then `xdg-open <folder>` | `open -R <path>`, then `open -R <folder>` (selected, never opened: a bundle would start) |
+| `default_app` | `xdg-open <path>` | an allow list: `open <path>` for documents and media; `open -t <path>` for any other text file; a Finder alias and every other type refused |
 | `backend_end` | `/proc/<pid>/cmdline` and a pidfd | refused, in one sentence |
 
 On the second host `lsof`, run by the person's account, lists only that account's processes, so a client of
-another account has no owner there and is refused, as on the first host. Every other adapter is the same on both.
+another account has no owner there and is refused, as on the first host. Every other adapter is the same class on both; the folder dialog (GTK),
+the font list (`fc-list`) and the terminal profiles (`dconf`) find nothing on macOS and say so.
 
 Every adapter the launcher's `Adapters` holds has a fake in `tests/fakes/`: a class with the same public names and
 signatures, and an `ADAPTER` attribute naming the class it stands for. `tests/test_contracts.py` checks each fake
