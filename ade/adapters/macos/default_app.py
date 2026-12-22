@@ -23,7 +23,8 @@ import stat                                                                  # w
 import subprocess                                                            # `xattr`, bounded
 from pathlib import Path                                                     # what is opened
 
-from ade.adapters.default_app import PROGRAM, SPECIAL, DefaultApp, DefaultAppError, _answer, _PROBE, refusal  # the first host's
+from ade.adapters.default_app import (_PROBE, PROGRAM, SPECIAL, DefaultApp, DefaultAppError, _answer,  # the first
+                                      refusal)                                # host's rules, words and wait
 from ade.adapters.macos.browser import OPENER                                # the system's opener
 from ade.adapters.spawn import start                                         # started apart, reaped, handed back
 

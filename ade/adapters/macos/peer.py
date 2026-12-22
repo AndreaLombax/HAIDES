@@ -10,7 +10,8 @@ a listening socket (no `->`) are never taken.
 Run by an account that is not the system's, `lsof` lists only that account's own processes: a client of another
 account is shown by no line, so it has no owner and the page's guard (`api.access.same_account`) refuses it. A fault
 (`lsof` missing, its bound passed, an answer other than «found» or «none found», an answer of 1 that carries a
-message on stderr, or more output than the byte bound) is an owner with no account and the reason, said in the log. The program is named by its full path: a person's `PATH` never chooses it.
+message on stderr, or more output than the byte bound) is an owner with no account and the reason, said in the log.
+The program is named by its full path: a person's `PATH` never chooses it.
 """
 from __future__ import annotations
 

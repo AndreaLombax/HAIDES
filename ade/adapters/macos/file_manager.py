@@ -1,8 +1,9 @@
 """The second host's file manager: the item selected in its Finder window (`open -R <path>`), else its folder
 selected in its own parent (`open -R <folder>`), never opened: `open <folder>` would LAUNCH a folder that is a bundle
 (`X.app`, a `.pkg` folder, `.workflow`, `.prefPane`). The first is waited for at most the first host's bound, as its
-desktop's call is; the second is started apart and never waited for (`adapters/spawn`). Both are argument lists with an absolute path, never a shell
-line. The program is named by its full path. `exists` is the first host's: one `lstat`.
+desktop's call is; the second is started apart and never waited for (`adapters/spawn`). Both are argument lists with
+an absolute path, never a shell line. The program is named by its full path. `exists` is the first host's: one
+`lstat`.
 """
 from __future__ import annotations
 

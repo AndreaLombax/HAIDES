@@ -28,7 +28,8 @@ class MacBrowser(Browser):
         browser is not waited for. Raises `BrowserError` for an address that is not `http(s)` and when nothing can
         be started."""
         _checked(url)                                                        # before any process
-        if not any(_opened([OPENER, "-n", "-a", name, "--args", f"--app={url}"]) for name in CHROMES):  # in order
+        lines = ([OPENER, "-n", "-a", name, "--args", f"--app={url}"] for name in CHROMES)  # in order
+        if not any(_opened(line) for line in lines):                        # the system knows neither
             open_default(url)                                                # the person's default browser
 
 
