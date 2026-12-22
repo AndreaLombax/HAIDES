@@ -50,7 +50,7 @@ def test_a_flag_with_a_wrong_number_of_arguments_is_refused_in_words_and_never_s
     monkeypatch.setattr(cli, "send", never)                                  # nothing is sent
     monkeypatch.setattr(entry, "BackendStart", never)                        # nothing is started
     replace_backend_end(monkeypatch, never)                                  # nothing is ended
-    monkeypatch.setattr(entry, "Autostart", never)                           # no entry is touched
+    monkeypatch.setattr(hosted, "autostart", never)                          # no entry is touched, on either host
     assert entry.main(argv) == cli.EXIT_REFUSED == 1                         # refused
     said = capsys.readouterr()                                               # what the person sees
     assert said.out == "" and said.err == f"haides: {words}: nothing was done\n", said.err
