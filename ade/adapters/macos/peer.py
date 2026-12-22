@@ -9,8 +9,8 @@ a listening socket (no `->`) are never taken.
 
 Run by an account that is not the system's, `lsof` lists only that account's own processes: a client of another
 account is shown by no line, so it has no owner and the page's guard (`api.access.same_account`) refuses it. A fault
-(`lsof` missing, its bound passed, an answer other than «found» or «none found») is an owner with no account and the
-reason, said in the log. The program is named by its full path: a person's `PATH` never chooses it.
+(`lsof` missing, its bound passed, an answer other than «found» or «none found», an answer of 1 that carries a
+message on stderr, or more output than the byte bound) is an owner with no account and the reason, said in the log. The program is named by its full path: a person's `PATH` never chooses it.
 """
 from __future__ import annotations
 
@@ -48,11 +48,16 @@ class MacPeerReader(PeerReader):
             return Owner(error=f"{EXECUTABLE}: {error.strerror or type(error).__name__}")  # said in the log
         if ran.code is None:                                                 # killed at the bound
             return Owner(error=f"{EXECUTABLE}: no answer within {TIMEOUT_S} s")  # said in the log
+        if ran.cut:                                                          # more than the bound: maybe cut short
+            return Owner(error=f"{EXECUTABLE}: more than {MAX_BYTES} bytes")  # fail closed, said in the log
         uid = owner_in(ran.stdout.decode("ascii", errors="replace"), wanted)  # the line of exactly these four values
         if uid is not None:                                                  # found
             return Owner(uid=uid)                                            # its account
         if ran.code not in (FOUND, NONE_FOUND):                              # a fault, and nothing found
             return Owner(error=f"{EXECUTABLE}: answered {ran.code}")         # said in the log
+        said = ran.stderr.decode("utf-8", errors="replace").strip()          # `lsof` exits 1 on faults as well
+        if ran.code == NONE_FOUND and said:                                  # a fault, not «none found»
+            return Owner(error=f"{EXECUTABLE}: answered 1: {said.splitlines()[0][:200]}")  # its first line
         return Owner()                                                       # no line shows this connection
 
 
